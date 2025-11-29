@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === Base resets & typography === */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #ffffff;
+  color: #0a0a0a;
+}
+
+/* Use Inter as global font via CSS variable from layout.tsx */
+body {
+  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+/* Container helper – same across whole site */
+.container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Smooth section spacing */
+.section {
+  padding-top: 4.5rem;
+  padding-bottom: 4.5rem;
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-top: 5.5rem;
+    padding-bottom: 5.5rem;
+  }
+}
+
+/* Soft focus states */
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #111111;
+  outline-offset: 2px;
+}
+
+/* Remove default list styles where needed */
+ul.unstyled,
+ol.unstyled {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Subtle divider */
+.hr-soft {
+  border-top: 1px solid rgba(12, 12, 12, 0.06);
+}
+
+/* Card base utilities (used with Tailwind classes) */
+.card-base {
+  border-radius: 1rem;
+  border: 1px solid #e5e5e5;
+  background-color: #ffffff;
+}
+
+/* Simple fade-up animation for sections */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 400ms ease-out forwards;
+}
+
+/* Prevent image dragging ghost lines in hero graphics */
+img {
+  -webkit-user-drag: none;
+}
+
+html {
+  /* default browser is 16px – bump it up */
+  font-size: 17px;
+}
+
+@media (min-width: 1280px) {
+  html {
+    font-size: 20px;
+  }
+}
+
+/* Smaller typography just for the header/nav bar */
+.header-compact {
+  font-size: 10px;
+}
+
+@media (min-width: 50px) {
+  .header-compact {
+    font-size: 10px;
+  }
+}

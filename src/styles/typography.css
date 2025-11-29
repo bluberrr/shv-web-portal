@@ -1,0 +1,40 @@
+/* styles/typography.css */
+
+:root {
+  --shv-heading-tight: -0.02em;
+}
+
+/* Utility heading scale – use alongside Tailwind where needed */
+
+.shv-heading-xl {
+  font-size: 2.5rem;
+  line-height: 1.05;
+  letter-spacing: var(--shv-heading-tight);
+  font-weight: 600;
+}
+
+.shv-heading-lg {
+  font-size: 2rem;
+  line-height: 1.1;
+  letter-spacing: var(--shv-heading-tight);
+  font-weight: 600;
+}
+
+.shv-heading-md {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  letter-spacing: var(--shv-heading-tight);
+  font-weight: 600;
+}
+
+.shv-body-sm {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.shv-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
