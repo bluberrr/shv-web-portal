@@ -19,6 +19,7 @@ const footerColumns = [
       { label: "Velin", href: "/products/velin" },
       { label: "MG-SGLoRA", href: "/products/mg-sglora" },
       { label: "Eunoia Sigma", href: "/products/eunoia-sigma" },
+      { label: "Eunoia-4b-mini", href: "/products/Eunoia-4b-mini" },
       { label: "All products", href: "/products" },
     ],
   },
@@ -28,6 +29,7 @@ const footerColumns = [
       { label: "Utopian Space", href: "/utopian-space" },
       { label: "Developers", href: "/developers" },
       { label: "Talent Launchpad", href: "/utopian-space" },
+      { label: "Lokaksema 2026", href: "https://lokaksema.shvgroups.com" },
       { label: "SHV For Developers", href: "https://Developers.shvgroups.com" },
     ],
   },
@@ -80,7 +82,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 border-t border-neutral-200 pt-6 text-xs text-neutral-500 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} SHV Groups. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} SHV Groups Pvt. Ltd. All rights reserved.</p>
           <div className="flex flex-wrap gap-4">
             <Link href="/legal/privacy" className="hover:text-neutral-800">
               Privacy

@@ -12,7 +12,7 @@ import {
 } from "firebase/auth";
 import { useEffect, useState } from "react";
 import { getFirebaseAuth } from "./client";
-
+import { getFirestore, getDoc, doc } from "firebase/firestore";
 export type AuthUser = User | null;
 
 export async function signUpWithEmail(
@@ -42,6 +42,22 @@ export async function signInWithEmail(
 export async function sendPasswordReset(email: string): Promise<void> {
   const auth = getFirebaseAuth();
   await sendPasswordResetEmail(auth, email);
+}
+
+export async function getFirestoreUserData(uid: string): Promise<any> {
+  const db = getFirestore();
+  const userDoc = await getDoc(doc(db, "users", uid));
+  return userDoc.exists() ? userDoc.data() : null;
+}
+
+export async function getDocumentById(
+  collection: string,
+  id: string  
+): Promise<any> {
+  const db = getFirestore();
+  const docRef = doc(db, collection, id);
+  const docSnap = await getDoc(docRef);
+  return docSnap.exists() ? docSnap.data() : null;
 }
 
 export async function signOutUser(): Promise<void> {

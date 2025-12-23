@@ -1,6 +1,5 @@
 // app/(marketing)/divisions/page.tsx
 import Link from "next/link";
-
 const divisions = [
   {
     name: "SHV Tech & Research",

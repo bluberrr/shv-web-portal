@@ -30,6 +30,14 @@ const products = [
     description:
       "A neuroplasticity-inspired world-model AI for dynamic understanding.",
   },
+  {
+    name: "Eunoia-4b-mini",
+    slug: "Eunoia-4b-mini",
+    category: "LLM",
+    description:
+      "An open-source 4-billion parameter model for research and development.",
+  },
+
 ];
 
 export default function ProductsPage() {

@@ -27,6 +27,13 @@ const featuredProducts = [
     tagline: "World model inspired by neuroplasticity and real brains.",
     badge: "World model",
   },
+  {
+    name: "Eunoia-4b-mini",
+    href: "/products/Eunoia-4b-mini",
+    tagline: "Open-source 4-billion parameter model for research and development.",
+    badge: "infra",
+  },
+
 ];
 
 export function FeaturedProducts() {
