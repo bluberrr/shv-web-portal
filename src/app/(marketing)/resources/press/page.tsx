@@ -3,14 +3,9 @@ import Link from "next/link";
 
 const pressItems = [
   {
-    title: "SHV introduces Eunoia, its generational AGI engine.",
-    type: "Announcement",
-    href: "#",
-  },
-  {
-    title: "Utopian Space: SHV launches a platform for builders.",
-    type: "Announcement",
-    href: "#",
+    title: "Legal Press Release",
+    type: "Press Release",
+    href: "/resources/press/legal-press",
   },
 ];
 
@@ -54,7 +49,7 @@ export default function PressPage() {
             </h2>
             {pressItems.length === 0 ? (
               <p className="text-sm text-neutral-700">
-                There are no public announcements listed yet.
+                Read Our Press Reelease.
               </p>
             ) : (
               <ul className="space-y-2 text-sm text-neutral-700">
