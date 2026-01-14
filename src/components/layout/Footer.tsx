@@ -10,6 +10,7 @@ const footerColumns = [
       { label: "Divisions", href: "/divisions" },
       { label: "Careers", href: "/company/careers" },
       { label: "Contact", href: "/company/contact" },
+      { label: "Founder", href: "/company/founder" },
     ],
   },
   {
@@ -21,6 +22,14 @@ const footerColumns = [
       { label: "Eunoia Sigma", href: "/products/eunoia-sigma" },
       { label: "Eunoia-4b-mini", href: "/products/Eunoia-4b-mini" },
       { label: "All products", href: "/products" },
+    ],
+  },
+
+  { 
+    title: "Research",
+    links: [
+      { label: "AXIOM", href: "/research/axiom" },
+      { label : "More Research", href: "/research" },
     ],
   },
   {

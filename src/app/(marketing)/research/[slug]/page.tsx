@@ -75,7 +75,7 @@ export default function ResearchDetailPage({ params }: ResearchPageProps) {
             href="/research"
             className="underline-offset-4 hover:underline"
           >
-            ← Back to all research
+            Back to all research
           </Link>
           <span>•</span>
           <Link
