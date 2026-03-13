@@ -1,9 +1,9 @@
-// components/home/Hero.tsx
+// src/components/home/Hero.tsx
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "../../components/ui/Button";
 import { Badge } from "../../components/ui/Badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../../components/ui/Tabs";
-import { DottedSphere } from "../../components/graphics/DottedSphere";
 import React, { ButtonHTMLAttributes, ReactNode } from "react";
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -13,9 +13,14 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 export function Hero() {
   return (
-    <section className="section">
-      <div className="container grid gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1.1fr)] md:items-center">
-        <div className="space-y-6">
+    // 1. REMOVED 'overflow-hidden' (the closed box). The image can now bleed upwards!
+    // 2. Added 'pt-20 md:pt-24' to bring the text higher up on the screen.
+    <section className="relative pt-20 pb-20 md:pt-24 md:pb-32">
+      
+      <div className="container relative z-10 grid gap-10 md:grid-cols-2 md:items-center">
+        
+        {/* TEXT CONTENT COLUMN */}
+        <div className="space-y-2 m x-w-2xl">
           <Badge variant="outline" className="bg-white/60 backdrop-blur-sm">
             Intelligence, emotion, and systems in one place
           </Badge>
@@ -71,12 +76,30 @@ export function Hero() {
           </Tabs>
         </div>
 
-        <div className="relative flex items-center justify-center">
-          <div className="relative">
-            <DottedSphere />
-            <div className="pointer-events-none absolute inset-0 rounded-full border border-neutral-200/70" />
-          </div>
+        {/* MOBILE IMAGE */}
+        <div className="relative h-[300px] w-full md:hidden">
+           <Image 
+              src="/graphics/hero3.png" 
+              alt="Blue Graphic Visual"
+              fill
+              className="object-contain"
+            />
         </div>
+      </div>
+
+      {/* DESKTOP IMAGE */}
+      {/* 3. CHANGED position to `-top-32` to aggressively pull the graphic up into the header space.
+          4. REMOVED `translate-x-[3%]` so we don't get a horizontal scrollbar.
+          5. ADDED `object-right-top` to anchor the image strictly to the top edge. 
+      */}
+     <div className="hidden md:block absolute -top-20 right-0 w-[80vw] h-[150%] pointer-events-none z-0"> 
+        <Image 
+          src="/graphics/hero3.png" 
+          alt="Blue Graphic Visual"
+          fill
+          className="object-contain object-right-top"
+          priority
+        />
       </div>
     </section>
   );

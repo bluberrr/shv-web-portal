@@ -6,13 +6,30 @@ type BlogPost = {
   slug: string;
   title: string;
   summary: string;
+  href: string;
   body: string[];
 };
 
+
+
+
 const posts: BlogPost[] = [
+
+  {
+    slug: "",
+    title: "Why emotional AI is more than a feature.",
+    href: "/resources/blog/why-emotional-ai-is-more-than-a-feature",
+    summary:
+      "Emotional intelligence is not a cosmetic layer; it changes what systems are allowed to do.",
+    body: [
+      "Most systems treat emotional intelligence as an extra mode or UI gesture. SHV treats it as a first-class layer of architecture.",
+      "When an AI is aware of tone, attachment, and crisis states, it must carry responsibility. That affects modeling choices, deployment decisions, and who gets access.",
+    ],
+  },
   {
     slug: "why-emotional-ai-is-more-than-a-feature",
     title: "Why emotional AI is more than a feature.",
+    href: "/resources/blog/why-emotional-ai-is-more-than-a-feature",
     summary:
       "Emotional intelligence is not a cosmetic layer; it changes what systems are allowed to do.",
     body: [
@@ -23,6 +40,7 @@ const posts: BlogPost[] = [
   {
     slug: "designing-eunoia-from-theory-to-architecture",
     title: "Designing Eunoia: from theory to architecture.",
+    href: "/resources/blog/designing-eunoia-from-theory-to-architecture",
     summary:
       "Eunoia is designed as an evolving engine, not a single frozen checkpoint.",
     body: [
@@ -33,6 +51,7 @@ const posts: BlogPost[] = [
   {
     slug: "utopian-space-as-a-launchpad",
     title: "Utopian Space as a launchpad, not a classroom.",
+    href: "/resources/blog/utopian-space-as-a-launchpad",
     summary:
       "The goal of Utopian Space is not certificates; it's to get people building.",
     body: [
