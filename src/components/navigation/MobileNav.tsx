@@ -1,7 +1,7 @@
-// components/navigation/MobileNav.tsx
+// src/components/navigation/MobileNav.tsx
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { NavLink } from "../../components/navigation/NavLink";
 
@@ -17,62 +17,62 @@ const navItems = [
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
+  const navRef = useRef<HTMLDivElement>(null);
+
+  // Close the menu if the user clicks outside of it
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    }
+    if (open) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [open]);
 
   return (
-    <>
+    <div className="relative" ref={navRef}>
+      {/* Menu Button */}
       <button
         type="button"
-        aria-label="Open navigation"
+        aria-label="Toggle navigation"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex items-center justify-center rounded-full border border-neutral-900 px-3 py-1 text-xs font-medium uppercase tracking-[0.16em]"
+        className="inline-flex items-center justify-center rounded-full bg-white border border-neutral-900 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-neutral-900 transition-colors hover:bg-neutral-100"
       >
-        Menu
+        {open ? "Close" : "Menu"}
       </button>
 
+      {/* Floating Dropdown Menu */}
       {open && (
-        <div className="fixed inset-0 z-50 bg-black/30 backdrop-blur-sm md:hidden">
-          <div className="absolute right-0 top-0 h-full w-[80%] max-w-xs bg-white shadow-xl border-l border-neutral-200">
-            <div className="flex items-center justify-between px-4 py-4 border-b border-neutral-200">
-              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-700">
-                SHV Groups
-              </span>
-              <button
-                type="button"
-                aria-label="Close navigation"
-                onClick={() => setOpen(false)}
-                className="text-xs text-neutral-600"
-              >
-                Close
-              </button>
-            </div>
+        <div className="absolute right-0 top-full mt-4 w-[90vw] max-w-[300px] rounded-3xl bg-white p-6 shadow-[0_20px_60px_rgba(15,23,42,0.15)] border border-neutral-200 md:hidden flex flex-col gap-6 z-50">
+          <nav className="flex flex-col gap-4 text-sm font-medium">
+            {navItems.map((item) => (
+              <div key={item.href} onClick={() => setOpen(false)}>
+                <NavLink href={item.href}>{item.label}</NavLink>
+              </div>
+            ))}
+          </nav>
 
-            <nav className="flex flex-col gap-4 px-4 py-4 text-sm">
-              {navItems.map((item) => (
-                <div key={item.href} onClick={() => setOpen(false)}>
-                  <NavLink href={item.href}>{item.label}</NavLink>
-                </div>
-              ))}
-            </nav>
-
-            <div className="mt-2 border-t border-neutral-200 px-4 py-4 flex flex-col gap-2 text-sm">
-              <Link
-                href="/login"
-                onClick={() => setOpen(false)}
-                className="text-neutral-700 hover:text-neutral-950"
-              >
-                Log in
-              </Link>
-              <Link
-                href="/signup"
-                onClick={() => setOpen(false)}
-                className="inline-flex items-center justify-center rounded-full border border-neutral-900 px-4 py-1.5 text-sm font-medium text-neutral-950 transition-colors hover:bg-neutral-950 hover:text-white"
-              >
-                Get started
-              </Link>
-            </div>
+          <div className="border-t border-neutral-100 pt-6 flex flex-col gap-3 text-sm">
+            <Link
+              href="/login"
+              onClick={() => setOpen(false)}
+              className="text-neutral-600 hover:text-neutral-950 text-center font-medium"
+            >
+              Log in
+            </Link>
+            <Link
+              href="/signup"
+              onClick={() => setOpen(false)}
+              className="inline-flex w-full items-center justify-center rounded-full border border-neutral-900 bg-neutral-950 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
+            >
+              Get started
+            </Link>
           </div>
         </div>
       )}
-    </>
+    </div>
   );
 }

@@ -76,15 +76,6 @@ export function Hero() {
           </Tabs>
         </div>
 
-        {/* MOBILE IMAGE */}
-        <div className="relative h-[300px] w-full md:hidden">
-           <Image 
-              src="/graphics/hero3.png" 
-              alt="Blue Graphic Visual"
-              fill
-              className="object-contain"
-            />
-        </div>
       </div>
 
       {/* DESKTOP IMAGE */}
