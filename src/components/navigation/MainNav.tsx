@@ -5,7 +5,6 @@ const navItems = [
   { href: "/products", label: "Products" },
   { href: "/research", label: "Research" },
   { href: "/divisions", label: "Divisions" },
-  { href: "/utopian-space", label: "Utopian Space" },
   { href: "/developers", label: "For Developers" },
   { href: "/company", label: "Company" },
   { href: "/resources", label: "Resources" },

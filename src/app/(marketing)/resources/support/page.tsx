@@ -1,5 +1,9 @@
 // app/(marketing)/resources/support/page.tsx
+"use client";
+
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export default function SupportPage() {
   return (
@@ -69,8 +73,41 @@ export default function SupportPage() {
 }
 
 function SupportForm() {
+  const router = useRouter();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    const form = e.currentTarget;
+    const data = new FormData(form);
+
+    try {
+      // IMPORTANT: Replace the URL below with your actual Formspree endpoint URL
+      const response = await fetch("https://formspree.io/f/mgonldeg", {
+        method: "POST",
+        body: data,
+        headers: {
+          Accept: "application/json",
+        },
+      });
+
+      if (response.ok) {
+        // Instant redirect to the custom thank you page!
+        router.push("/thank-you");
+      } else {
+        alert("There was an issue submitting your request. Please try again.");
+        setIsSubmitting(false);
+      }
+    } catch (error) {
+      alert("Network error. Please try again.");
+      setIsSubmitting(false);
+    }
+  };
+
   return (
-    <form className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-1.5">
         <label
           htmlFor="support-email"
@@ -80,9 +117,12 @@ function SupportForm() {
         </label>
         <input
           id="support-email"
+          name="email"
           type="email"
-          className="w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm outline-none ring-0 focus:border-neutral-900"
+          required
+          className="w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm outline-none ring-0 focus:border-neutral-900 transition-colors"
           placeholder="you@example.com"
+          disabled={isSubmitting}
         />
       </div>
 
@@ -95,7 +135,10 @@ function SupportForm() {
         </label>
         <select
           id="support-type"
-          className="w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm outline-none ring-0 focus:border-neutral-900"
+          name="type"
+          required
+          className="w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm outline-none ring-0 focus:border-neutral-900 transition-colors"
+          disabled={isSubmitting}
         >
           <option value="">Select a type</option>
           <option value="account">Account</option>
@@ -115,17 +158,21 @@ function SupportForm() {
         </label>
         <textarea
           id="support-message"
+          name="message"
           rows={5}
-          className="w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm outline-none ring-0 focus:border-neutral-900"
+          required
+          className="w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm outline-none ring-0 focus:border-neutral-900 transition-colors"
           placeholder="Include relevant context, steps to reproduce, or links."
+          disabled={isSubmitting}
         />
       </div>
 
       <button
         type="submit"
-        className="inline-flex items-center justify-center rounded-full bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
+        disabled={isSubmitting}
+        className="inline-flex items-center justify-center rounded-full bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white transition-all hover:bg-neutral-800 disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        Submit
+        {isSubmitting ? "Submitting..." : "Submit"}
       </button>
     </form>
   );

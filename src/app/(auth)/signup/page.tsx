@@ -21,7 +21,20 @@ export default function SignupPage() {
     const password = String(formData.get("password") || "");
 
     try {
+      // 1. Create the account in Firebase
       await signUpWithEmail(name, email, password);
+      
+      // 2. Silently trigger the automated welcome email in the background
+      // We don't await this so the user gets instantly redirected without waiting!
+      fetch("/api/auth/welcome", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, name }),
+      }).catch((err) => {
+        console.error("[SHV] Failed to dispatch welcome email:", err);
+      });
+
+      // 3. Send them straight to the command center
       router.push("/dashboard");
     } catch (err) {
       console.error("[SHV] Signup error:", err);
@@ -63,7 +76,7 @@ export default function SignupPage() {
                   id="name"
                   name="name"
                   required
-                  className="w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm outline-none focus:border-neutral-900"
+                  className="w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm outline-none focus:border-neutral-900 transition-colors"
                   placeholder="Your full name"
                 />
               </div>
@@ -81,7 +94,7 @@ export default function SignupPage() {
                   type="email"
                   required
                   autoComplete="email"
-                  className="w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm outline-none focus:border-neutral-900"
+                  className="w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm outline-none focus:border-neutral-900 transition-colors"
                   placeholder="you@example.com"
                 />
               </div>
@@ -100,7 +113,7 @@ export default function SignupPage() {
                   required
                   autoComplete="new-password"
                   minLength={8}
-                  className="w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm outline-none focus:border-neutral-900"
+                  className="w-full rounded-lg border border-neutral-200 bg-white px-3 py-2 text-sm outline-none focus:border-neutral-900 transition-colors"
                   placeholder="At least 8 characters"
                 />
               </div>
@@ -114,7 +127,7 @@ export default function SignupPage() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800 disabled:opacity-60"
+                className="mt-2 inline-flex w-full items-center justify-center rounded-full bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white transition-all hover:bg-neutral-800 disabled:opacity-60"
               >
                 {isSubmitting ? "Creating account…" : "Sign up"}
               </button>

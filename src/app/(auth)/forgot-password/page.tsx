@@ -77,7 +77,7 @@ export default function ForgotPasswordPage() {
               {sent && !error && (
                 <p className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-lg px-3 py-2">
                   If an account exists with that email, a reset link has been
-                  sent.
+                  sent. didn&apos;t receive it? Check your spam folder or try again in a few minutes.
                 </p>
               )}
 
