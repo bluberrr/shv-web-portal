@@ -12,7 +12,7 @@ export const metadata = {
       "Why the next era of AI will be defined by efficient architectures instead of brute force scaling.",
     url: "https://shvgroups.com/resources/blog/The-End-of-Brute-Force-AI",
     siteName: "SHV Groups",
-    images: ["/resources/blog/The-End-of-Brute-Force-AI/opengraph-image"],
+    images: ["/graphics/IMG_20260313_213907_279.png"],
     locale: "en_US",
     type: "article",
   },
@@ -22,7 +22,7 @@ export const metadata = {
     title: "The End of Brute Force: Why the Future of AI Isn't Bigger Models",
     description:
       "Why the next era of AI will be defined by efficient architectures instead of brute force scaling.",
-    images: ["/resources/blog/The-End-of-Brute-Force-AI/opengraph-image"],
+    images: ["/graphics/IMG_20260313_213907_279.png"],
   },
 
   authors: [{ name: "Shaurya Verma" }],
@@ -36,6 +36,8 @@ export default function Page() {
       "The End of Brute Force: Why the Future of AI Isn't Bigger Models",
     description:
       "Why the next era of AI will be defined by efficient architectures instead of brute force scaling.",
+    image: "/graphics/IMG_20260313_213907_279.png",
+
     author: {
       "@type": "Person",
       name: "Shaurya Verma",
