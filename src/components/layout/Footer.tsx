@@ -149,7 +149,22 @@ export function Footer() {
       className="w-16 h-10"
     />
   </a>
-</div>
+
+
+      <a
+    href="https://github.com/SHVGroups"
+    target="_blank"
+    rel="noopener noreferrer"
+    className="opacity-300 hover:opacity-100 transition-opacity"
+  >
+    <img
+      src="/icons/GIT.png"
+      alt="GitHub Logo"
+      aria-label="SHV Groups on GitHub"
+      className="w-10 h-12"
+    />
+  </a>
+ </div>
 
         </div>
       </div>
