@@ -1,0 +1,195 @@
+// src/components/navigation/navData.ts
+// One source of truth for the header menu, the mobile sheet, and the footer.
+// Add a page here and it appears in all three.
+
+export type NavLeaf = {
+  label: string;
+  href: string;
+  /** One short line. Shown in the mega menu, omitted on mobile. */
+  note?: string;
+  /** Small trailing marker, e.g. "Open source", "Beta". Sentence case. */
+  tag?: string;
+};
+
+export type NavColumn = {
+  heading: string;
+  links: NavLeaf[];
+};
+
+export type NavGroup = {
+  label: string;
+  /** The index page this group still owns. The menu accelerates it, not replaces it. */
+  href: string;
+  columns: NavColumn[];
+  /** Optional promoted item rendered as a panel on the right. */
+  feature?: {
+    title: string;
+    body: string;
+    href: string;
+    cta: string;
+  };
+};
+
+export const NAV: NavGroup[] = [
+  {
+    label: "Models",
+    href: "/models",
+    columns: [
+      {
+        heading: "Models",
+        links: [
+          { label: "Eunoia Omega", href: "/models/eunoia-omega", note: "Reasoning that gets cheaper with experience", tag: "In research" },
+          { label: "Eunoia Zeta", href: "/models/eunoia-zeta", note: "A state of its own", tag: "Restricted" },
+          { label: "Eunoia Sigma", href: "/models/eunoia-sigma", note: "Next states, not next tokens", tag: "In research" },
+        ],
+      },
+      {
+        heading: "Systems & platforms",
+        links: [
+          { label: "Eunoia-4b-mini", href: "/systems/eunoia-4b-mini", note: "Long-horizon layer for any model", tag: "Open" },
+          { label: "Velin", href: "/systems/velin", note: "Emotional presence" },
+          { label: "Arena", href: "https://arena.shvgroups.com", note: "Agents fight, ranked publicly" },
+        ],
+      },
+    ],
+    feature: {
+      title: "Eunoia",
+      body: "Not a model — the objective Omega, Zeta and Sigma are separate attempts at reaching.",
+      href: "/eunoia",
+      cta: "Read the programme",
+    },
+  },
+  {
+    label: "Research",
+    href: "/research",
+    columns: [
+      {
+        heading: "Programmes",
+        links: [
+          { label: "Axiom", href: "/research/axiom", note: "How intelligence finds stable structure" },
+          { label: "MG-SGLoRA", href: "/research/mg-sglora", note: "Model control without retraining", tag: "Restricted" },
+          { label: "CRSTO", href: "/research/crsto", note: "Behaviour-aware compression", tag: "Restricted" },
+        ],
+      },
+      {
+        heading: "More",
+        links: [
+          { label: "All research", href: "/research" },
+          { label: "Publication policy", href: "/research#policy" },
+        ],
+      },
+    ],
+  },
+  {
+    label: "Divisions",
+    href: "/divisions",
+    columns: [
+      {
+        heading: "Active",
+        links: [
+          {
+            label: "Tech & Research",
+            href: "/divisions/tech-and-research",
+            note: "Core AGI and foundational architectures",
+          },
+          {
+            label: "AI Systems",
+            href: "/divisions/ai-systems",
+            note: "APIs, infrastructure, deployment",
+          },
+        ],
+      },
+      {
+        heading: "Frontiers",
+        links: [
+          {
+            label: "BioEngineering & Neural Biology",
+            href: "/divisions/bioengineering-neural-biology",
+            tag: "In research",
+          },
+          { label: "Space, Defense & Robotics", href: "/divisions/space-defense-robotics", tag: "Planned" },
+          { label: "Creative & Arts", href: "/divisions/creative-and-arts", tag: "Planned" },
+        ],
+      },
+    ],
+  },
+  {
+    label: "For Developers",
+    href: "/developers",
+    columns: [
+      {
+        heading: "Build",
+        links: [
+          { label: "Documentation", href: "/developers/docs", note: "REST and streaming APIs" },
+          { label: "Quickstart", href: "/developers/quickstart", note: "First call in five minutes" },
+          { label: "Rate limits", href: "/developers/limits" },
+        ],
+      },
+      {
+        heading: "Operate",
+        links: [
+          { label: "Console", href: "/developers/console" },
+          { label: "Changelog", href: "/developers/changelog" },
+          { label: "Status", href: "/developers/status" },
+        ],
+      },
+    ],
+    feature: {
+      title: "Early access",
+      body: "Developer access is rolling out in phases. If you are building something serious, tell us about it.",
+      href: "/support",
+      cta: "Request access",
+    },
+  },
+  {
+    label: "Company",
+    href: "/company",
+    columns: [
+      {
+        heading: "About SHV",
+        links: [
+          { label: "About", href: "/company/about", note: "How SHV came together" },
+          { label: "Vision", href: "/company/vision", note: "The long-term view" },
+          { label: "Founder", href: "/company/founder" },
+        ],
+      },
+      {
+        heading: "Working with us",
+        links: [
+          { label: "Careers", href: "/company/careers", note: "Research, engineering, design" },
+          { label: "Contact", href: "/company/contact" },
+          { label: "AI safety framework", href: "/legal/ai-safety-framework" },
+        ],
+      },
+    ],
+  },
+  {
+    label: "Resources",
+    href: "/resources",
+    columns: [
+      {
+        heading: "Read",
+        links: [
+          { label: "Notebook", href: "/resources/blog", note: "Long-form notes on how SHV thinks" },
+          { label: "Press", href: "/resources/press" },
+          { label: "FAQ", href: "/resources/faq" },
+        ],
+      },
+      {
+        heading: "Events & help",
+        links: [
+          { label: "Events", href: "/resources/events" },
+          { label: "Lokaksema 2026", href: "https://lokaksema.shvgroups.com", note: "Global AI Wellbeing Summit" },
+          { label: "Support", href: "/resources/support" },
+        ],
+      },
+    ],
+  },
+];
+
+/** Flattened for the mobile sheet. */
+export const NAV_FLAT = NAV.map((g) => ({
+  label: g.label,
+  href: g.href,
+  links: g.columns.flatMap((c) => c.links),
+}));

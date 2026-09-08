@@ -1,24 +1,27 @@
-// app/page.tsx
+// src/app/page.tsx
 import { Hero } from "../components/home/Hero";
-import { ShvInOneLook } from "../components/home/ShvInOneLook";
-import { FeaturedProducts } from "../components/home/FeaturedProducts";
+import { ModelsRail } from "../components/home/ModelsRail";
+import { FrontiersCinema } from "../components/home/FrontiersCinema";
 import { ResearchSection } from "../components/home/ResearchSection";
-import { DivisionsSection } from "../components/home/DivisionsSection";
-import { UtopianHighlight } from "../components/home/UtopianHighlight";
-import { EventsStrip } from "../components/home/EventsStrip";
-import { BlogStrip } from "../components/home/BlogStrip";
+import { PlatformsSection } from "../components/home/PlatformsSection";
+import { NotebookSection } from "../components/home/NotebookSection";
+import { ResponsibleAgi } from "../components/home/ResponsibleAgi";
+import { ClosingBand } from "../components/home/ClosingBand";
 
 export default function HomePage() {
   return (
     <>
       <Hero />
-      <ShvInOneLook />
-      <FeaturedProducts />
+      <ModelsRail />
+      <FrontiersCinema />
       <ResearchSection />
-      <DivisionsSection />
-      <UtopianHighlight />
-      <EventsStrip />
-      <BlogStrip />
+      <PlatformsSection />
+      <NotebookSection />
+      {/* ClosingBand renders at the foot of the curtain's scroll spacer,
+          so the black panel lifts away to reveal it. */}
+      <ResponsibleAgi>
+        <ClosingBand />
+      </ResponsibleAgi>
     </>
   );
 }

@@ -1,8 +1,80 @@
+/* ============================================================================
+   SHV GROUPS — src/app/globals.css
+   Full replacement. Everything your old file defined still exists, so inner
+   pages keep working; the definitions behind them got better.
+
+   Sections marked  [OPTIONAL]  are commented out. Read the note above each
+   one and uncomment if you want it. Nothing optional is required for the
+   homepage to work.
+   ============================================================================ */
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* === Base resets & typography === */
+/* ============================================================================
+   1. TOKENS
+   Every value the site uses lives here. Change a brand colour in one place.
+   ============================================================================ */
+
+:root {
+  /* --- surfaces --- */
+  --paper: #ffffff;
+  --mist: #f4f4f8;          /* filled card surface */
+  --mist-hover: #ececf4;
+  --ink-black: #06060a;     /* the black the curtain and cinema use */
+
+  /* --- text --- */
+  --ink: #0b0b12;
+  --ink-2: #4a4a58;
+  --ink-3: #8b8b99;
+
+  /* --- brand --- */
+  --violet: #4436e8;
+  --violet-soft: #9b8cff;
+  --sky: #2aa7ff;
+  --deep: #1b1a5e;
+
+  /* --- lines ---
+     Hairlines as a change in light, never as a visible stroke. */
+  --line: rgba(11, 11, 18, 0.09);
+  --line-strong: rgba(11, 11, 18, 0.16);
+  --line-inverse: rgba(255, 255, 255, 0.12);
+
+  /* --- motion ---
+     ONE curve for the entire site. If something needs a different curve,
+     it probably needs a different idea instead. */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 400ms;
+  --t-mid: 700ms;
+  --t-slow: 1200ms;
+
+  /* --- radii ---
+     Scaled by role, not one value on everything. Nothing is square. */
+  --r-sm: 14px;
+  --r-md: 20px;
+  --r-lg: 26px;
+  --r-xl: 34px;
+  --r-pill: 999px;
+
+  /* --- rhythm ---
+     Band spacing is the single biggest reason a page reads as "designed"
+     rather than "documented". These are deliberately large. */
+  --band: clamp(96px, 13vw, 180px);
+  --band-sm: clamp(64px, 8vw, 112px);
+  --gut: clamp(20px, 5vw, 72px);
+  --measure: 68ch;
+
+  /* --- elevation ---
+     Large and soft, never tight and dark. */
+  --shadow-sm: 0 2px 8px -4px rgba(11, 11, 18, 0.12);
+  --shadow-md: 0 18px 44px -22px rgba(11, 11, 18, 0.28);
+  --shadow-lg: 0 40px 90px -40px rgba(11, 11, 18, 0.38);
+}
+
+/* ============================================================================
+   2. BASE
+   ============================================================================ */
 
 *,
 *::before,
@@ -11,108 +83,16 @@
 }
 
 html {
-  scroll-behavior: smooth;
-}
+  /* NOTE: `scroll-behavior: smooth` is deliberately ABSENT.
+     It makes the browser interpolate scroll position while ScrollTrigger is
+     also interpolating it. Pinned + scrubbed sequences stutter or never
+     resolve. Do not put it back. Use a scroll library if you want smoothing
+     (see the Lenis note in section 11). */
 
-body {
-  margin: 0;
-  background-color: #ffffff;
-  color: #0a0a0a;
-}
-
-/* Use Inter as global font via CSS variable from layout.tsx */
-body {
-  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-}
-
-/* Container helper – same across whole site */
-.container {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
-}
-
-@media (min-width: 768px) {
-  .container {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .container {
-    padding-left: 2rem;
-    padding-right: 2rem;
-  }
-}
-
-/* Smooth section spacing */
-.section {
-  padding-top: 4.5rem;
-  padding-bottom: 4.5rem;
-}
-
-@media (min-width: 1024px) {
-  .section {
-    padding-top: 5.5rem;
-    padding-bottom: 5.5rem;
-  }
-}
-
-/* Soft focus states */
-button:focus-visible,
-a:focus-visible {
-  outline: 2px solid #111111;
-  outline-offset: 2px;
-}
-
-/* Remove default list styles where needed */
-ul.unstyled,
-ol.unstyled {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-/* Subtle divider */
-.hr-soft {
-  border-top: 1px solid rgba(12, 12, 12, 0.06);
-}
-
-/* Card base utilities (used with Tailwind classes) */
-.card-base {
-  border-radius: 1rem;
-  border: 1px solid #e5e5e5;
-  background-color: #ffffff;
-}
-
-/* Simple fade-up animation for sections */
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.fade-up {
-  animation: fade-up 400ms ease-out forwards;
-}
-
-/* Prevent image dragging ghost lines in hero graphics */
-img {
-  -webkit-user-drag: none;
-}
-
-html {
-  /* default browser is 16px – bump it up */
+  /* Your original root-size ramp, preserved so inner pages keep their
+     proportions. See [OPTIONAL A] if you ever want to normalise it. */
   font-size: 17px;
+  -webkit-text-size-adjust: 100%;
 }
 
 @media (min-width: 1280px) {
@@ -121,13 +101,827 @@ html {
   }
 }
 
-/* Smaller typography just for the header/nav bar */
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11"; /* Inter's nicer glyphs */
+
+  /* clip, not hidden — `overflow-x: hidden` on body can break position:sticky
+     in some browsers, and you have a sticky header. */
+  overflow-x: clip;
+}
+
+/* Headings default to tight, not loose. Weight 500, not 600 — at large sizes
+   semibold reads as shouting. */
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  text-wrap: balance; /* stops one orphaned word on the last line */
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+/* Anchors clear the sticky header instead of hiding under it */
+[id] {
+  scroll-margin-top: 96px;
+}
+
+::selection {
+  background: var(--violet);
+  color: #fff;
+}
+
+/* ============================================================================
+   3. FOCUS
+   Visible, on-brand, and never removed.
+   ============================================================================ */
+
+:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 3px;
+}
+
+/* ============================================================================
+   4. LAYOUT
+   ============================================================================ */
+
+/* Widened from 1200 to 1320 to match the header pill — they were mismatched,
+   which is why content looked narrower than the nav above it. */
+.container {
+  width: 100%;
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--gut);
+  padding-right: var(--gut);
+}
+
+/* Full-bleed escape hatch for rails and slabs that should touch the edges */
+.container-bleed {
+  margin-left: calc(-1 * var(--gut));
+  margin-right: calc(-1 * var(--gut));
+  padding-left: var(--gut);
+  padding-right: var(--gut);
+}
+
+/* Was 4.5rem / 5.5rem — roughly 90px. That cramping is a large part of why
+   the page read as a document. Now 96–180px. */
+.section {
+  padding-top: var(--band);
+  padding-bottom: var(--band);
+}
+
+.section-sm {
+  padding-top: var(--band-sm);
+  padding-bottom: var(--band-sm);
+}
+
+.section-top {
+  padding-top: var(--band);
+  padding-bottom: 0;
+}
+
+.section-bottom {
+  padding-top: 0;
+  padding-bottom: var(--band);
+}
+
+/* Section head: heading left, "all X" link right, aligned on the baseline */
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 52px;
+}
+
+.head-copy {
+  max-width: 40ch;
+  margin-top: 14px;
+  font-size: 16px;
+  color: var(--ink-3);
+}
+
+@media (max-width: 640px) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+/* ============================================================================
+   5. TYPE SCALE
+   Sized in px/clamp so it is immune to the root font-size ramp above.
+   Use these on the homepage; Tailwind text-* still works everywhere else.
+   ============================================================================ */
+
+.t-display {
+  font-size: clamp(46px, 7.4vw, 104px);
+  line-height: 1.02;
+  letter-spacing: -0.042em;
+  font-weight: 500;
+}
+
+.t-h1 {
+  font-size: clamp(36px, 5vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+}
+
+.t-h2 {
+  font-size: clamp(30px, 3.6vw, 50px);
+  line-height: 1.04;
+  letter-spacing: -0.028em;
+  font-weight: 500;
+}
+
+.t-h3 {
+  font-size: clamp(20px, 1.7vw, 23px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+.t-lede {
+  font-size: clamp(16.5px, 1.4vw, 20px);
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.t-body {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
+.t-meta {
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--ink-3);
+}
+
+/* Long-form prose: keep lines under ~75 characters */
+.prose-measure {
+  max-width: var(--measure);
+}
+
+/* ============================================================================
+   6. SURFACES
+   The single most important change in this file.
+
+   OLD: .card-base was white with a 1px grey border. An outlined box says
+   "list item". A filled surface with media on top says "card". This one rule
+   is most of why the old site read as text in boxes.
+   ============================================================================ */
+
+.card-base {
+  border-radius: var(--r-lg);
+  border: 0;
+  background-color: var(--mist);
+  overflow: hidden;
+}
+
+/* If a specific place genuinely needs the old outlined look, use this
+   explicitly rather than reverting .card-base. */
+.card-outline {
+  border-radius: var(--r-md);
+  border: 1px solid var(--line);
+  background-color: var(--paper);
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.card-outline:hover {
+  border-color: var(--line-strong);
+}
+
+/* Media frame. Put the image or video inside; the scale-in on hover is the
+   ONLY hover motion on the site. Cards do not lift, tilt, or glow. */
+.media {
+  position: relative;
+  overflow: hidden;
+  background: var(--mist);
+}
+
+.media > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--t-slow) var(--ease);
+}
+
+.group:hover .media > *,
+.card-base:hover .media > * {
+  transform: scale(1.035);
+}
+
+.media-4x5 { aspect-ratio: 4 / 5; }
+.media-16x9 { aspect-ratio: 16 / 9; }
+.media-16x10 { aspect-ratio: 16 / 10; }
+
+/* Row: thumbnail + title, for sidebars beside a featured item */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px;
+  border-radius: var(--r-md);
+  background: var(--mist);
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.row:hover {
+  background: var(--mist-hover);
+}
+
+.row-thumb {
+  position: relative;
+  flex: 0 0 auto;
+  width: 84px;
+  height: 84px;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* ============================================================================
+   7. CONTROLS
+   ============================================================================ */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: #fff;
+  font-size: 15.5px;
+  font-weight: 500;
+  transition: opacity var(--t-fast) var(--ease);
+}
+
+.pill:hover {
+  opacity: 0.88;
+}
+
+.pill-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border-radius: var(--r-pill);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 15.5px;
+  font-weight: 500;
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.pill-ghost:hover {
+  background: rgba(11, 11, 18, 0.04);
+}
+
+/* Status/category chip. Sentence case — NOT uppercase-tracked-out, which
+   appeared above every section before and read as template chrome. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: var(--r-pill);
+  background: rgba(11, 11, 18, 0.055);
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.chip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--violet);
+}
+
+/* Underline that grows in weight on hover instead of appearing from nothing */
+.link-rule {
+  display: inline-block;
+  padding-bottom: 5px;
+  font-size: 15px;
+  color: var(--ink-2);
+  box-shadow: inset 0 -1px 0 var(--line);
+  transition: box-shadow var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.link-rule:hover {
+  color: var(--ink);
+  box-shadow: inset 0 -1px 0 var(--ink);
+}
+
+.arrow-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-pill);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.arrow-btn:hover {
+  background: var(--mist);
+}
+
+.arrow-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* ============================================================================
+   8. RAIL
+   Horizontal snapping carousel. Scrollbar hidden without breaking keyboard
+   or trackpad scrolling.
+   ============================================================================ */
+
+.shv-rail {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.shv-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.shv-rail > * {
+  flex: 0 0 clamp(276px, 30vw, 392px);
+  scroll-snap-align: start;
+}
+
+/* ============================================================================
+   9. NAVIGATION
+   Add className="site-nav" to the rounded pill <div> inside Header.tsx.
+   Dark sections set html[data-nav="dark"] and the header inverts.
+   ============================================================================ */
+
+.site-nav {
+  transition: background-color var(--t-mid) var(--ease),
+    color var(--t-mid) var(--ease), border-color var(--t-mid) var(--ease),
+    box-shadow var(--t-mid) var(--ease);
+}
+
+html[data-nav="dark"] .site-nav {
+  background-color: rgba(20, 20, 32, 0.5);
+  border-color: var(--line-inverse);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 12px 40px -18px rgba(0, 0, 0, 0.8);
+}
+
+html[data-nav="dark"] .site-nav a,
+html[data-nav="dark"] .site-nav span,
+html[data-nav="dark"] .site-nav button {
+  color: #ffffff;
+}
+
+/* Invert the "Get started" pill so it stays legible on black */
+html[data-nav="dark"] .site-nav .pill,
+html[data-nav="dark"] .site-nav a[href="/signup"] {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--ink);
+}
+
+/* ============================================================================
+   10. DARK BANDS
+   For any section that goes black. Alternating light and dark zones is a
+   large part of why Apple pages feel structured rather than continuous.
+   ============================================================================ */
+
+.band-dark {
+  background: var(--ink-black);
+  color: #fff;
+}
+
+.band-dark .t-lede,
+.band-dark .t-body {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.band-dark .t-meta {
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.band-dark .card-base,
+.band-dark .row {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.band-dark .row:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.band-dark .chip {
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.band-dark .link-rule {
+  color: rgba(255, 255, 255, 0.8);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.band-dark .link-rule:hover {
+  color: #fff;
+  box-shadow: inset 0 -1px 0 #fff;
+}
+
+/* ============================================================================
+   11. MOTION
+   The whole vocabulary. Things emerge from depth — blur clears, a small rise,
+   a slight scale. Nothing slides sideways, nothing rotates, nothing bounces.
+   ============================================================================ */
+
+.rise {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(8px);
+}
+
+.rise.is-in {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+  transition: opacity var(--t-slow) var(--ease),
+    transform var(--t-slow) var(--ease), filter var(--t-slow) var(--ease);
+}
+
+.rise-d1.is-in { transition-delay: 100ms; }
+.rise-d2.is-in { transition-delay: 220ms; }
+.rise-d3.is-in { transition-delay: 340ms; }
+
+/* Your old .fade-up, kept so existing pages don't break. Prefer .rise. */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fade-up 400ms var(--ease) forwards;
+}
+
+/* Reduced motion: kill animation, keep everything readable and in place. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .rise {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* If you ever want smooth scrolling back, do NOT use scroll-behavior.
+   Install Lenis (`npm i lenis`) and add ScrollTrigger.update as its callback —
+   it cooperates with pinning instead of fighting it. */
+
+/* ============================================================================
+   12. MISC — kept from your original file
+   ============================================================================ */
+
+ul.unstyled,
+ol.unstyled {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hr-soft {
+  border-top: 1px solid var(--line);
+}
+
 .header-compact {
   font-size: 10px;
 }
 
-@media (min-width: 50px) {
-  .header-compact {
-    font-size: 10px;
+/* ============================================================================
+   [OPTIONAL A] — NORMALISE THE ROOT FONT SIZE
+   ----------------------------------------------------------------------------
+   Your html font-size goes 17px -> 20px above 1280. That means every rem on
+   the site silently grows ~18% on a large monitor, which is why spacing and
+   type feel different between laptop and desktop.
+
+   The clean fix is 16px everywhere with clamp() doing the responsive work.
+   It WILL shrink every rem-based size on inner pages, so do it when you have
+   time to walk the whole site, not on a Friday.
+
+html {
+  font-size: 16px;
+}
+
+@media (min-width: 1280px) {
+  html {
+    font-size: 16px;
+  }
+}
+   ============================================================================ */
+
+/* ============================================================================
+   [OPTIONAL B] — AMBIENT ORBS
+   ----------------------------------------------------------------------------
+   A large, very soft brand-coloured bloom behind a section. Keeps the page
+   from reading as flat white without adding a visible graphic. Use on AT MOST
+   two sections — past that it becomes wallpaper.
+
+   Usage: <section class="section has-orb"> ... </section>
+
+.has-orb {
+  position: relative;
+  isolation: isolate;
+}
+
+.has-orb::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -10%;
+  right: -5%;
+  width: min(60vw, 780px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(68, 54, 232, 0.16) 0%,
+    rgba(42, 167, 255, 0.1) 40%,
+    transparent 70%
+  );
+  filter: blur(60px);
+  pointer-events: none;
+}
+
+.has-orb-left::before {
+  right: auto;
+  left: -10%;
+}
+   ============================================================================ */
+
+/* ============================================================================
+   [OPTIONAL C] — FILM GRAIN
+   ----------------------------------------------------------------------------
+   A faint noise layer over dark sections. Stops large black areas from
+   banding on cheap monitors and gives blurred gradients a physical quality.
+   Very subtle by design — if you can clearly see it, turn the opacity down.
+
+   Usage: <div class="grain"></div> as the last child of a dark section.
+
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+   ============================================================================ */
+
+/* ============================================================================
+   [OPTIONAL D] — GLASS PANEL
+   ----------------------------------------------------------------------------
+   For anything that floats over content: the header already does this, but
+   modals, dropdowns and the mobile nav sheet benefit too.
+
+.glass {
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(22px) saturate(1.6);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), var(--shadow-md);
+}
+
+.glass-dark {
+  background: rgba(20, 20, 32, 0.5);
+  backdrop-filter: blur(22px) saturate(1.6);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), var(--shadow-lg);
+}
+   ============================================================================ */
+
+/* ============================================================================
+   [OPTIONAL E] — CUSTOM SCROLLBAR
+   ----------------------------------------------------------------------------
+   Quieter than the OS default on Windows, where the default is a wide grey
+   slab that fights a white page. Leave off if you want native behaviour.
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(11, 11, 18, 0.2) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(11, 11, 18, 0.18);
+  border-radius: 999px;
+  border: 3px solid var(--paper);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 11, 18, 0.3);
+}
+   ============================================================================ */
+
+/* ============================================================================
+   [OPTIONAL F] — GRADIENT TEXT
+   ----------------------------------------------------------------------------
+   Included because you will want it at some point. A caution: gradient
+   headlines are one of the strongest "generated site" signals right now, and
+   your black-on-white headline with a live field behind it is stronger. If
+   you use it, use it once, on one word of one heading, nowhere else.
+
+.text-gradient {
+  background: linear-gradient(96deg, var(--violet) 0%, var(--sky) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+   ============================================================================ */
+
+/* ============================================================================
+   [OPTIONAL G] — PRINT
+   ----------------------------------------------------------------------------
+   Research pages get printed and PDF'd more than you'd think.
+
+@media print {
+  .site-nav,
+  footer,
+  canvas,
+  .shv-rail .arrow-btn {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .section {
+    padding: 24px 0;
+  }
+
+  a::after {
+    content: " (" attr(href) ")";
+    font-size: 11px;
+    color: #555;
+  }
+}
+   ============================================================================ */
+
+/* Content that clears from blur when it swaps (the audience switcher).
+   Same motion idea as the rest of the page: emerge from depth, never slide. */
+@keyframes shv-clear {
+  from { opacity: 0; filter: blur(10px); transform: translateY(10px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+.shv-clear {
+  animation: shv-clear var(--t-mid) var(--ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shv-clear { animation: none; }
+}
+
+/* ============================================================================
+   FIGURES
+   Stroke-draw for hand-built SVG figures. CSS only — no scroll listener, no
+   chart library. Disabled entirely under reduced motion.
+   ============================================================================ */
+
+@keyframes fig-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.fig-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: fig-draw 1.6s var(--ease) 0.15s forwards;
+}
+
+/* Dashed paths must NOT go through .fig-draw: that class sets
+   stroke-dasharray, and CSS beats the SVG presentation attribute, which
+   turns an intended 6/7 dash into 1-unit dots. They fade in instead. */
+.fig-fade {
+  opacity: 0;
+  animation: fig-fade 900ms var(--ease) 900ms forwards;
+}
+
+@keyframes fig-fade {
+  to { opacity: 1; }
+}
+
+.fig-draw-1 { animation-delay: 0.15s; }
+.fig-draw-2 { animation-delay: 0.35s; }
+.fig-draw-3 { animation-delay: 0.55s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fig-draw,
+  .fig-fade {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    animation: none;
+  }
+}
+
+/* ============================================================================
+   VERTICAL SCROLL COLUMN
+   Used beside a featured item. Scrollbar hidden, and the bottom edge is
+   masked so the list visibly continues rather than stopping dead — that fade
+   is the only affordance telling the reader there is more below.
+   ============================================================================ */
+
+.shv-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-y: contain;
+}
+
+.shv-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .shv-scroll {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 26px,
+      #000 calc(100% - 56px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0,
+      #000 26px,
+      #000 calc(100% - 56px),
+      transparent 100%
+    );
   }
 }

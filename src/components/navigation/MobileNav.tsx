@@ -1,72 +1,122 @@
 // src/components/navigation/MobileNav.tsx
 "use client";
 
-import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { NavLink } from "../../components/navigation/NavLink";
-
-const navItems = [
-  { href: "/products", label: "Products" },
-  { href: "/research", label: "Research" },
-  { href: "/divisions", label: "Divisions" },
-  { href: "/utopian-space", label: "Utopian Space" },
-  { href: "/developers", label: "For Developers" },
-  { href: "/company", label: "Company" },
-  { href: "/resources", label: "Resources" },
-];
+import { useEffect, useRef, useState } from "react";
+import { NAV_FLAT } from "./navData";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
-  const navRef = useRef<HTMLDivElement>(null);
+  const [section, setSection] = useState<string | null>(null);
+  const ref = useRef<HTMLDivElement>(null);
 
-  // Close the menu if the user clicks outside of it
   useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (navRef.current && !navRef.current.contains(event.target as Node)) {
-        setOpen(false);
-      }
-    }
-    if (open) {
-      document.addEventListener("mousedown", handleClickOutside);
-    }
-    return () => document.removeEventListener("mousedown", handleClickOutside);
+    if (!open) return;
+    const onDown = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
   }, [open]);
 
+  const close = () => {
+    setOpen(false);
+    setSection(null);
+  };
+
   return (
-    <div className="relative" ref={navRef}>
-      {/* Menu Button */}
+    <div className="relative" ref={ref}>
       <button
         type="button"
         aria-label="Toggle navigation"
+        aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex items-center justify-center rounded-full bg-white border border-neutral-900 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-neutral-900 transition-colors hover:bg-neutral-100"
+        className="inline-flex items-center justify-center rounded-full border border-neutral-900 bg-white px-4 py-1.5 text-xs font-medium text-neutral-900 transition-colors hover:bg-neutral-100"
       >
         {open ? "Close" : "Menu"}
       </button>
 
-      {/* Floating Dropdown Menu */}
       {open && (
-        <div className="absolute right-0 top-full mt-4 w-[90vw] max-w-[300px] rounded-3xl bg-white p-6 shadow-[0_20px_60px_rgba(15,23,42,0.15)] border border-neutral-200 md:hidden flex flex-col gap-6 z-50">
-          <nav className="flex flex-col gap-4 text-sm font-medium">
-            {navItems.map((item) => (
-              <div key={item.href} onClick={() => setOpen(false)}>
-                <NavLink href={item.href}>{item.label}</NavLink>
-              </div>
-            ))}
-          </nav>
+        <div className="shv-clear absolute right-0 top-full z-50 mt-4 flex max-h-[75svh] w-[92vw] max-w-[340px] flex-col gap-1 overflow-y-auto rounded-[28px] border border-neutral-200 bg-white p-4 shadow-[0_20px_60px_rgba(15,23,42,0.15)] md:hidden">
+          {NAV_FLAT.map((group) => {
+            const expanded = section === group.label;
+            return (
+              <div key={group.label}>
+                <button
+                  type="button"
+                  aria-expanded={expanded}
+                  onClick={() => setSection(expanded ? null : group.label)}
+                  className="flex w-full items-center justify-between rounded-2xl px-3 py-3 text-left text-[15px] font-medium transition-colors hover:bg-[#f4f4f8]"
+                >
+                  {group.label}
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 15 15"
+                    fill="none"
+                    aria-hidden
+                    style={{
+                      transform: expanded ? "rotate(90deg)" : "none",
+                      transition: "transform 400ms cubic-bezier(.16,1,.3,1)",
+                    }}
+                  >
+                    <path
+                      d="m5.5 3 4.5 4.5L5.5 12"
+                      stroke="currentColor"
+                      strokeWidth="1.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
 
-          <div className="border-t border-neutral-100 pt-6 flex flex-col gap-3 text-sm">
+                {expanded && (
+                  <ul className="shv-clear mb-1 flex flex-col gap-0.5 pb-2 pl-3">
+                    {group.links.map((link) => (
+                      <li key={link.href}>
+                        <Link
+                          href={link.href}
+                          onClick={close}
+                          className="block rounded-xl px-3 py-2 text-[14.5px] text-neutral-600 transition-colors hover:bg-[#f4f4f8] hover:text-neutral-950"
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                    <li>
+                      <Link
+                        href={group.href}
+                        onClick={close}
+                        className="block rounded-xl px-3 py-2 text-[14.5px] text-neutral-400 transition-colors hover:text-neutral-950"
+                      >
+                        Everything in {group.label}
+                      </Link>
+                    </li>
+                  </ul>
+                )}
+              </div>
+            );
+          })}
+
+          <div className="mt-2 flex flex-col gap-2.5 border-t border-neutral-100 pt-4">
             <Link
               href="/login"
-              onClick={() => setOpen(false)}
-              className="text-neutral-600 hover:text-neutral-950 text-center font-medium"
+              onClick={close}
+              className="text-center text-sm font-medium text-neutral-600 hover:text-neutral-950"
             >
               Log in
             </Link>
             <Link
               href="/signup"
-              onClick={() => setOpen(false)}
-              className="inline-flex w-full items-center justify-center rounded-full border border-neutral-900 bg-neutral-950 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
+              onClick={close}
+              className="inline-flex w-full items-center justify-center rounded-full bg-neutral-950 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
             >
               Get started
             </Link>

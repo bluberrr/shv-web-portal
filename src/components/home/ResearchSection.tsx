@@ -1,52 +1,33 @@
-// components/home/ResearchSection.tsx
-import Link from "next/link";
-import { ResearchCard } from "../../components/research/ResearchCard";
+// src/components/home/ResearchSection.tsx
+// One large featured paper beside a scrolling column. No card backgrounds —
+// the image is the card and the text sits under it on the page surface.
+import { FeatureScroll } from "./FeatureScroll";
 
-const researchItems = [
-  {
-    title: "Emotional presence as a core layer, not a UX add-on.",
-    href: "/research/emotional-presence-core-layer",
-    tag: "Emotional AI",
-  },
-  {
-    title: "Designing Eunoia Sigma around neuroplasticity.",
-    href: "/research/eunoia-sigma-neuroplasticity",
-    tag: "World models",
-  },
-  {
-    title: "Tiered access architecture for AGI safety.",
-    href: "/research/tiered-agi-access",
-    tag: "Safety",
-  },
+const FEATURED = {
+  title: "MG-SGLoRA: steering a trained model without retraining it",
+  href: "/research/mg-sglora",
+  tag: "Model control",
+  summary:
+    "Changing what a model does after training usually means an expensive fine-tune or a fragile prompt. This is the third option: sparse to apply, and reversible.",
+  media: "mg-sglora" as const,
+};
+
+const ITEMS = [
+  { title: "Axiom: how intelligence finds stable structure", href: "/research/axiom", tag: "Foundational research", media: "axiom" as const },
+  { title: "CRSTO: behaviour-aware compression", href: "/research/crsto", tag: "Compression", media: "crsto" as const },
+  { title: "Publishing when there are results, and not before", href: "/research", tag: "Policy", media: "research-policy" as const },
 ];
 
 export function ResearchSection() {
   return (
-    <section className="section">
-      <div className="container space-y-6">
-        <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">
-              Research
-            </p>
-            <h2 className="text-lg font-semibold tracking-tight sm:text-xl">
-              Research that feeds the stack.
-            </h2>
-          </div>
-          <Link
-            href="/research"
-            className="text-xs font-medium text-neutral-900 underline-offset-4 hover:underline"
-          >
-            Explore research →
-          </Link>
-        </div>
-
-        <div className="grid gap-4 md:grid-cols-3">
-          {researchItems.map((item) => (
-            <ResearchCard key={item.href} {...item} />
-          ))}
-        </div>
-      </div>
-    </section>
+    <FeatureScroll
+      id="research"
+      heading="Research that feeds the stack."
+      sub="Everything we publish is something we needed ourselves first."
+      allHref="/research"
+      allLabel="All research"
+      featured={FEATURED}
+      items={ITEMS}
+    />
   );
 }
