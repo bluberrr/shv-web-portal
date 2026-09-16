@@ -6,7 +6,6 @@
 // Pages that do not exist yet are marked TODO. They will not 404 silently —
 // build them or remove the link before this goes live.
 import Link from "next/link";
-import { title } from "process";
 
 type Column = {
   title: string;
