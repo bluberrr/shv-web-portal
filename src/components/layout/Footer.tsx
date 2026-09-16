@@ -6,6 +6,7 @@
 // Pages that do not exist yet are marked TODO. They will not 404 silently —
 // build them or remove the link before this goes live.
 import Link from "next/link";
+import { title } from "process";
 
 type Column = {
   title: string;
@@ -52,7 +53,18 @@ const COLUMNS: Column[] = [
       { label: "Founder", href: "/company/founder" },
     ],
   },
+    
+{
  
+    title: "Eunoia Foundation",
+    links: [
+      { label: "Project Tulips", href: "/tulips" },
+      { label: "Charter", href: "/tulips/charter" },
+      { label: "Join the committee", href: "/tulips/join" },
+
+
+  ]
+},
 
 { 
 title: "Platforms",

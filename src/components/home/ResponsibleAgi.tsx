@@ -260,10 +260,10 @@ export function ResponsibleAgi({ children }: { children?: ReactNode }) {
           </p>
           <Link
             data-c-item
-            href="/legal/ai-safety-framework"
+            href="/tulips"
             className="pointer-events-auto mt-9 inline-block pb-1.5 text-[15px] text-white/80 shadow-[inset_0_-1px_0_rgba(255,255,255,.28)] transition-colors duration-300 hover:text-white"
           >
-            Read the safety framework
+            Learn About Project Tulips, AGI Safety and Alignment Committee
           </Link>
         </div>
       </div>
