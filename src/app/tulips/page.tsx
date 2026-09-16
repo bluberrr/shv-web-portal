@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     siteName: "SHV Groups",
     images: [
       {
-        url: "/video/tulipbloomblurredgif.gif", // Next.js prepends metadataBase
+        url: "/media/tulips.png", // Next.js prepends metadataBase
         width: 1200,
         height: 630,
         alt: "Project Tulips",
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: "Project Tulips · SHV Groups",
     description:
       "The Eunoia Foundation AGI Safety and Alignment Committee.",
-    images: ["/video/tulipbloomblurredgif.gif"],
+    images: ["/media/tulips.png"], // Next.js prepends metadataBase
   },
 };
 
