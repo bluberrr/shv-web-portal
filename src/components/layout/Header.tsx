@@ -132,7 +132,7 @@ export function Header() {
     <header
       ref={shellRef}
       onMouseLeave={leave}
-      className="sticky top-3 z-50 px-4"
+      className="sticky top-3 z-50 px-3 md:px-4"
       style={{
         transform: "translate3d(0,0,0)",
         transition: "transform 450ms cubic-bezier(.16,1,.3,1)",
@@ -141,7 +141,7 @@ export function Header() {
     >
       <div className="relative mx-auto w-full max-w-[1320px]">
         <div
-          className="site-nav flex w-full items-center gap-6 rounded-full border border-neutral-200 px-6 py-2.5"
+          className="site-nav flex w-full items-center gap-3 rounded-full border border-neutral-200 py-2 pl-4 pr-2 md:gap-6 md:px-6 md:py-2.5"
           style={{
             // Blur dropped from 22px to 10px. Its cost scales with radius, and
             // this sits over an animating canvas, so it is re-blurred every
@@ -153,10 +153,10 @@ export function Header() {
             contain: "paint",
           }}
         >
-          <Link href="/" className="flex shrink-0 items-center gap-3">
+          <Link href="/" className="flex shrink-0 items-center gap-2.5 md:gap-3">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/shv-logo.svg" alt="SHV Groups" className="h-7 w-auto" />
-            <span className="whitespace-nowrap text-[0.78rem] font-semibold uppercase tracking-[0.22em]">
+            <img src="/shv-logo.svg" alt="" className="h-6 w-auto md:h-7" />
+            <span className="whitespace-nowrap text-[0.72rem] font-semibold uppercase tracking-[0.2em] md:text-[0.78rem] md:tracking-[0.22em]">
               SHV GROUPS
             </span>
           </Link>

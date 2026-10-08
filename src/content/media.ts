@@ -45,29 +45,16 @@ export const MEDIA = {
   "eunoia-omega": {
     alt: "Eunoia Omega",
     kind: "video",
-    seed: 0,
     src: "/media/omega.mp4",
+    seed: 0,
   },
-  "eunoia-zeta": { 
-    alt: "Eunoia Zeta",
-     src: "/media/zeta.png",
-    seed: 0 },
-  "eunoia-sigma": { 
-    alt: "Eunoia Sigma",
-     src: "/media/sigma.png",
-    seed: 0 },
+  "eunoia-zeta": { alt: "Eunoia Zeta", src: "/media/zeta.png", seed: 0 },
+  "eunoia-sigma": { alt: "Eunoia Sigma", src: "/media/sigma.png", seed: 0 },
   "eunoia-agi": { alt: "The Eunoia programme", seed: 3 },
 
   /* --------------------------------------------------------- systems */
-  "eunoia-4b-mini": { 
-    alt: "Eunoia-4b-mini",
-     src: "/media/4b.png",
-    seed: 0 },
-
-  velin: { 
-    alt: "Velin",
-     src: "/media/v2.png",
-    seed: 0 },
+  "eunoia-4b-mini": { alt: "Eunoia-4b-mini", src: "/media/4b.png", seed: 0 },
+  velin: { alt: "Velin", src: "/media/v2.png", seed: 0 },
 
   arena: {
     src: "/video/arena.mp4",
@@ -79,28 +66,39 @@ export const MEDIA = {
   },
 
   /* -------------------------------------------------------- research */
-  "mg-sglora": { 
-    alt: "MG-SGLoRA",
-     src: "/media/mg.svg",
-    seed: 0 },
-  axiom: { 
-    alt: "Axiom",
-     src: "/media/axiom.svg",
-    seed: 0 },
-  crsto: { 
-    alt: "CRSTO",
-     src: "/media/crsto.svg",
-    seed: 0 },
+  "mg-sglora": { alt: "MG-SGLoRA", src: "/media/mg.svg", seed: 0 },
+  axiom: { alt: "Axiom", src: "/media/axiom.svg", seed: 0 },
+  crsto: { alt: "CRSTO", src: "/media/crsto.svg", seed: 0 },
   "research-policy": { alt: "Publication policy", seed: 2 },
 
   /* -------------------------------------------------------- notebook */
-  "notebook-brute-force": { 
+  "notebook-brute-force": {
     alt: "The end of brute force",
     src: "/media/brute.webp",
-    seed: 5 },
+    animated: true,
+    seed: 5,
+  },
   "notebook-generational": { alt: "Designing Eunoia as a generational engine", seed: 6 },
   "notebook-log-bracelet": { alt: "A wooden log and an iron bracelet", seed: 4 },
   "event-lokaksema": { alt: "Lokaksema 2026", seed: 1 },
+
+  /* ----------------------------------------------------------- press */
+  // card image (painted background) and article hero (transparent)
+  "press-nvidia-inception": {
+    alt: "SHV Groups and the NVIDIA Inception Program logos",
+    src: "/media/press-nvidia.webp",
+    seed: 5,
+  },
+  "press-nvidia-inception-hero": {
+    alt: "SHV Groups and the NVIDIA Inception Program logos",
+    src: "/media/press-nvidia-hero.webp",
+    seed: 5,
+  },
+  "press-legal": {
+    alt: "Legal press release",
+    src: "/media/Pressreleasepreview.png",
+    seed: 3,
+  },
 
   /* ------------------------------------------------------- divisions */
   "division-tech-research": { alt: "Tech & Research", seed: 0 },

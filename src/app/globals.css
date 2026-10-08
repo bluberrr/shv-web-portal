@@ -925,3 +925,12 @@ html {
     );
   }
 }
+
+/* Sideways-scrolling frames (figures, tables) with the scrollbar hidden. */
+.shv-rail-x {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.shv-rail-x::-webkit-scrollbar {
+  display: none;
+}

@@ -28,6 +28,7 @@ export const TULIPS_SECTIONS: {
     heading: "The name",
     paras: [
       "Tulips mark a new beginning. They come up first, before the ground has finished thawing, and they come up in places nobody planted them that year.",
+      "The committee is named for that and not for the other thing tulips are known for. Tulip mania is the standard example of a market losing its grip on value, and a fair amount of current commentary argues that AI is doing something similar. We are aware of the reading. We are choosing the older meaning.",
       "The work began with a conversation rather than a strategy document. Someone we care about said she was frightened of being replaced by these systems. Not in the abstract, and not as a policy position. She meant her own work, and she was not wrong to be worried, because nothing about how this technology is being built at the moment is designed to reassure her.",
       "That is the question the committee exists to answer, and it is a better starting point than any roadmap would have been. If what we build cannot be explained to the person who asked, it is not finished.",
     ],

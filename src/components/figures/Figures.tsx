@@ -29,24 +29,36 @@ function Frame({
   viewBox: string;
   tone?: "paper" | "ink";
 }) {
+  // On phones a 900-unit-wide figure scaled to 350px makes its labels about
+  // 5px tall. Below `sm` the figure keeps a readable minimum width and the
+  // frame scrolls sideways instead; from `sm` up it simply fits the column.
   return (
     <figure className="mt-12">
       <div
         className={
           tone === "ink"
-            ? "overflow-hidden rounded-[26px] bg-[#06060a] p-6 sm:p-10"
-            : "py-2" /* transparent: the figure sits on the page, not in a card */
+            ? "overflow-hidden rounded-[26px] bg-[#06060a]"
+            : "" /* transparent: the figure sits on the page, not in a card */
         }
       >
-        <svg
-          viewBox={viewBox}
-          className="w-full"
-          role="img"
-          style={{ overflow: "visible" }}
+        <div
+          className={`shv-rail-x overflow-x-auto overscroll-x-contain ${
+            tone === "ink" ? "p-6 sm:p-10" : "py-2"
+          }`}
         >
-          {children}
-        </svg>
+          <svg
+            viewBox={viewBox}
+            className="w-full min-w-[600px] sm:min-w-0"
+            role="img"
+            style={{ overflow: "visible" }}
+          >
+            {children}
+          </svg>
+        </div>
       </div>
+      <p className="mt-3 text-[13px] text-neutral-400 sm:hidden" aria-hidden>
+        Swipe to see the full figure
+      </p>
       {caption && (
         <figcaption className="mt-3.5 text-[14px] text-neutral-400">{caption}</figcaption>
       )}

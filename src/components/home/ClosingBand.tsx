@@ -52,7 +52,7 @@ export function ClosingBand() {
         <div
           role="tablist"
           aria-label="Choose how you work with SHV"
-          className="mt-9 inline-flex rounded-full bg-[#f4f4f8] p-1.5"
+          className="mt-9 flex w-full max-w-full rounded-full bg-[#f4f4f8] p-1.5 sm:inline-flex sm:w-auto"
         >
           {AUDIENCES.map((a) => {
             const on = a.id === active;
@@ -64,7 +64,7 @@ export function ClosingBand() {
                 aria-selected={on}
                 onClick={() => setActive(a.id)}
                 className={[
-                  "rounded-full px-6 py-2.5 text-[15px] font-medium",
+                  "flex-1 rounded-full px-3 py-2.5 text-[14px] font-medium sm:flex-none sm:px-6 sm:text-[15px]",
                   "transition-colors duration-[400ms] ease-[cubic-bezier(.16,1,.3,1)]",
                   on
                     ? "bg-neutral-950 text-white"

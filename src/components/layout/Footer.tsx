@@ -1,10 +1,15 @@
 // src/components/layout/Footer.tsx
 //
-// Routes updated for the new structure: /products is gone, models and systems
-// are separate, Utopian Space and Talent Launchpad are removed.
-//
-// Pages that do not exist yet are marked TODO. They will not 404 silently —
-// build them or remove the link before this goes live.
+// Links, routes and socials are exactly as you had them. What changed is the
+// layout only:
+//   · the brand sits on its own row, and the seven link columns sit below it
+//     (seven columns plus a two-wide brand block did not fit a 7-col grid,
+//     so the last columns wrapped onto a ragged second row)
+//   · phones get two link columns instead of one very long list
+//   · any href starting with http opens in a new tab automatically, so the
+//     Arena and Developers Platform subdomains no longer need a flag
+//   · h-18 / w-18 are not Tailwind v3 classes, so the social tap targets had
+//     no size; they are now h-14 w-14 (56px) around the same h-12 icons
 import Link from "next/link";
 
 type Column = {
@@ -52,28 +57,21 @@ const COLUMNS: Column[] = [
       { label: "Founder", href: "/company/founder" },
     ],
   },
-    
-{
- 
+  {
     title: "Eunoia Foundation",
     links: [
       { label: "Project Tulips", href: "/tulips" },
       { label: "Charter", href: "/tulips/charter" },
       { label: "Join the committee", href: "/tulips/join" },
-
-
-  ]
-},
-
-{ 
-title: "Platforms",
-links: [
+    ],
+  },
+  {
+    title: "Platforms",
+    links: [
       { label: "Arena", href: "https://arena.shvgroups.com", todo: true },
       { label: "Developers Platform", href: "https://developers.shvgroups.com" },
     ],
-
-},
-
+  },
   {
     title: "Resources",
     links: [
@@ -91,45 +89,43 @@ const SOCIALS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/shv-groups", icon: "/icons/linkedin.png" },
   { label: "Instagram", href: "https://www.instagram.com/shvgroups", icon: "/icons/instagram.png" },
   { label: "X", href: "https://x.com/GroupsShv", icon: "/icons/x.png" },
-  { label: "GitHub", href: "https://github.com/SHVGroups", icon: "/icons/GIT.png"  },
+  { label: "GitHub", href: "https://github.com/SHVGroups", icon: "/icons/GIT.png" },
 ];
+
+const LINK = "text-[15px] leading-[1.35] text-neutral-600 transition-colors duration-300 hover:text-neutral-950";
+
+const isExternal = (l: { href: string; external?: boolean }) =>
+  l.external ?? /^https?:\/\//.test(l.href);
 
 export function Footer() {
   return (
     <footer className="bg-[#f4f4f8]">
-      <div className="mx-auto w-full max-w-[1320px] px-5 pb-12 pt-[clamp(72px,9vw,120px)] md:px-8 lg:px-[72px]">
-        <div className="grid gap-x-8 gap-y-12 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-7">
-          {/* brand */}
-          <div className="lg:col-span-2">
-            <span className="flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.22em]">
-              SHV GROUPS
-            </span>
-            <p className="mt-5 max-w-[34ch] text-[15.5px] leading-[1.55] text-neutral-600">
-              A research lab building general intelligence, emotional systems, and the
-              platforms that carry them into the world.
-            </p>
-          </div>
+      <div className="mx-auto w-full max-w-[1320px] px-5 pb-10 pt-[clamp(64px,9vw,120px)] md:px-8 lg:px-[72px]">
+        {/* brand */}
+        <div className="max-w-[40ch]">
+          <span className="flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.22em]">
+            SHV GROUPS
+          </span>
+          <p className="mt-5 text-[15.5px] leading-[1.55] text-neutral-600">
+            A research lab building general intelligence, emotional systems, and the
+            platforms that carry them into the world.
+          </p>
+        </div>
 
+        {/* link columns: 2 on phones, 3 on tablets, 4 on small laptops, all 7 in one row on desktop */}
+        <div className="mt-14 grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:mt-16 md:gap-x-8 lg:grid-cols-4 xl:grid-cols-7">
           {COLUMNS.map((col) => (
             <div key={col.title}>
               <h2 className="mb-4 text-[13px] font-medium text-neutral-400">{col.title}</h2>
               <ul className="flex flex-col gap-2.5">
                 {col.links.map((link) => (
                   <li key={link.href + link.label}>
-                    {link.external ? (
-                      <a
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-[15px] text-neutral-600 transition-colors duration-300 hover:text-neutral-950"
-                      >
+                    {isExternal(link) ? (
+                      <a href={link.href} target="_blank" rel="noopener noreferrer" className={LINK}>
                         {link.label}
                       </a>
                     ) : (
-                      <Link
-                        href={link.href}
-                        className="text-[15px] text-neutral-600 transition-colors duration-300 hover:text-neutral-950"
-                      >
+                      <Link href={link.href} className={LINK}>
                         {link.label}
                       </Link>
                     )}
@@ -153,17 +149,16 @@ export function Footer() {
             <Link href="/legal/terms" className="transition-colors hover:text-neutral-950">
               Terms
             </Link>
-            <Link
-              href="/legal/ai-safety-framework"
-              className="transition-colors hover:text-neutral-950"
-            >
+            <Link href="/legal/ai-safety-framework" className="transition-colors hover:text-neutral-950">
               AI Safety Framework
             </Link>
           </div>
- {/* Uniform sizing: the old markup used w-17 / opacity-300 (neither is a
-              real Tailwind class) and four different heights, which is why the
-              icons never lined up. */}
-          <div className="flex items-center gap-2">
+
+          {/* Icon size is the img's h-12. The h-14 w-14 wrapper is the tap
+              target and should stay a little larger than the icon. On phones
+              the row starts flush left, so the first icon's padding is pulled
+              back with -ml-2 to line up with the text above. */}
+          <div className="-ml-2 flex items-center gap-1 md:ml-0">
             {SOCIALS.map((s) => (
               <a
                 key={s.label}
@@ -171,11 +166,8 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`SHV Groups on ${s.label}`}
-                className="grid h-18 w-18 place-items-center rounded-full opacity-60 transition-opacity duration-300 hover:opacity-100"
+                className="grid h-14 w-14 place-items-center rounded-full opacity-60 transition-opacity duration-300 hover:opacity-100"
               >
-                {/* Icon size lives here. h-7 (28px) is the current setting;
-                    h-8 is bigger still. The h-12 w-12 wrapper is the tap
-                    target and should stay comfortably larger than the icon. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={s.icon} alt="" aria-hidden className="h-12 w-auto" />
               </a>
@@ -186,4 +178,3 @@ export function Footer() {
     </footer>
   );
 }
- 
