@@ -5,7 +5,8 @@ import { MODELS } from "../../../content/catalog";
 import { TransferCurveFigure } from "../../../components/figures/Figures";
 
 export function generateStaticParams() {
-  return MODELS.map((m) => ({ slug: m.slug }));
+  // eunoia-omega has its own folder and page; don't generate it twice.
+  return MODELS.filter((m) => m.slug !== "eunoia-omega").map((m) => ({ slug: m.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
