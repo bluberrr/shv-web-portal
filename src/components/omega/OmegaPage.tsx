@@ -102,14 +102,6 @@ const GRAIN =
 
 const WRAP = "mx-auto w-full max-w-[1320px] px-5 md:px-8 lg:px-[72px]";
 
-function Kicker({ children }: { children: ReactNode }) {
-  return (
-    <p className="flex items-center gap-2.5 text-[13.5px] font-medium text-[#9b8cff]">
-      <span className="h-px w-6 bg-gradient-to-r from-[#2aa7ff] to-[#9b8cff]" />
-      {children}
-    </p>
-  );
-}
 
 function H2({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
