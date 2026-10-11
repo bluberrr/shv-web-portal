@@ -1,3 +1,5 @@
+// D:\shv-groups-website\src\app\(marketing)\resources\blog\The-End-of-Brute-Force-AI\BlogClient.tsx
+
 "use client";
 
 import { useState, useEffect } from "react";

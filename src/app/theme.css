@@ -1,0 +1,145 @@
+/* ============================================================================
+   SHV GROUPS — src/app/theme.css
+   The dark (black) theme for the whole site.
+
+   HOW IT IS SWITCHED ON
+     <html data-theme="dark">   in src/app/layout.tsx
+   Remove the attribute and the site is exactly as before, so the light theme
+   is one attribute away and nothing is lost.
+
+   WHY IT IS A LAYER AND NOT A REWRITE
+   Most components set colours with Tailwind classes (bg-white,
+   text-neutral-600, bg-[#f4f4f8] ...). This file maps each of those to its
+   dark counterpart in one place, which covers every page, including ones
+   built later with the same classes. Three components needed small code
+   changes as well (Hero canvas, figure frames, Omega page), already made.
+
+   Specificity: every rule starts with html[data-theme="dark"], which beats a
+   single Tailwind utility. Inline styles (the header, GSAP tweens) need
+   !important and get it.
+   ============================================================================ */
+
+/* ----------------------------------------------------------- light default */
+/* The hero veil keeps the headline legible over the flow field. It lived in
+   an inline style; it is here so the dark theme can swap it. */
+.hero-veil {
+  background:
+    radial-gradient(120% 90% at 8% 50%, rgba(255,255,255,.97) 0%, rgba(255,255,255,.86) 32%, rgba(255,255,255,0) 62%),
+    linear-gradient(to bottom, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 22%);
+}
+
+/* ============================================================== DARK THEME */
+
+html[data-theme="dark"] {
+  color-scheme: dark; /* native scrollbars, form controls, autofill */
+
+  /* the tokens globals.css is built on */
+  --paper: #000000;
+  --mist: #111114;
+  --mist-hover: #18181c;
+  --ink: #f5f5f7;
+  --ink-2: rgba(255, 255, 255, 0.66);
+  --ink-3: rgba(255, 255, 255, 0.45);
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] main {
+  background-color: #000;
+  color: #f5f5f7;
+}
+
+/* ---------------------------------------------------------------- surfaces */
+html[data-theme="dark"] .bg-white:not(.omega-root *) { background-color: #000; }
+html[data-theme="dark"] .bg-white\/85 { background-color: rgba(12, 12, 16, 0.97); }
+html[data-theme="dark"] .bg-\[\#f4f4f8\] { background-color: #111114; }
+html[data-theme="dark"] .hover\:bg-\[\#f4f4f8\]:hover { background-color: #18181c; }
+html[data-theme="dark"] .hover\:bg-\[\#ececf4\]:hover { background-color: #1b1b20; }
+html[data-theme="dark"] .bg-black\/\[0\.055\],
+html[data-theme="dark"] .bg-black\/\[0\.06\] { background-color: rgba(255, 255, 255, 0.08); }
+html[data-theme="dark"] .hover\:bg-black\/\[0\.04\]:hover { background-color: rgba(255, 255, 255, 0.06); }
+html[data-theme="dark"] .bg-neutral-300 { background-color: rgba(255, 255, 255, 0.3); }
+html[data-theme="dark"] .bg-neutral-400 { background-color: rgba(255, 255, 255, 0.45); }
+
+/* black buttons become white buttons */
+html[data-theme="dark"] .bg-neutral-950:not(.omega-root *) { background-color: #fff !important; color: #0b0b12 !important; }
+html[data-theme="dark"] .hover\:bg-neutral-950:hover,
+html[data-theme="dark"] .hover\:bg-neutral-800:hover { background-color: #fff !important; color: #0b0b12 !important; }
+html[data-theme="dark"] .pill { color: #0b0b12; }
+
+/* -------------------------------------------------------------------- text */
+html[data-theme="dark"] .text-neutral-950:not(.omega-root *),
+html[data-theme="dark"] .text-neutral-900:not(.omega-root *) { color: #f5f5f7; }
+html[data-theme="dark"] .text-neutral-800,
+html[data-theme="dark"] .text-neutral-700 { color: rgba(255, 255, 255, 0.78); }
+html[data-theme="dark"] .text-neutral-600 { color: rgba(255, 255, 255, 0.66); }
+html[data-theme="dark"] .text-neutral-500 { color: rgba(255, 255, 255, 0.52); }
+html[data-theme="dark"] .text-neutral-400 { color: rgba(255, 255, 255, 0.42); }
+html[data-theme="dark"] .text-neutral-300 { color: rgba(255, 255, 255, 0.3); }
+html[data-theme="dark"] .text-black\/25 { color: rgba(255, 255, 255, 0.25); }
+html[data-theme="dark"] .hover\:text-neutral-950:hover { color: #fff; }
+
+/* ------------------------------------------------------------------- lines */
+html[data-theme="dark"] .border-neutral-200 { border-color: rgba(255, 255, 255, 0.1); }
+html[data-theme="dark"] .border-neutral-900,
+html[data-theme="dark"] .border-neutral-950 { border-color: rgba(255, 255, 255, 0.85); }
+html[data-theme="dark"] .border-black\/\[0\.07\],
+html[data-theme="dark"] .border-black\/\[0\.08\] { border-color: rgba(255, 255, 255, 0.08); }
+html[data-theme="dark"] .border-black\/\[0\.09\] { border-color: rgba(255, 255, 255, 0.1); }
+html[data-theme="dark"] .border-black\/\[0\.14\] { border-color: rgba(255, 255, 255, 0.16); }
+html[data-theme="dark"] .divide-black\/\[0\.08\] > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255, 255, 255, 0.08); }
+html[data-theme="dark"] .ring-black\/10 { --tw-ring-color: rgba(255, 255, 255, 0.14); }
+html[data-theme="dark"] .decoration-black\/20 { text-decoration-color: rgba(255, 255, 255, 0.25); }
+html[data-theme="dark"] .hover\:decoration-black:hover { text-decoration-color: #fff; }
+
+/* underline links drawn as inset shadows in ink */
+html[data-theme="dark"] [class*="shadow-[inset_0_-1px_0_rgba(11,11,18"] { box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.22); }
+html[data-theme="dark"] [class*="shadow-[inset_0_-1px_0_rgba(11,11,18"]:hover { box-shadow: inset 0 -1px 0 #fff; }
+
+/* ------------------------------------------------------------------ header */
+/* Header.tsx sets its background inline, so this needs !important */
+html[data-theme="dark"] .site-nav {
+  background-color: rgba(14, 14, 18, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 40px -22px rgba(0, 0, 0, 0.9) !important;
+  color: #fff;
+}
+html[data-theme="dark"] .site-nav img { filter: invert(1); }
+html[data-theme="dark"] .site-nav a[href="/signup"] {
+  background-color: #fff;
+  border-color: #fff;
+  color: #0b0b12;
+}
+
+/* ------------------------------------------------------------------ footer */
+html[data-theme="dark"] footer {
+  background-color: #000 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+html[data-theme="dark"] footer img { filter: invert(1); }
+
+/* ------------------------------------------------------------- home pieces */
+/* the frontiers cinema tweens its background to white at the end; on a
+   black site it stays black */
+html[data-theme="dark"] [data-bg] { background-color: #000 !important; }
+
+html[data-theme="dark"] .hero-veil {
+  background:
+    radial-gradient(120% 90% at 8% 50%, rgba(0,0,0,.92) 0%, rgba(0,0,0,.72) 32%, rgba(0,0,0,0) 62%),
+    linear-gradient(to bottom, rgba(0,0,0,.85) 0%, rgba(0,0,0,0) 22%);
+}
+
+/* ---------------------------------------------------------------- figures */
+/* Hand-built SVGs on transparent "paper" frames. Their colours are SVG
+   attributes, which CSS can override by value. Ink frames are already dark
+   and are left alone. */
+html[data-theme="dark"] .fig-paper text[fill="#0b0b12"] { fill: #f5f5f7; }
+html[data-theme="dark"] .fig-paper :is(rect, circle, path, ellipse)[fill="#0b0b12"] { fill: #2a2a35; }
+html[data-theme="dark"] .fig-paper :is(rect, circle, path, ellipse)[fill="#ffffff"] { fill: #111114; }
+html[data-theme="dark"] .fig-paper [stroke="#0b0b12"] { stroke: rgba(255, 255, 255, 0.75); }
+html[data-theme="dark"] .fig-paper [stroke="#c9c9d4"] { stroke: rgba(255, 255, 255, 0.22); }
+html[data-theme="dark"] .fig-paper [fill="#c9c9d4"] { fill: rgba(255, 255, 255, 0.22); }
+
+/* ------------------------------------------------------------- selection */
+html[data-theme="dark"] ::selection { background: #4436e8; color: #fff; }

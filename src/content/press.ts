@@ -17,6 +17,11 @@ export type PressItem = {
   media: MediaKey;
   /** Image at the top of the article. Falls back to `media`. */
   heroMedia?: MediaKey;
+  /**
+   * Put this item in the big card of the homepage "From the notebook"
+   * section. The newest featured item across press and notebook wins.
+   */
+  featured?: boolean;
   /** External or legacy route. Omit to use /resources/press/[slug]. */
   href?: string;
   /** Article body, for items rendered by /resources/press/[slug]. */
@@ -37,6 +42,7 @@ export const PRESS: PressItem[] = [
     type: "Announcement",
     media: "press-nvidia-inception",
     heroMedia: "press-nvidia-inception-hero",
+    featured: true,
     body: [
       { kind: "p", text: "SHV Groups has been accepted into NVIDIA Inception, NVIDIA's programme for startups building on accelerated computing." },
       { kind: "p", text: "We are a two person research lab building general intelligence that works as a catalyst for people rather than a replacement for them. We build it small on purpose. Eunoia Omega targets abstract and interactive reasoning under 450 million parameters, with no language pretraining. Eunoia-4B-mini, released open source on Hugging Face, holds goals and constraints together across long multi-step tasks on any base model. Arena, our live platform, puts autonomous agents against each other in public and keeps every match on the record." },
@@ -56,7 +62,7 @@ export const PRESS: PressItem[] = [
     slug: "legal-press",
     title: "Legal press release",
     dek: "Our statement on the legal AI work.",
-    date: "2025-12-09",
+    date: "2026-09-01",
     type: "Press release",
     media: "press-legal",
     href: "/resources/press/legal-press",

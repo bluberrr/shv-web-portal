@@ -19,6 +19,9 @@ type Particle = {
 
 const COLORS = ["#4436e8", "#7b5cff", "#2aa7ff", "#1b1a5e", "#b9a6ff"];
 
+/** true when the site is in its dark theme (<html data-theme="dark">) */
+const DARK = () => typeof document !== "undefined" && document.documentElement.dataset.theme === "dark";
+
 export function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
@@ -64,15 +67,15 @@ export function Hero() {
 
     function size() {
       if (!canvas || !ctx) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       w = canvas.clientWidth;
       h = canvas.clientHeight;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = DARK() ? "#000" : "#fff";
       ctx.fillRect(0, 0, w, h);
-      const count = Math.round(Math.min(1400, (w * h) / 1250));
+      const count = Math.round(Math.min(1000, (w * h) / 1700));
       parts = Array.from({ length: count }, () => {
         const p = seed();
         p.px = p.x;
@@ -108,10 +111,13 @@ export function Hero() {
       pointer.active += (pointer.tActive - pointer.active) * 0.02;
 
       ctx.globalCompositeOperation = "source-over";
-      ctx.fillStyle = "rgba(255,255,255,0.026)";
+      // light theme: ink settles on paper (multiply). Dark theme: light
+      // accumulates on black (lighter). Same field, same motion.
+      const dark = DARK();
+      ctx.fillStyle = dark ? "rgba(0,0,0,0.03)" : "rgba(255,255,255,0.026)";
       ctx.fillRect(0, 0, w, h);
 
-      ctx.globalCompositeOperation = "multiply";
+      ctx.globalCompositeOperation = dark ? "lighter" : "multiply";
       ctx.lineCap = "round";
 
       const R = Math.min(w, h) * 0.42;
@@ -139,7 +145,8 @@ export function Hero() {
         const fade =
           Math.min(1, p.age / 40) * Math.min(1, (p.life - p.age) / 60);
         ctx.strokeStyle = p.c;
-        ctx.globalAlpha = 0.05 * fade * (0.7 + breath * 0.5);
+        // light accumulating on black needs more presence than ink on paper
+        ctx.globalAlpha = (dark ? 0.12 : 0.05) * fade * (0.7 + breath * 0.5);
         ctx.lineWidth = p.wd;
         ctx.beginPath();
         ctx.moveTo(p.px, p.py);
@@ -240,11 +247,8 @@ export function Hero() {
       {/* keeps the headline legible over the field */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(120% 90% at 8% 50%, rgba(255,255,255,.97) 0%, rgba(255,255,255,.86) 32%, rgba(255,255,255,0) 62%), linear-gradient(to bottom, rgba(255,255,255,.85) 0%, rgba(255,255,255,0) 22%)",
-        }}
+        // colours live in globals.css (.hero-veil) so the dark theme can swap them
+        className="hero-veil pointer-events-none absolute inset-0"
       />
 
       <div className={`relative z-10 w-full pt-16 ${CX.wrap}`}>

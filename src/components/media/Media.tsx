@@ -16,6 +16,12 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { getMedia, type MediaKey } from "../../content/media";
 import { artStyle } from "../../lib/shv";
+import { OmegaCardArt } from "../omega/OmegaCardArt";
+
+/** Pictures drawn in code, keyed by `live` in content/media.ts. */
+const LIVE = {
+  "omega-ascii": OmegaCardArt,
+} as const;
 
 export function Media({
   id,
@@ -72,6 +78,12 @@ export function Media({
   const base = `absolute inset-0 h-full w-full object-cover ${
     asset.pixelated ? "[image-rendering:pixelated]" : ""
   } ${className}`;
+
+  /* ---- drawn in code ---- */
+  if (asset.kind === "live" && asset.live) {
+    const Live = LIVE[asset.live];
+    return <Live className={className} />;
+  }
 
   /* ---- nothing set yet: generated placeholder ---- */
   if (!asset.src || (failed && !asset.fallbackSrc)) {

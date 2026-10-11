@@ -19,13 +19,19 @@
 // VIDEO / ANIMATED WEBP
 //   kind: "video"  → .mp4, muted looping autoplay, poster optional
 //   kind: "image"  → .png .jpg .webp, including ANIMATED webp
+//   kind: "live"   → drawn in code, no file. Set `live` to pick the drawing.
 //   Animated WebP must be `unoptimized`, or Next flattens it to one frame.
 //   Pixel art must set `pixelated`, or the browser smooths the upscale.
 
 export type MediaAsset = {
   /** Path under /public. Omit to fall back to generated art. */
   src?: string;
-  kind?: "image" | "video";
+  /**
+   * "live" draws the picture in code instead of loading a file. Set `live`
+   * to say which drawing. Used for Omega's ASCII mark.
+   */
+  kind?: "image" | "video" | "live";
+  live?: "omega-ascii";
   /** Poster frame for video. */
   poster?: string;
   /** Fallback still if a video fails to load. */
@@ -42,10 +48,13 @@ export type MediaAsset = {
 
 export const MEDIA = {
   /* ---------------------------------------------------------- models */
+  // Live ASCII mark (SHV logo forms, dissolves, becomes Omega), drawn in
+  // code. Same animation as the Omega launch page. To go back to the video:
+  // kind: "video", src: "/media/omega.mp4"
   "eunoia-omega": {
     alt: "Eunoia Omega",
-    kind: "video",
-    src: "/media/omega.mp4",
+    kind: "live",
+    live: "omega-ascii",
     seed: 0,
   },
   "eunoia-zeta": { alt: "Eunoia Zeta", src: "/media/zeta.png", seed: 0 },
@@ -78,6 +87,7 @@ export const MEDIA = {
     animated: true,
     seed: 5,
   },
+  "notebook-emotional-ai": { alt: "Why emotional AI is more than a feature", seed: 5 },
   "notebook-generational": { alt: "Designing Eunoia as a generational engine", seed: 6 },
   "notebook-log-bracelet": { alt: "A wooden log and an iron bracelet", seed: 4 },
   "event-lokaksema": { alt: "Lokaksema 2026", seed: 1 },

@@ -37,14 +37,14 @@ export const MODELS: Entry[] = [
   {
     slug: "eunoia-omega",
     name: "Eunoia Omega",
-    kicker: "Abstract and interactive reasoning",
+    kicker: "world model",
     lede:
       "Reasoning that should get cheaper the more of it you do — at a fraction of the scale the field currently assumes is necessary.",
     status: "In research",
     specs: [
       { label: "Parameter budget", value: "≤ 450M" },
       { label: "Language pretraining", value: "None" },
-      { label: "Domain", value: "Abstract & interactive reasoning" },
+      { label: "Domain", value: "World model" },
       { label: "Evaluation", value: "ARC-AGI 1, 2 and 3" },
       { label: "Cost target", value: "Under $10 per run" },
       { label: "Availability", value: "Not released" },
@@ -109,7 +109,7 @@ export const MODELS: Entry[] = [
       "Most models process from input to output. Zeta is built around a state that keeps changing on its own, and treats the settling of that state as the thinking.",
     status: "Restricted",
     specs: [
-      { label: "Domain", value: "Reasoning under internal state" },
+      { label: "Domain", value: "World model" },
       { label: "Stage", value: "Design and pilot" },
       { label: "Disclosure", value: "Thesis only" },
       { label: "Availability", value: "Not released" },
@@ -216,7 +216,7 @@ export const SYSTEMS: Entry[] = [
   {
     slug: "eunoia-4b-mini",
     name: "Eunoia-4b-mini",
-    kicker: "Long-horizon reasoning layer",
+    kicker: "Long-horizon reasoning",
     lede:
       "A compact reasoning model with an external control layer that keeps goals, constraints and structure intact across long multi-step tasks — and recovers when a step fails instead of looping on it.",
     status: "Open",

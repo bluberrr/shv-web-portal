@@ -1,3 +1,5 @@
+// D:\shv-groups-website\src\app\(marketing)\resources\blog\The-End-of-Brute-Force-AI\page.tsx
+
 import BlogClient from "./BlogClient";
 import Script from "next/script";
 

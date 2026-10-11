@@ -14,6 +14,7 @@ import { OMEGA_I18N, isLang, scriptOf, type LangCode } from "../../content/omega
 import { prefersReducedMotion, setNavTheme } from "../../lib/shv";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { ExperienceCurve, PuzzleFigure, ScaleFigure, StepGlyph, WorldFigure } from "./OmegaFigures";
+import { AsciiMorph } from "./AsciiMorph";
 
 const STORAGE_KEY = "shv-lang";
 
@@ -243,18 +244,21 @@ export function OmegaPage() {
             className="omega-c absolute left-[-14%] top-[28%] h-[60%] w-[50%] rounded-full blur-[80px]"
             style={{ background: "radial-gradient(closest-side, rgba(123,92,255,.34), transparent)" }}
           />
-          <div
-            className="absolute right-0 top-0 h-[78%] w-[58%] opacity-40"
-            style={{
-              backgroundImage: "radial-gradient(rgba(255,255,255,.65) 1px, transparent 1.5px)",
-              backgroundSize: "11px 11px",
-              WebkitMaskImage: "radial-gradient(ellipse 60% 55% at 72% 32%, #000 0%, transparent 70%)",
-              maskImage: "radial-gradient(ellipse 60% 55% at 72% 32%, #000 0%, transparent 70%)",
-            }}
-          />
           <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-b from-transparent to-[#05060c]" />
           <div className="absolute inset-x-0 top-0 h-[12%] bg-gradient-to-b from-[#05060c] to-transparent" />
           <div className="absolute inset-0 opacity-[0.09] mix-blend-overlay" style={{ backgroundImage: GRAIN }} />
+        </div>
+
+        {/* the ASCII mark, faint, behind the title: SHV forms, dissolves, becomes Omega */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute left-1/2 top-1/2 -z-[5] w-[min(118vw,780px)] -translate-x-1/2 -translate-y-[46%] opacity-[0.32] sm:w-[min(92vw,820px)]"
+          style={{
+            WebkitMaskImage: "radial-gradient(closest-side, #000 62%, transparent 100%)",
+            maskImage: "radial-gradient(closest-side, #000 62%, transparent 100%)",
+          }}
+        >
+          <AsciiMorph />
         </div>
 
         <div className="flex flex-1 flex-col items-center justify-center px-5 pb-28 pt-24 text-center">
@@ -313,7 +317,7 @@ export function OmegaPage() {
         <Glow className="left-[-10%] top-[10%] h-[420px] w-[520px]" color="rgba(68,54,232,.22)" />
         <div className={`${WRAP} grid gap-10 lg:grid-cols-[220px_1fr] lg:gap-16`}>
           <div {...rise()}>
-            <Kicker>{t.overview.kicker}</Kicker>
+           
           </div>
           <div>
             <p {...rise(1)} className="omega-rise omega-d1 max-w-[30ch] text-[clamp(26px,3.1vw,44px)] font-medium leading-[1.22] tracking-[-0.025em] text-white">
@@ -332,7 +336,7 @@ export function OmegaPage() {
         <div className={`${WRAP} grid items-center gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20`}>
           <div>
             <div {...rise()}>
-              <Kicker>{t.design.kicker}</Kicker>
+              
               <H2>{t.design.title}</H2>
             </div>
             <div {...rise(1)} className="omega-rise omega-d1 mt-8 max-w-[50ch] space-y-5 text-[17px] leading-[1.7] text-white/60">
@@ -360,7 +364,7 @@ export function OmegaPage() {
         <Glow className="left-1/2 top-[30%] h-[500px] w-[900px] -translate-x-1/2" color="rgba(42,167,255,.12)" />
         <div className={WRAP}>
           <div {...rise()} className="omega-rise mx-auto max-w-[760px] text-center">
-            <div className="flex justify-center"><Kicker>{t.reasoning.kicker}</Kicker></div>
+            <div className="flex justify-center"></div>
             <H2>{t.reasoning.title}</H2>
             <p className="mx-auto mt-6 max-w-[54ch] text-[17px] leading-[1.7] text-white/60">{t.reasoning.intro}</p>
           </div>
@@ -395,7 +399,7 @@ export function OmegaPage() {
       <section id="worlds" className="relative scroll-mt-14 py-[clamp(72px,9vw,128px)]">
         <div className={WRAP}>
           <div {...rise()} className="omega-rise max-w-[780px]">
-            <Kicker>{t.worlds.kicker}</Kicker>
+           
             <H2>{t.worlds.title}</H2>
           </div>
 
@@ -445,7 +449,7 @@ export function OmegaPage() {
         <div className={`${WRAP} grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20`}>
           <div>
             <div {...rise()}>
-              <Kicker>{t.experience.kicker}</Kicker>
+             
               <H2>{t.experience.title}</H2>
             </div>
             <div {...rise(1)} className="omega-rise omega-d1 mt-8 max-w-[50ch] space-y-5 text-[17px] leading-[1.7] text-white/60">
@@ -468,7 +472,7 @@ export function OmegaPage() {
         <div className={WRAP}>
           <div {...rise()} className="omega-rise grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-end">
             <div>
-              <Kicker>{t.evaluation.kicker}</Kicker>
+             
               <H2>{t.evaluation.title}</H2>
             </div>
             <p className="max-w-[56ch] text-[17px] leading-[1.7] text-white/60">{t.evaluation.intro}</p>
@@ -524,7 +528,7 @@ export function OmegaPage() {
           {/* disclosure */}
           <div className="mt-[clamp(80px,10vw,140px)]">
             <div {...rise()} className="omega-rise max-w-[760px]">
-              <Kicker>{t.disclosure.kicker}</Kicker>
+             
               <h3 className="mt-5 text-[clamp(26px,3vw,40px)] font-medium leading-[1.1] tracking-[-0.03em]">{t.disclosure.title}</h3>
             </div>
             <div className="mt-10 grid gap-4 md:grid-cols-2">
@@ -575,7 +579,7 @@ export function OmegaPage() {
 
         <div className={`${WRAP} grid items-start gap-14 lg:grid-cols-[1fr_1fr] lg:gap-20`}>
           <div {...rise()}>
-            <Kicker>{t.availability.kicker}</Kicker>
+           
             <H2>{t.availability.title}</H2>
             <p className="mt-6 max-w-[44ch] text-[18px] leading-[1.65] text-white/65">{t.availability.body}</p>
             <div className="mt-10 flex flex-wrap gap-3">

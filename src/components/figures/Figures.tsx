@@ -43,7 +43,7 @@ function Frame({
       >
         <div
           className={`shv-rail-x overflow-x-auto overscroll-x-contain ${
-            tone === "ink" ? "p-6 sm:p-10" : "py-2"
+            tone === "ink" ? "p-6 sm:p-10" : "fig-paper py-2"
           }`}
         >
           <svg

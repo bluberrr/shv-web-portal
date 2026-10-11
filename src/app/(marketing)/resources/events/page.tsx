@@ -2,22 +2,7 @@
 import Link from "next/link";
 
 const events = [
-  {
-    slug: "lokaksema-2026-global-ai-wellbeing-summit",
-    title: "Lokaksema 2026: Global AI Wellbeing Summit",
-    date: "June 10-11 2026",
-    location: "To be announced",
-    summary:
-      "An Initiative focused on global AI wellbeing and ethical development.",
-  },
-  {
-    slug: "utopian-space-global-hackathon",
-    title: "Utopian Space Intensives",
-    date: "January 2026",
-    location: "Online / Hybrid",
-    summary:
-      "High-intensity global hackathons for builders across AI, neuroscience, and creative tech.",
-  },
+  
   {
     slug: "shv-conversations",
     title: "SHV Conversations",
