@@ -5,16 +5,21 @@ import Link from "next/link";
 import { PageHero, Band, SectionTitle, Prose } from "../../../components/page/PageKit";
 import { CHARTER, CHARTER_INTRO } from "../../../content/tulips";
 import { CX } from "../../../lib/shv";
+import { pageMeta, breadcrumbs } from "../../../lib/seo";
+import { JsonLd } from "../../../components/seo/JsonLd";
 
-export const metadata = {
-  title: "Charter · Project Tulips",
+export const metadata = pageMeta({
+  title: "Project Tulips Charter",
   description:
-    "What the committee is for, what it commits to, what it refuses, and how it can be held to both.",
-};
+    "The Project Tulips charter: what the committee is for, what it commits to, what it refuses, and how it can be held to both.",
+  path: "/tulips/charter",
+  image: "charter",
+});
 
 export default function CharterPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs({ name: "Project Tulips", path: "/tulips" }, { name: "Charter", path: "/tulips/charter" })} />
       <PageHero
         kicker={CHARTER_INTRO.kicker}
         title={CHARTER_INTRO.title}

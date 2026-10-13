@@ -9,6 +9,8 @@ import {
 import { SYSTEMS } from "../../../content/catalog";
 import { CX } from "../../../lib/shv";
 import { GoalTreeFigure } from "../../../components/figures/Figures";
+import { pageMeta, breadcrumbs, software } from "../../../lib/seo";
+import { JsonLd } from "../../../components/seo/JsonLd";
 
 export function generateStaticParams() {
   return SYSTEMS.map((s) => ({ slug: s.slug }));
@@ -17,7 +19,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const s = SYSTEMS.find((x) => x.slug === slug);
-  return s ? { title: `${s.name} — SHV Groups`, description: s.lede } : {};
+  if (!s) return {};
+  return pageMeta({ title: s.name, description: s.lede, path: `/systems/${s.slug}`, image: s.media });
 }
 
 const HF = "https://huggingface.co/shvgroups/Eunoia-4B-mini";
@@ -50,6 +53,22 @@ export default async function SystemPage({ params }: { params: Promise<{ slug: s
 
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbs({ name: "Systems", path: "/systems" }, { name: entry.name, path: `/systems/${entry.slug}` }),
+          ...(entry.slug === "eunoia-4b-mini"
+            ? [
+                software({
+                  name: entry.name,
+                  description: entry.lede,
+                  path: `/systems/${entry.slug}`,
+                  image: entry.media,
+                  license: "https://www.apache.org/licenses/LICENSE-2.0",
+                }),
+              ]
+            : []),
+        ]}
+      />
       <EntryPage
         entry={entry}
         actions={
@@ -79,9 +98,9 @@ export default async function SystemPage({ params }: { params: Promise<{ slug: s
               items={[
                 { title: "Goal formation", body: "The instruction is read as a goal and decomposed into sub-goals arranged in a hierarchy rather than a flat list." },
                 { title: "Step execution", body: "The base model produces candidate output for whichever goal is currently active." },
-                { title: "Semantic evaluation", body: "That output is checked against the goal it was meant to satisfy — not whether it reads well, whether it did the thing." },
+                { title: "Semantic evaluation", body: "That output is checked against the goal it was meant to satisfy. Not whether it reads well, but whether it did the thing." },
                 { title: "Execution gating", body: "On the result of that check the system advances, retries, or abandons the current goal." },
-                { title: "Adaptive goal mutation", body: "When a goal keeps failing, the goal itself is restructured — split, simplified or reframed — instead of the same prompt being run again." },
+                { title: "Adaptive goal mutation", body: "When a goal keeps failing, the goal itself is restructured (split, simplified or reframed) instead of the same prompt being run again." },
               ]}
             />
             <GoalTreeFigure />
@@ -130,7 +149,7 @@ export default async function SystemPage({ params }: { params: Promise<{ slug: s
                 {
                   meta: "GitHub",
                   title: "Take the controller",
-                  body: "Goal tree, evaluator, gate and mutation engine sit outside the model — inspectable, replaceable, and portable to another base.",
+                  body: "Goal tree, evaluator, gate and mutation engine sit outside the model, where they are inspectable, replaceable, and portable to another base.",
                   href: GH,
                   cta: "Read the repository",
                 },
@@ -144,7 +163,7 @@ export default async function SystemPage({ params }: { params: Promise<{ slug: s
               items={[
                 "Multi-step reasoning where a later step depends on an earlier one holding.",
                 "Long-form explanation and structured problem solving.",
-                "Planner–executor and tool-augmented agent architectures.",
+                "Planner and executor and tool-augmented agent architectures.",
                 "Research on retry, recovery and adaptive reasoning loops.",
               ]}
             />
@@ -155,7 +174,7 @@ export default async function SystemPage({ params }: { params: Promise<{ slug: s
                 "Medical, legal or financial advice.",
                 "Fully autonomous control of real-world systems.",
                 "Anything requiring formal guarantees or verification.",
-                "Correctness. The control system improves structure, not truth — pair it with external verification where being right matters.",
+                "Correctness. The control system improves structure, not truth. Pair it with external verification where being right matters.",
               ]}
             />
           </Band>
@@ -174,7 +193,7 @@ export default async function SystemPage({ params }: { params: Promise<{ slug: s
                 { metric: "Long-horizon coherence", what: "Does the output hold together across an extended chain?" },
                 { metric: "Instruction adherence", what: "Is the original instruction still being followed at the end?" },
                 { metric: "Multi-step stability", what: "Does quality hold as the number of dependent steps grows?" },
-                { metric: "Recovery behaviour", what: "What happens after a step fails — does it restructure, or loop?" },
+                { metric: "Recovery behaviour", what: "What happens after a step fails: does it restructure, or loop?" },
               ]}
               note="Benchmark figures are published when measured, not before."
             />
@@ -185,7 +204,7 @@ export default async function SystemPage({ params }: { params: Promise<{ slug: s
             <Prose>
               <p>
                 Fine-tuned from Qwen3-4B-Instruct-2507. We did not train that base and do
-                not present it as ours — the controller is the contribution, and it is
+                not present it as ours. The controller is the contribution, and it is
                 built to move to another base.
               </p>
               <p>Released under Apache 2.0. No private or user data was used.</p>

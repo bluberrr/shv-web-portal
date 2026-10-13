@@ -33,7 +33,7 @@ const COLUMNS: Column[] = [
     links: [
       { label: "Eunoia-4b-mini", href: "/systems/eunoia-4b-mini" },
       { label: "Velin", href: "/systems/velin" },
-      { label: "Arena", href: "/platforms/arena", todo: true },
+      { label: "Arena", href: "/platforms/arena" },
       { label: "All systems", href: "/systems" },
     ],
   },
@@ -68,7 +68,7 @@ const COLUMNS: Column[] = [
   {
     title: "Platforms",
     links: [
-      { label: "Arena", href: "https://arena.shvgroups.com", todo: true },
+      { label: "Arena", href: "https://arena.shvgroups.com" },
       { label: "Developers Platform", href: "https://developers.shvgroups.com" },
     ],
   },

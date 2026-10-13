@@ -7,6 +7,9 @@ import { notFound } from "next/navigation";
 import { Media } from "../../../../../components/media/Media";
 import { PRESS, pressHref, formatDate } from "../../../../../content/press";
 import { CX } from "../../../../../lib/shv";
+import { JsonLd } from "../../../../../components/seo/JsonLd";
+import { ReadingProgress, ShareBar } from "../../../../../components/article/ArticleTools";
+import { absolute, article, breadcrumbs, pageMeta } from "../../../../../lib/seo";
 
 const hosted = PRESS.filter((p) => !p.href && p.body);
 
@@ -17,7 +20,18 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = hosted.find((x) => x.slug === slug);
-  return p ? { title: `${p.title} · SHV Groups`, description: p.dek } : {};
+  if (!p) return {};
+  return pageMeta({
+    title: p.title,
+    description: p.dek,
+    path: pressHref(p),
+    // the card picture (painted background) previews better than the
+    // transparent article hero
+    image: p.media,
+    type: "article",
+    publishedTime: p.date,
+    section: p.type,
+  });
 }
 
 export default async function PressArticle({ params }: { params: Promise<{ slug: string }> }) {
@@ -27,8 +41,26 @@ export default async function PressArticle({ params }: { params: Promise<{ slug:
 
   const others = PRESS.filter((p) => p.slug !== item.slug).slice(0, 3);
 
+  const path = pressHref(item);
+  const url = absolute(path);
+
   return (
     <article>
+      <ReadingProgress target="#press-body" />
+      <JsonLd
+        data={[
+          breadcrumbs({ name: "Press", path: "/resources/press" }, { name: item.title, path }),
+          article({
+            kind: "NewsArticle",
+            title: item.title,
+            description: item.dek,
+            path,
+            image: item.media,
+            datePublished: item.date,
+            section: item.type,
+          }),
+        ]}
+      />
       <header className={`${CX.wrap} pb-[clamp(40px,5vw,64px)] pt-[clamp(120px,14vw,190px)]`}>
         <Link href="/resources/press" className="text-[14px] text-neutral-500 transition-colors hover:text-neutral-950">
           Press
@@ -46,6 +78,7 @@ export default async function PressArticle({ params }: { params: Promise<{ slug:
           {item.title}
         </h1>
         <p className="mt-6 max-w-[52ch] text-[clamp(17px,1.6vw,21px)] leading-[1.5] text-neutral-600">{item.dek}</p>
+        <ShareBar url={url} title={item.title} className="mt-10 border-t border-neutral-200 pt-6" />
       </header>
 
       <div className={CX.wrap}>
@@ -54,7 +87,7 @@ export default async function PressArticle({ params }: { params: Promise<{ slug:
         </div>
       </div>
 
-      <div className={`${CX.wrap} py-[clamp(64px,8vw,112px)]`}>
+      <div id="press-body" className={`${CX.wrap} py-[clamp(64px,8vw,112px)]`}>
         <div className="mx-auto max-w-[68ch] space-y-6 text-[18px] leading-[1.7] text-neutral-700">
           {item.body.map((b, i) =>
             b.kind === "h" ? (
@@ -66,7 +99,7 @@ export default async function PressArticle({ params }: { params: Promise<{ slug:
                 <blockquote className="text-[clamp(20px,2vw,24px)] leading-[1.5] tracking-[-0.01em] text-neutral-950">
                   {b.text}
                 </blockquote>
-                <figcaption className="mt-4 text-[15px] text-neutral-500">{b.by}</figcaption>
+                {b.by && <figcaption className="mt-4 text-[15px] text-neutral-500">{b.by}</figcaption>}
               </figure>
             ) : (
               <p key={i}>{b.text}</p>
@@ -79,6 +112,7 @@ export default async function PressArticle({ params }: { params: Promise<{ slug:
               contact@shvgroups.com
             </a>
           </div>
+          <ShareBar url={url} title={item.title} className="!mt-10" />
         </div>
       </div>
 

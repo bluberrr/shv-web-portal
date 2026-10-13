@@ -8,16 +8,21 @@ import { PageHero, Band, SectionTitle, Prose, Claim, Points, NotFor } from "../.
 import { MODELS } from "../../content/catalog";
 import { Media } from "../../components/media/Media";
 import { ConvergenceFigure, BuoyancyFigure } from "../../components/figures/Figures";
+import { pageMeta, breadcrumbs } from "../../lib/seo";
+import { JsonLd } from "../../components/seo/JsonLd";
 
-export const metadata = {
-  title: "Eunoia — SHV Groups",
+export const metadata = pageMeta({
+  title: "Eunoia",
   description:
-    "Eunoia is not a model. It is the objective that Omega, Zeta and Sigma are separate attempts at reaching.",
-};
+    "Eunoia is not a model. It is the objective that Omega, Zeta and Sigma are separate attempts at reaching, and the programme behind SHV Groups' research.",
+  path: "/eunoia",
+  image: "eunoia",
+});
 
 export default function EunoiaPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs({ name: "Eunoia", path: "/eunoia" })} />
       <PageHero
         kicker="The programme"
         title="Eunoia is not a model."
@@ -38,7 +43,7 @@ export default function EunoiaPage() {
           <p>
             So they are being attacked separately, by systems that make different
             assumptions and can fail independently. If one of them dies, it should
-            die on its own — not take the others with it.
+            die on its own and not take the others with it.
           </p>
         </Prose>
         <ConvergenceFigure />
@@ -79,7 +84,7 @@ export default function EunoiaPage() {
           <p>
             The trick is that flotation was never a property of the bracelet. It is a
             property of the whole system the bracelet is part of. What matters is
-            displacement, not strength — how much water the thing pushes aside, not
+            displacement, not strength: how much water the thing pushes aside, not
             how hard any one part of it is working.
           </p>
           <p>
@@ -95,7 +100,7 @@ export default function EunoiaPage() {
           <p>
             Almost every serious attempt at general intelligence today is an attempt to
             float the bracelet on a language model, and to make up the shortfall with
-            force. More parameters, more data, more compute — brute strength applied to
+            force. More parameters, more data, more compute. Brute strength applied to
             a shape that does not displace enough water.
           </p>
           <p>
@@ -115,13 +120,13 @@ export default function EunoiaPage() {
           </p>
           <p>
             Because the raft is not available. You cannot stack language models inside a
-            single model. You can route between them, ensemble them, mix them — and what
+            single model. You can route between them, ensemble them, mix them, and what
             you get back is still a language-model-shaped system with language-model-shaped
             limits. Generality does not appear because you placed more of the same thing
             next to itself.
           </p>
           <p>
-            A log is not a quantity of wood. It is wood with structure — grain,
+            A log is not a quantity of wood. It is wood with structure: grain,
             continuity, a shape that was grown rather than assembled. That distinction
             is the whole of our position: architecture, not amount.
           </p>

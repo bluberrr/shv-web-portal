@@ -48,13 +48,13 @@ export const NAV: NavGroup[] = [
         links: [
           { label: "Eunoia-4b-mini", href: "/systems/eunoia-4b-mini", note: "Long-horizon layer for any model", tag: "Open" },
           { label: "Velin", href: "/systems/velin", note: "Emotional presence" },
-          { label: "Arena", href: "https://arena.shvgroups.com", note: "Agents fight, ranked publicly" },
+          { label: "Arena", href: "/platforms/arena", note: "Agents fight, ranked publicly" },
         ],
       },
     ],
     feature: {
       title: "Eunoia",
-      body: "Not a model — the objective Omega, Zeta and Sigma are separate attempts at reaching.",
+      body: "Not a model. The objective Omega, Zeta and Sigma are separate attempts at reaching.",
       href: "/eunoia",
       cta: "Read the programme",
     },
@@ -137,7 +137,7 @@ export const NAV: NavGroup[] = [
     feature: {
       title: "Early access",
       body: "Developer access is rolling out in phases. If you are building something serious, tell us about it.",
-      href: "/support",
+      href: "/developers/early-access",
       cta: "Request access",
     },
   },

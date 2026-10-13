@@ -37,14 +37,14 @@ export const MODELS: Entry[] = [
   {
     slug: "eunoia-omega",
     name: "Eunoia Omega",
-    kicker: "world model",
+    kicker: "Abstract and interactive reasoning",
     lede:
-      "Reasoning that should get cheaper the more of it you do — at a fraction of the scale the field currently assumes is necessary.",
+      "Reasoning that should get cheaper the more of it you do, at a fraction of the scale the field currently assumes is necessary.",
     status: "In research",
     specs: [
       { label: "Parameter budget", value: "≤ 450M" },
       { label: "Language pretraining", value: "None" },
-      { label: "Domain", value: "World model" },
+      { label: "Domain", value: "Abstract & interactive reasoning" },
       { label: "Evaluation", value: "ARC-AGI 1, 2 and 3" },
       { label: "Cost target", value: "Under $10 per run" },
       { label: "Availability", value: "Not released" },
@@ -52,14 +52,14 @@ export const MODELS: Entry[] = [
     problem: {
       title: "Every competitive system starts each problem from zero.",
       paras: [
-        "The systems currently leading interactive reasoning benchmarks pair a frontier language model with an external harness. They work — but their priors about how environments behave come from web-scale pretraining, and their weights are frozen. Published evaluation runs cost between $400 and $2,986.",
+        "The systems currently leading interactive reasoning benchmarks pair a frontier language model with an external harness. They work, but their priors about how environments behave come from web-scale pretraining, and their weights are frozen. Published evaluation runs cost between $400 and $2,986.",
         "The consequence is the part we find scientifically decisive: a frozen system rediscovers that obstacles block movement on its fortieth environment exactly as expensively as on its first. Cost per environment does not fall with experience. Human learners do not behave this way.",
       ],
     },
     bet: {
       claim: "Capability comes from the form of the representation, not the size of the model that produces it.",
       paras: [
-        "If that holds, the representation can be built directly and at small scale, without first acquiring a trillion parameters of unrelated knowledge — and it can be made to improve with experience, which a frozen prior cannot.",
+        "If that holds, the representation can be built directly and at small scale, without first acquiring a trillion parameters of unrelated knowledge, and it can be made to improve with experience, which a frozen prior cannot.",
         "Omega is the attempt to test that proposition rather than argue it.",
       ],
     },
@@ -109,7 +109,7 @@ export const MODELS: Entry[] = [
       "Most models process from input to output. Zeta is built around a state that keeps changing on its own, and treats the settling of that state as the thinking.",
     status: "Restricted",
     specs: [
-      { label: "Domain", value: "World model" },
+      { label: "Domain", value: "Reasoning under internal state" },
       { label: "Stage", value: "Design and pilot" },
       { label: "Disclosure", value: "Thesis only" },
       { label: "Availability", value: "Not released" },
@@ -118,7 +118,7 @@ export const MODELS: Entry[] = [
       title: "There is no state to consult.",
       paras: [
         "A language model asked whether a plan will work retrieves the shape of text that usually follows that question. Nothing is simulated. No internal model is consulted. There is no point at which something does not sit right.",
-        "A person answering the same question runs the plan forward and notices discomfort when it clashes with what they expect. That discomfort is information — compressed experience surfacing as a state that changes how the rest of the thinking goes.",
+        "A person answering the same question runs the plan forward and notices discomfort when it clashes with what they expect. That discomfort is information: compressed experience surfacing as a state that changes how the rest of the thinking goes.",
         "The gap is structural, not a matter of degree. Current systems go from input to output. What we want goes from state, through input, to a changed state, with the output as a consequence.",
       ],
     },
@@ -131,7 +131,7 @@ export const MODELS: Entry[] = [
     test: {
       title: "What has to be shown first.",
       paras: [
-        "Before anything is scaled, a small model built this way has to beat a conventional one of the same size on tasks that genuinely require an evolving internal state — tracking entities across a long narrative, holding constraints, noticing contradictions at distance.",
+        "Before anything is scaled, a small model built this way has to beat a conventional one of the same size on tasks that genuinely require an evolving internal state, such as tracking entities across a long narrative, holding constraints, noticing contradictions at distance.",
         "That experiment gates the programme. If it does not clear, the approach is diagnosed or dropped rather than scaled in hope.",
       ],
     },
@@ -176,7 +176,7 @@ export const MODELS: Entry[] = [
       title: "Fluency without grounding.",
       paras: [
         "Language models are extraordinarily good at producing text and structurally unable to check it against anything. There is no model of the situation being described, so a confident sentence and a false one are produced by the same process.",
-        "Memory has the same shape of problem. Context windows are wide but shallow — there is no continuity between one conversation and the next, and nothing accumulates.",
+        "Memory has the same shape of problem. Context windows are wide but shallow. There is no continuity between one conversation and the next, and nothing accumulates.",
       ],
     },
     bet: {
@@ -216,9 +216,9 @@ export const SYSTEMS: Entry[] = [
   {
     slug: "eunoia-4b-mini",
     name: "Eunoia-4b-mini",
-    kicker: "Long-horizon reasoning",
+    kicker: "Long-horizon reasoning layer",
     lede:
-      "A compact reasoning model with an external control layer that keeps goals, constraints and structure intact across long multi-step tasks — and recovers when a step fails instead of looping on it.",
+      "A compact reasoning model with an external control layer that keeps goals, constraints and structure intact across long multi-step tasks, and recovers when a step fails instead of looping on it.",
     status: "Open",
     specs: [
       { label: "Parameters", value: "~4B" },
@@ -274,7 +274,7 @@ export const SYSTEMS: Entry[] = [
     name: "Velin",
     kicker: "Emotional presence",
     lede:
-      "A presence system built for relationships that last — where memory, tone and continuity are one layer rather than three features.",
+      "A presence system built for relationships that last, where memory, tone and continuity are one layer rather than three features.",
     status: "Planned",
     specs: [
       { label: "Domain", value: "Emotional presence" },
@@ -286,7 +286,7 @@ export const SYSTEMS: Entry[] = [
       title: "Presence is treated as a finishing step.",
       paras: [
         "Most systems that people talk to for months were designed to handle single exchanges well and had warmth added afterwards, at the surface. The result is a system that is pleasant in any given conversation and has no idea it has had a thousand of them.",
-        "If something is going to sit beside a person for years, the layer that carries tone, memory and continuity has to be built at the same depth as everything else — not applied to the outside of it.",
+        "If something is going to sit beside a person for years, the layer that carries tone, memory and continuity has to be built at the same depth as everything else, not applied to the outside of it.",
       ],
     },
     bet: {
@@ -351,7 +351,7 @@ export const RESEARCH: Paper[] = [
     area: "Model control",
     status: "Restricted",
     summary:
-      "Steering a trained model without retraining it — sparse to apply, and reversible.",
+      "Steering a trained model without retraining it: sparse to apply, and reversible.",
     paras: [
       "Adapting a model after training usually means either an expensive fine-tune or a fragile prompt. MG-SGLoRA is our approach to changing behaviour with a small, conditional, reversible intervention instead.",
       "It underpins several other systems here, which is also why the method itself is not published in full.",

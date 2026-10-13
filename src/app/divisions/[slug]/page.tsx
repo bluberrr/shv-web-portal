@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { PageHero, Band, SectionTitle } from "../../../components/page/PageKit";
 import { Blocks } from "../../../components/page/Blocks";
 import { DIVISIONS } from "../../../content/divisions";
+import { pageMeta, breadcrumbs } from "../../../lib/seo";
+import { JsonLd } from "../../../components/seo/JsonLd";
 
 export function generateStaticParams() {
   return DIVISIONS.map((d) => ({ slug: d.slug }));
@@ -12,7 +14,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const d = DIVISIONS.find((x) => x.slug === slug);
-  return d ? { title: `${d.name} — SHV Groups`, description: d.summary } : {};
+  if (!d) return {};
+  return pageMeta({ title: d.name, description: d.summary, path: `/divisions/${d.slug}`, image: d.media });
 }
 
 export default async function DivisionPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -24,6 +27,7 @@ export default async function DivisionPage({ params }: { params: Promise<{ slug:
 
   return (
     <>
+      <JsonLd data={breadcrumbs({ name: "Divisions", path: "/divisions" }, { name: d.name, path: `/divisions/${d.slug}` })} />
       <PageHero kicker="Division" title={d.name} lede={d.lede} status={d.status} />
       <Blocks blocks={d.blocks} />
 

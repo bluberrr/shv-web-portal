@@ -16,16 +16,21 @@ import {
   Disclosure,
 } from "../../components/page/PageKit";
 import { CX } from "../../lib/shv";
+import { pageMeta, breadcrumbs } from "../../lib/seo";
+import { JsonLd } from "../../components/seo/JsonLd";
 
-export const metadata = {
-  title: "For developers — SHV Groups",
+export const metadata = pageMeta({
+  title: "For developers",
   description:
-    "One thing is available today: an open-source layer that keeps any model on task across long generations. Everything else is honestly marked as coming.",
-};
+    "One thing is available today: an open-source layer that keeps any model on task across long generations. Everything else is marked as coming.",
+  path: "/developers",
+  image: "developers",
+});
 
 export default function DevelopersPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs({ name: "For developers", path: "/developers" })} />
       <PageHero
         kicker="For developers"
         title="One thing you can use today."
@@ -49,7 +54,7 @@ export default function DevelopersPage() {
           <p>
             Eunoia-4b-mini is not a model. It sits between your prompt and whatever
             model you already run, and keeps intent, constraints and reasoning
-            structure intact as generations get long — the point where most agents
+            structure intact as generations get long, which is the point where most agents
             quietly stop following the instruction.
           </p>
           <p>

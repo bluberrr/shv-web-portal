@@ -5,12 +5,16 @@ import Link from "next/link";
 import { PageHero, Band, SectionTitle, Prose, StatusChip } from "../../components/page/PageKit";
 import { DIVISIONS } from "../../content/divisions";
 import { Media } from "../../components/media/Media";
+import { pageMeta, breadcrumbs } from "../../lib/seo";
+import { JsonLd } from "../../components/seo/JsonLd";
 
-export const metadata = {
-  title: "Divisions — SHV Groups",
+export const metadata = pageMeta({
+  title: "Divisions",
   description:
-    "Two divisions are running. Three are stated intent. This page says which is which.",
-};
+    "How SHV Groups is organised: two divisions running today and three stated as intent, with a plain note on which is which.",
+  path: "/divisions",
+  image: "divisions",
+});
 
 export default function DivisionsIndex() {
   const active = DIVISIONS.filter((d) => d.status === "Open");
@@ -18,8 +22,9 @@ export default function DivisionsIndex() {
 
   return (
     <>
+      <JsonLd data={breadcrumbs({ name: "Divisions", path: "/divisions" })} />
       <PageHero
-        title="One company, several frontiers — two of them staffed."
+        title="One company, several frontiers. Two of them staffed."
         lede="SHV is structured as divisions because the problems are genuinely different. Right now two of them are running and the rest are stated intent, and we would rather label that plainly than present five equal cards."
       />
 

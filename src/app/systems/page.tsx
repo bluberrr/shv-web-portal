@@ -3,18 +3,24 @@ import Link from "next/link";
 import { PageHero, Band, StatusChip } from "../../components/page/PageKit";
 import { SYSTEMS } from "../../content/catalog";
 import { Media } from "../../components/media/Media";
+import { pageMeta, breadcrumbs } from "../../lib/seo";
+import { JsonLd } from "../../components/seo/JsonLd";
 
-export const metadata = {
-  title: "Systems — SHV Groups",
-  description: "Things that attach to what you already have, or ship as products in their own right.",
-};
+export const metadata = pageMeta({
+  title: "Systems",
+  description:
+    "Systems from SHV Groups that attach to what you already have or ship as products in their own right, starting with the open Eunoia-4b-mini.",
+  path: "/systems",
+  image: "systems",
+});
 
 export default function SystemsIndex() {
   return (
     <>
+      <JsonLd data={breadcrumbs({ name: "Systems", path: "/systems" })} />
       <PageHero
         title="Built to be used, not just published."
-        lede="Our research programmes are long. These are the parts that are usable now or close to it — one that wraps a model you already run, one that will ship as a product."
+        lede="Our research programmes are long. These are the parts that are usable now or close to it: one that wraps a model you already run, one that will ship as a product."
       />
       <Band>
         <div className="grid gap-5 lg:grid-cols-2">

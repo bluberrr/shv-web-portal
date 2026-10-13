@@ -3,16 +3,21 @@ import Link from "next/link";
 import { PageHero, Band, SectionTitle, Prose, Steps, NotFor } from "../../../components/page/PageKit";
 import { JOIN_INTRO, JOIN_TRACKS, JOIN_PROCESS, JOIN_NOTES } from "../../../content/tulips";
 import { CX } from "../../../lib/shv";
+import { pageMeta, breadcrumbs } from "../../../lib/seo";
+import { JsonLd } from "../../../components/seo/JsonLd";
 
-export const metadata = {
-  title: "Join the committee · Project Tulips",
+export const metadata = pageMeta({
+  title: "Join Project Tulips",
   description:
-    "Membership is open by application, and contribution does not require membership.",
-};
+    "Join Project Tulips, the Eunoia Foundation's AGI safety and alignment committee. Membership is open by application; contributing does not require it.",
+  path: "/tulips/join",
+  image: "join",
+});
 
 export default function JoinPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs({ name: "Project Tulips", path: "/tulips" }, { name: "Join", path: "/tulips/join" })} />
       <PageHero
         kicker={JOIN_INTRO.kicker}
         title={JOIN_INTRO.title}

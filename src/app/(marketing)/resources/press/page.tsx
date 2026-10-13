@@ -8,17 +8,23 @@ import { PageHero, Band, SectionTitle, Prose } from "../../../../components/page
 import { Media } from "../../../../components/media/Media";
 import { PRESS, pressHref, formatDate } from "../../../../content/press";
 import { CX } from "../../../../lib/shv";
+import { pageMeta, breadcrumbs } from "../../../../lib/seo";
+import { JsonLd } from "../../../../components/seo/JsonLd";
 
-export const metadata = {
-  title: "Press · SHV Groups",
-  description: "Announcements and statements from SHV Groups, and a starting point for media.",
-};
+export const metadata = pageMeta({
+  title: "Press",
+  description:
+    "Announcements and statements from SHV Groups, the AI research lab, with contacts and resources for journalists and media.",
+  path: "/resources/press",
+  image: "press",
+});
 
 export default function PressPage() {
   const [featured, ...rest] = PRESS;
 
   return (
     <>
+      <JsonLd data={breadcrumbs({ name: "Press", path: "/resources/press" })} />
       <PageHero
         kicker="Resources · Press"
         title="Announcements and statements."

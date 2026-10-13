@@ -13,12 +13,14 @@
 // listener — CSS keyframes only, and disabled under reduced motion.
 import type { ReactNode } from "react";
 
-const INK = "#0b0b12";
-const VIOLET = "#4436e8";
-const SKY = "#2aa7ff";
-const MUTE = "#c9c9d4";
+// Exported so other figure sets (components/blog) share the same frame and
+// the same four colours, which the dark theme recolours by value.
+export const INK = "#0b0b12";
+export const VIOLET = "#4436e8";
+export const SKY = "#2aa7ff";
+export const MUTE = "#c9c9d4";
 
-function Frame({
+export function Frame({
   children,
   caption,
   viewBox,
@@ -87,7 +89,7 @@ export function TransferCurveFigure() {
   return (
     <Frame
       viewBox="0 0 900 460"
-      caption="Schematic. Axis values are not to scale — the shape of the difference is the claim, not its magnitude."
+      caption="Schematic. Axis values are not to scale. The shape of the difference is the claim, not its magnitude."
     >
       <title>Predicted transfer curve: action efficiency against environments played</title>
       <defs>
@@ -465,7 +467,7 @@ export function BuoyancyFigure() {
         the bracelet
       </text>
       <text x="60" y="426" fill={INK} fillOpacity="0.4" fontSize="14">
-        generality — dense, and sinks alone
+        generality: dense, and sinks alone
       </text>
     </Frame>
   );

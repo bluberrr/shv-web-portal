@@ -35,7 +35,7 @@ export const DIVISIONS: Division[] = [
         kind: "prose",
         title: "What this division is responsible for.",
         paras: [
-          "Tech & Research owns the intelligence itself — the models, the research programmes behind them, and the standards that decide when something is ready to leave the lab.",
+          "Tech & Research owns the intelligence itself: the models, the research programmes behind them, and the standards that decide when something is ready to leave the lab.",
           "It is deliberately slow. Work here is measured against whether a claim survives its own falsification test, not against a release schedule.",
         ],
       },
@@ -95,10 +95,10 @@ export const DIVISIONS: Division[] = [
         tone: "mist",
         media: "axiom",
         ratio: "4/5",
-        caption: "Media slot — the layer in use",
+        caption: "Media slot: the layer in use",
         paras: [
           "Eunoia-4b-mini is open source and works on any base model. It is the one thing here you can install this afternoon.",
-          "Everything else on the platform roadmap — console, keys, SDKs — is in progress and marked as such wherever it appears.",
+          "Everything else on the platform roadmap (console, keys, SDKs) is in progress and marked as such wherever it appears.",
         ],
       },
       {
@@ -119,7 +119,7 @@ export const DIVISIONS: Division[] = [
     status: "In research",
     summary: "Learning from biology, and eventually giving something back to it.",
     lede:
-      "Biology solved continual learning, energy efficiency and graceful failure long before we started trying. This division studies how — and asks what intelligence could eventually give back.",
+      "Biology solved continual learning, energy efficiency and graceful failure long before we started trying. This division studies how, and asks what intelligence could eventually give back.",
     media: "division-bio",
     blocks: [
       {
@@ -140,7 +140,7 @@ export const DIVISIONS: Division[] = [
         title: "What biology already solved.",
         media: "eunoia-sigma",
         ratio: "4/5",
-        caption: "Media slot — neural structure",
+        caption: "Media slot: neural structure",
         paras: [
           "A model updated on something new tends to lose what it knew before. Biological systems do not have this problem in the same way: they consolidate, prune, replay, and keep going, at a power budget that would not run a light bulb.",
           "That is not a metaphor we find pretty. It is a set of mechanisms that work, in a system that has been under selection pressure far longer than our field has existed, and it is the direct source of how Eunoia Sigma is designed.",
@@ -160,7 +160,7 @@ export const DIVISIONS: Division[] = [
           },
           {
             title: "Compress the research cycle",
-            body: "The slow step in medicine is rarely the idea — it is the years between having one and knowing whether it was right. Anything that shortens that loop is worth more than another model that writes well.",
+            body: "The slow step in medicine is rarely the idea. It is the years between having one and knowing whether it was right. Anything that shortens that loop is worth more than another model that writes well.",
             media: "division-ai-systems",
           },
           {
@@ -189,7 +189,7 @@ export const DIVISIONS: Division[] = [
     status: "Planned",
     summary: "Intelligence for places where nobody can help you.",
     lede:
-      "The environments where autonomy matters most are the ones where asking for instructions is not an option. This division does not exist yet — this is what it is for.",
+      "The environments where autonomy matters most are the ones where asking for instructions is not an option. This division does not exist yet. This is what it is for.",
     media: "division-space",
     blocks: [
       {
@@ -209,9 +209,9 @@ export const DIVISIONS: Division[] = [
         title: "Space is an autonomy problem before it is a rocket problem.",
         media: "division-ai-systems",
         ratio: "4/5",
-        caption: "Media slot — spacecraft or deep-space imagery",
+        caption: "Media slot: spacecraft or deep-space imagery",
         paras: [
-          "Every kilometre of distance makes remote control less viable. Beyond a certain range a craft is not being operated at all — it is being trusted, and everything it does between transmissions it does on its own judgement.",
+          "Every kilometre of distance makes remote control less viable. Beyond a certain range a craft is not being operated at all. It is being trusted, and everything it does between transmissions it does on its own judgement.",
           "That is the same problem we are already working on: reasoning that holds across a long horizon, adapts to an environment nobody could fully specify in advance, and does not drift from what it was sent to do. We are approaching it through benchmarks today because that is where it can be measured. The application is elsewhere.",
         ],
       },
@@ -223,7 +223,7 @@ export const DIVISIONS: Division[] = [
         items: [
           {
             title: "Earth observation",
-            body: "Satellites already record far more of this planet than anyone will ever look at. The bottleneck is not sensing, it is judgement — knowing which few frames out of millions someone needs to see today.",
+            body: "Satellites already record far more of this planet than anyone will ever look at. The bottleneck is not sensing, it is judgement: knowing which few frames out of millions someone needs to see today.",
             media: "eunoia-zeta",
           },
           {

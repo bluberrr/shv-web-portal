@@ -28,7 +28,7 @@ const AUDIENCES: Audience[] = [
     id: "partners",
     label: "Partners",
     body:
-      "Work with us on long-horizon problems where the model is the hard part — defense, biology, and systems that have to hold up for decades.",
+      "Work with us on long-horizon problems where the model is the hard part: defense, biology, and systems that have to hold up for decades.",
     cta: { label: "Talk to the team", href: "/company/contact" },
   },
   {

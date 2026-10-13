@@ -91,6 +91,15 @@ export const MEDIA = {
   "notebook-generational": { alt: "Designing Eunoia as a generational engine", seed: 6 },
   "notebook-log-bracelet": { alt: "A wooden log and an iron bracelet", seed: 4 },
   "event-lokaksema": { alt: "Lokaksema 2026", seed: 1 },
+  // the Arena research post; same film as the Arena card until it has its own
+  "notebook-arena": {
+    src: "/video/arena.mp4",
+    kind: "video",
+    fallbackSrc: "/video/arena.mp4",
+    alt: "Two agents facing each other in The Cage, drawn as pixel art",
+    pixelated: true,
+    seed: 4,
+  },
 
   /* ----------------------------------------------------------- press */
   // card image (painted background) and article hero (transparent)

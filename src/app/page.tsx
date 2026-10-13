@@ -7,10 +7,21 @@ import { PlatformsSection } from "../components/home/PlatformsSection";
 import { NotebookSection } from "../components/home/NotebookSection";
 import { ResponsibleAgi } from "../components/home/ResponsibleAgi";
 import { ClosingBand } from "../components/home/ClosingBand";
+import { JsonLd } from "../components/seo/JsonLd";
+import { pageMeta, organization, website, SITE } from "../lib/seo";
+
+export const metadata = pageMeta({
+  title: SITE.title,
+  absoluteTitle: true,
+  description: SITE.description,
+  path: "/",
+  image: "home",
+});
 
 export default function HomePage() {
   return (
     <>
+      <JsonLd data={[organization(), website()]} />
       <Hero />
       <ModelsRail />
       <FrontiersCinema />

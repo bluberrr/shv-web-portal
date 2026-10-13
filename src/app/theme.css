@@ -140,6 +140,8 @@ html[data-theme="dark"] .fig-paper :is(rect, circle, path, ellipse)[fill="#fffff
 html[data-theme="dark"] .fig-paper [stroke="#0b0b12"] { stroke: rgba(255, 255, 255, 0.75); }
 html[data-theme="dark"] .fig-paper [stroke="#c9c9d4"] { stroke: rgba(255, 255, 255, 0.22); }
 html[data-theme="dark"] .fig-paper [fill="#c9c9d4"] { fill: rgba(255, 255, 255, 0.22); }
+/* indigo labels are too dark to read on black; lift them, shapes stay as they are */
+html[data-theme="dark"] .fig-paper text[fill="#4436e8"] { fill: #8f86ff; }
 
 /* ------------------------------------------------------------- selection */
 html[data-theme="dark"] ::selection { background: #4436e8; color: #fff; }

@@ -2,6 +2,8 @@
 import { notFound } from "next/navigation";
 import { PageHero, Band, SectionTitle, Prose, MediaFrame, Disclosure } from "../../../components/page/PageKit";
 import { RESEARCH } from "../../../content/catalog";
+import { pageMeta, breadcrumbs } from "../../../lib/seo";
+import { JsonLd } from "../../../components/seo/JsonLd";
 
 export function generateStaticParams() {
   return RESEARCH.map((p) => ({ slug: p.slug }));
@@ -10,7 +12,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = RESEARCH.find((x) => x.slug === slug);
-  return p ? { title: `${p.title} — SHV Research`, description: p.summary } : {};
+  if (!p) return {};
+  return pageMeta({ title: p.title, description: p.summary, path: `/research/${p.slug}`, image: p.media });
 }
 
 export default async function PaperPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -20,6 +23,9 @@ export default async function PaperPage({ params }: { params: Promise<{ slug: st
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbs({ name: "Research", path: "/research" }, { name: paper.title, path: `/research/${paper.slug}` })}
+      />
       <PageHero kicker={paper.area} title={paper.title} lede={paper.summary} status={paper.status} />
       <Band>
         <SectionTitle>What this work is.</SectionTitle>

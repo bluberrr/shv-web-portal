@@ -6,19 +6,25 @@
 import Link from "next/link";
 import { PageHero, Band, SectionTitle } from "../../../../components/page/PageKit";
 import { Media } from "../../../../components/media/Media";
-import { notebookFeed, postDate, postHref, postTag } from "../../../../content/notebook";
+import { notebookFeed, postDate, postHref, postTag, readingTime } from "../../../../content/notebook";
 import { CX } from "../../../../lib/shv";
+import { pageMeta, breadcrumbs } from "../../../../lib/seo";
+import { JsonLd } from "../../../../components/seo/JsonLd";
 
-export const metadata = {
-  title: "Notebook · SHV Groups",
-  description: "Long-form notes on how SHV Groups thinks about intelligence, presence and building it responsibly.",
-};
+export const metadata = pageMeta({
+  title: "Notebook",
+  description:
+    "Long-form writing from SHV Groups on intelligence, presence and building AI responsibly: essays, arguments and notes from the lab.",
+  path: "/resources/blog",
+  image: "notebook",
+});
 
 export default function NotebookIndex() {
   const { featured, rest } = notebookFeed();
 
   return (
     <>
+      <JsonLd data={breadcrumbs({ name: "Notebook", path: "/resources/blog" })} />
       <PageHero
         kicker="Resources · Notebook"
         title="From the notebook."
@@ -43,6 +49,7 @@ export default function NotebookIndex() {
                   {postTag(featured)}
                 </span>
                 {featured.date && <span className="text-[14px] text-neutral-500">{postDate(featured)}</span>}
+                {featured.body && <span className="text-[14px] text-neutral-500">· {readingTime(featured)}</span>}
               </div>
               <h2 className="mt-5 max-w-[20ch] text-[clamp(30px,3.4vw,48px)] font-medium leading-[1.05] tracking-[-0.03em]">
                 {featured.title}
@@ -75,6 +82,12 @@ export default function NotebookIndex() {
                     <>
                       <span aria-hidden>·</span>
                       <span>{postDate(p)}</span>
+                    </>
+                  )}
+                  {p.body && (
+                    <>
+                      <span aria-hidden>·</span>
+                      <span>{readingTime(p)}</span>
                     </>
                   )}
                 </div>

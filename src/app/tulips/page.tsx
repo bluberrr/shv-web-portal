@@ -1,44 +1,23 @@
 // src/app/tulips/page.tsx
 import Link from "next/link";
-import { PageHero, Band, SectionTitle, Points, NotFor } from "../../components/page/PageKit";
+import { PageHero, Band, SectionTitle, Prose, Points, NotFor } from "../../components/page/PageKit";
 import { TULIPS_INTRO, TULIPS_SECTIONS } from "../../content/tulips";
 import { CX } from "../../lib/shv";
-import { Metadata } from "next";
+import { pageMeta, breadcrumbs } from "../../lib/seo";
+import { JsonLd } from "../../components/seo/JsonLd";
 
-export const metadata: Metadata = {
-  // Set your production domain as the metadataBase so relative URLs resolve automatically
-  metadataBase: new URL("https://shvgroups.com"), 
-  title: "Project Tulips · SHV Groups",
+export const metadata = pageMeta({
+  title: "Project Tulips",
   description:
     "The Eunoia Foundation AGI Safety and Alignment Committee. Whether advanced AI serves people or stands in for them, and what building it costs the planet.",
-  openGraph: {
-    title: "Project Tulips · SHV Groups",
-    description:
-      "The Eunoia Foundation AGI Safety and Alignment Committee.",
-    url: "/tulips",
-    siteName: "SHV Groups",
-    images: [
-      {
-        url: "/media/tulips.png", // Next.js prepends metadataBase
-        width: 1200,
-        height: 630,
-        alt: "Project Tulips",
-      },
-    ],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Project Tulips · SHV Groups",
-    description:
-      "The Eunoia Foundation AGI Safety and Alignment Committee.",
-    images: ["/media/tulips.png"], // Next.js prepends metadataBase
-  },
-};
+  path: "/tulips",
+  image: "tulips",
+});
 
 export default function TulipsPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs({ name: "Project Tulips", path: "/tulips" })} />
       <PageHero
         kicker={TULIPS_INTRO.kicker}
         title={TULIPS_INTRO.title}
@@ -52,21 +31,9 @@ export default function TulipsPage() {
             <Link href="/tulips/charter" className={CX.pillGhost}>
               Read the charter
             </Link>
-            <Link href="/legal/ai-safety-framework" className={CX.pillGhost}>
-              Read our AI safety framework
-            </Link>
           </>
         }
       />
-
-      {/* GIF Section */}
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <img
-          src="/video/tulipbloomblurredgif.gif"
-          alt="Tulip blooming animation"
-          className="mt-12 w-full rounded-[26px] object-cover sm:mt-16"
-        />
-      </div>
 
       {TULIPS_SECTIONS.map((s, i) => (
         <Band key={s.heading} tone={i % 2 === 1 ? "mist" : "paper"}>
@@ -82,9 +49,10 @@ export default function TulipsPage() {
 
       <Band>
         <NotFor
-          title="Committee"
+          title="What this page does not claim"
           items={[
-            "We cannot share the member list, because the committee has not been formed yet, we are currently reviewing and finalizing the committee structure to make sure it meets our standards, and has impact on the work. Any new update will be shared on this page.",
+            "No member list, because the committee has not finished assembling one.",
+            "No partnerships, advisers or endorsements, because none have been agreed in writing.",
             "No completed outputs. The charter states what the committee is bound to, not what it has done.",
           ]}
         />
@@ -94,9 +62,6 @@ export default function TulipsPage() {
           </Link>
           <Link href="/tulips/charter" className={CX.pillGhost}>
             Read the charter
-          </Link>
-          <Link href="/legal/ai-safety-framework" className={CX.pillGhost}>
-            Read our AI safety framework
           </Link>
         </div>
       </Band>
