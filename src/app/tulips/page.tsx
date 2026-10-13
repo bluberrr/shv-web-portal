@@ -1,6 +1,6 @@
 // src/app/tulips/page.tsx
 import Link from "next/link";
-import { PageHero, Band, SectionTitle, Prose, Points, NotFor } from "../../components/page/PageKit";
+import { PageHero, Band, SectionTitle, Points, NotFor } from "../../components/page/PageKit";
 import { TULIPS_INTRO, TULIPS_SECTIONS } from "../../content/tulips";
 import { CX } from "../../lib/shv";
 import { pageMeta, breadcrumbs } from "../../lib/seo";
