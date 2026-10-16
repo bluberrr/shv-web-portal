@@ -35,6 +35,10 @@ export default function TulipsPage() {
         }
       />
 
+      <div className="mx-auto mt-11 max-w-[300ch] space-y-10 text-[17.5px] leading-[1.66] text-neutral-700">
+          <img src="/video/tulipbloomblurredgif.gif" alt="Tulips" className="mx-auto mt-12 block w-full max-w-[55rem] rounded-xl border border-neutral-200 shadow-lg shadow-neutral-900/5 dark:border-neutral-800 dark:shadow-black/20" />
+      </div>
+  
       {TULIPS_SECTIONS.map((s, i) => (
         <Band key={s.heading} tone={i % 2 === 1 ? "mist" : "paper"}>
           <SectionTitle>{s.heading}</SectionTitle>

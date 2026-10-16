@@ -88,7 +88,7 @@ const COLUMNS: Column[] = [
 const SOCIALS = [
   { label: "LinkedIn", href: "https://www.linkedin.com/company/shv-groups", icon: "/icons/linkedin.png" },
   { label: "Instagram", href: "https://www.instagram.com/shvgroups", icon: "/icons/instagram.png" },
-  { label: "X", href: "https://x.com/GroupsShv", icon: "/icons/x.png" },
+  { label: "X", href: "https://x.com/shvgroups", icon: "/icons/x.png" },
   { label: "GitHub", href: "https://github.com/SHVGroups", icon: "/icons/GIT.png" },
 ];
 
