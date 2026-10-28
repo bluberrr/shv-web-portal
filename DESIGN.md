@@ -2,6 +2,8 @@
 
 How shvgroups.com looks, moves and speaks. Read this before building or writing any page. If something here and a page disagree, the page is wrong.
 
+The full brand book is `public/brand/SHV-Brand-Guidelines.pdf` (version 1.1, October 2026). This file is the part of it that matters when building the site. Where they differ, the brand book wins.
+
 The short version: **a research lab, not a startup landing page.** The site earns attention by being specific, calm and exact. Most "AI-made" websites look alike because they reach for the same effects to fake importance. We don't need to fake it.
 
 ---
@@ -18,43 +20,70 @@ The short version: **a research lab, not a startup landing page.** The site earn
 
 ## 2. Colour
 
-Surfaces are black and white; the dark theme (`theme.css`) handles both modes from the same classes. Colour is used for **meaning**, almost never for decoration.
+Ink and paper first. One accent carries the brand; a second blue is kept for data. The dark theme (`theme.css`) handles both modes from the same classes. Colour is for **meaning**, almost never decoration.
 
 | Token | Value | Use |
 |---|---|---|
-| Ink | `#0b0b12` (light) / `#f5f5f7` (dark) | Text, figure strokes |
-| Paper | `bg-white` → black in dark | Page and band background |
-| Mist | `#f4f4f8` → `#111114` in dark | Filled cards and panels |
-| Night | `#06060a` | The one dark panel on a light page (Retained, code) |
-| Indigo | `#4436e8` | The primary accent: "Open" status, the main data series, links in figures, list dots |
-| Sky | `#2aa7ff` | The second data series, "In research" |
-| Violet | `#9b8cff` | Sparingly: "Goal" status |
-| Greys | `neutral-400 … 700` | Labels, body, captions |
+| ink | `#0B0B12` | Text, the mark, dark sections |
+| paper | `#FFFFFF` | Ground |
+| mist | `#F4F4F8` (dark: `#111114`) | Filled panels and cards |
+| ink-2 | `#4A4A58` | Body text |
+| ink-3 | `#8B8B99` | Captions at 24 px and up, non-text marks |
+| violet | `#4436E8` | The accent: links, key actions, "Open" status, the main data series |
+| violet-soft | `#9B8CFF` | Accent on dark grounds; replaces violet for text and links in dark mode |
+| sky | `#2AA7FF` | Charts and graphics only. Never text on paper (2.6:1) |
+| deep | `#1B1A5E` | Full-bleed dark sections, with white text |
+
+Proportion: roughly 70% paper and mist, 20% ink, 8% violet or deep, 2% sky. One accent per view.
 
 Rules:
-- **No new accent colours per page.** Arena does not get orange. Omega's blue aurora belongs to the Omega launch page only and is not a pattern to copy.
-- **No gradient text, no gradient lines, no neon, no glows** behind cards or headings.
-- In figures, use only the four shared values (`INK`, `VIOLET` (#4436e8), `SKY`, `MUTE`) from `components/figures/Figures.tsx`. The dark theme recolours them by value, so new colours break dark mode.
+- **No new accent colours per page or product.** Arena does not get orange. Omega's blue aurora belongs to the Omega launch page only.
+- **No gradients on text, no glows, no outlined cards with coloured borders.**
+- In figures, use only the shared values (`INK`, `VIOLET`, `SKY`, `MUTE`) from `components/figures/Figures.tsx`. The dark theme recolours them by value.
 
 ---
 
 ## 3. Type
 
-Inter everywhere, two weights: **400** for reading, **500** for headings and emphasis. No bold, no italics for decoration, no uppercase.
+**SHV Sans**, our own typeface, for everything. Loaded from `public/fonts` by `src/app/fonts.css`; every Tailwind family is `var(--font-sans)`. Hindi and Bengali come from matched Noto files under the same family name, so they need nothing extra. SHV Sans is proprietary: never ship the OTF or TTF files to the browser.
 
-| Role | Size | Detail |
-|---|---|---|
-| Page title (h1) | `clamp(40px,6vw,84px)` | `leading-[1.02] tracking-[-0.042em]`, `max-w-[18ch]` |
-| Section title (h2) | `clamp(26px,3vw,42px)` | `leading-[1.06] tracking-[-0.03em]`, `max-w-[20ch]` |
-| Claim (once per page) | `clamp(28px,3.4vw,48px)` | One sentence that carries the page's position |
-| Body | `17px / 1.62` | `text-neutral-600`, measure `max-w-[62ch]` |
-| Label | `13–14px` | `text-neutral-400` or `500`. Plain text, sentence case |
-| Caption | `13–14px` | `text-neutral-400`, under figures and media |
+Weights: Regular 400 for reading, Medium 500 for labels and most headings on the site, SemiBold 600 for the largest headings where the brand book's table asks for it. Light only at 20 px and above. Italics for emphasis and titles of works, never whole paragraphs. Figures are tabular already.
+
+| Role | Size / line height | Weight | Tracking |
+|---|---|---|---|
+| Display (one per page) | 46 to 104 px / 1.02 | 600 | -0.03em |
+| Page title (h1) | `clamp(40px,6vw,84px)` / 1.04 | 500 or 600 | -0.025em to -0.04em |
+| Section title (h2) | 30 to 50 px / 1.06 | 500 or 600 | -0.02em to -0.03em |
+| Card title (h3) | 23 px / 1.2 | 500 | -0.01em |
+| Lede | 20 px / 1.5 | 400 | 0 |
+| Body | 17 px / 1.55 | 400 | 0 |
+| Small body, captions | 15 px / 1.5 | 400 | 0 |
+| Label | 13 px / 1.4 | 500 | 0.01em |
 
 Rules:
-- **Labels are plain grey text.** No coloured "eyebrow" kickers, no little gradient line before them, no letter-spaced uppercase.
-- Headings are sentence case and describe what follows.
-- Numbers use `tabular-nums` when they sit in rows.
+- **Labels are plain grey text.** No coloured eyebrows, no gradient lines, no letter-spaced uppercase.
+- Sentence case everywhere, including headings and buttons. Capitals only for names and acronyms.
+- Line length 50 to 75 characters (`max-w-[62ch]`).
+
+---
+
+## Logo
+
+Always `<Logo>` from `components/brand/Logo.tsx`, which uses the files in `public/brand` exactly as supplied. It shows the ink file on light grounds and the white file on dark ones by itself.
+
+| Placement | Kind | Size |
+|---|---|---|
+| Header, mobile menu | `lockup-small` | 110 to 219 px wide |
+| Footer brand row, documents | `lockup` | 220 px wide and up |
+| Square or narrow space | `stacked` | |
+| Text-only placement, footer base | `wordmark` | 80 px wide and up |
+| Alone | `mark` 48 px and up, `mark-small` 16 to 47 px | |
+
+- Clear space (one large node) is built into every file. Do not crop it off or put things inside it.
+- **Never retype "SHV Groups" as the logo**, in any font, including letter-spaced capitals. Use the wordmark file.
+- Never stretch, rotate, recolour, outline, add effects to or rebuild the logo, and never invert it with CSS filters. Product names (Eunoia, Velin, Arena) sit beside the lockup in SHV Sans, never fused to it.
+- The violet mark only on paper or mist. On photographs, only over a calm area with at least 4.5:1 contrast.
+- Logo files and rules for the press are on `/resources/press#brand`.
 
 ---
 
@@ -100,12 +129,13 @@ A launch page may add one signature visual and a sticky section bar (as Omega an
 
 ## 7. Motion
 
-- Easing: `cubic-bezier(.16,1,.3,1)` everywhere.
+- Easing: `cubic-bezier(.16,1,.3,1)` everywhere. Durations: 400 ms for small things, 700 ms for sections, 1200 ms for full-screen sequences.
 - Reveal on scroll: fade with at most 16px of travel, 900–1100 ms, once. No blur-in on body text.
 - Figures draw their strokes once on entry (`fig-draw`); dashed lines fade (`fig-fade`).
 - Allowed: replays of real events, shapes forming (the Omega ASCII mark), the homepage canvas, image scale on hover.
 - Not allowed: pulsing dots as decoration, floating blobs, swinging spotlights, parallax for its own sake, counters spinning up to a number.
-- Everything respects `prefers-reduced-motion` with a finished still state.
+- Never spin the mark continuously. Motion grows from the centre outward, the way the mark does.
+- Everything respects `prefers-reduced-motion`: replace movement with a 200 ms fade or a finished still state.
 
 ---
 

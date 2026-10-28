@@ -3,11 +3,12 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { getAuth, sendPasswordResetEmail, signOut } from "firebase/auth";
+import { sendPasswordResetEmail, signOut } from "firebase/auth";
 import { Feedback, PageTitle, Row, Section, Soon, TextButton, TextLink } from "../../../../components/account/AccountKit";
 import { VerifyEmailAction } from "../../../../components/account/AccountClient";
 import { CONTACT } from "../../../../content/account";
 import { formatDateTime, hasPassword, signInMethods, useAccountUser } from "../../../../lib/account";
+import { getFirebaseAuth } from "../../../../lib/firebase/client";
 
 export default function SecurityPage() {
   const user = useAccountUser();
@@ -20,7 +21,7 @@ export default function SecurityPage() {
     if (!user?.email) return;
     setReset("sending");
     try {
-      await sendPasswordResetEmail(getAuth(), user.email);
+      await sendPasswordResetEmail(getFirebaseAuth(), user.email);
       setReset("sent");
     } catch {
       setReset("error");
@@ -69,7 +70,7 @@ export default function SecurityPage() {
           action={
             <TextButton
               onClick={async () => {
-                await signOut(getAuth());
+                await signOut(getFirebaseAuth());
                 router.push("/");
               }}
             >

@@ -19,7 +19,7 @@ export default function ModelsIndex() {
     <>
       <JsonLd data={breadcrumbs({ name: "Models", path: "/models" })} />
       <PageHero
-        title="Three models. Three different bets."
+        title="Three separate models"
         lede="Omega, Zeta and Sigma are not versions of one line. They are separate attempts at separate problems, built on different assumptions, and each is expected to succeed or fail on its own terms."
       />
       <Band>

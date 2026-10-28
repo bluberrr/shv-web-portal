@@ -21,13 +21,14 @@ const STORAGE_KEY = "shv-lang";
 const FONT: Record<"latin" | "cjk" | "indic", Partial<Record<LangCode, string>>> = {
   latin: {},
   indic: {
-    bn: 'var(--font-inter), "Noto Sans Bengali", "Hind Siliguri", "Nirmala UI", "Kohinoor Bangla", "Bangla Sangam MN", system-ui, sans-serif',
-    hi: 'var(--font-inter), "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", "Devanagari Sangam MN", "Mangal", system-ui, sans-serif',
+    // SHV Sans already carries matched Noto Bengali and Devanagari (fonts.css)
+    bn: "var(--font-sans)",
+    hi: "var(--font-sans)",
   },
   cjk: {
-    ja: 'var(--font-inter), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", "Meiryo", system-ui, sans-serif',
-    ko: 'var(--font-inter), "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif',
-    zh: 'var(--font-inter), "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif',
+    ja: 'var(--font-sans), "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Yu Gothic", "Meiryo", system-ui, sans-serif',
+    ko: 'var(--font-sans), "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif',
+    zh: 'var(--font-sans), "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Hiragino Sans GB", system-ui, sans-serif',
   },
 };
 
@@ -44,10 +45,10 @@ html[data-omega] footer p, html[data-omega] footer a { color:rgba(255,255,255,.6
 html[data-omega] footer a:hover { color:#fff !important; }
 html[data-omega] footer span { color:#fff; }
 html[data-omega] footer [class*="border-"] { border-color:rgba(255,255,255,.1) !important; }
-html[data-omega] footer img { filter:invert(1); }
+html[data-omega] footer img:not(.shv-brand) { filter:invert(1); }
 html[data-omega] .site-nav { background-color:rgba(12,14,28,.55) !important; border-color:rgba(255,255,255,.1) !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 18px 40px -22px rgba(0,0,0,.8) !important; }
-html[data-omega] .site-nav img { filter:invert(1); }
+html[data-omega] .site-nav img:not(.shv-brand) { filter:invert(1); }
 html[data-omega] .site-nav button[aria-label="Open navigation"] { background:transparent !important; border-color:rgba(255,255,255,.4) !important; color:#fff !important; }
 
 .omega-root { --e: cubic-bezier(.16,1,.3,1); }

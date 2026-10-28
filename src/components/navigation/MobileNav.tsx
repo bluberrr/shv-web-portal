@@ -14,6 +14,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { NAV_FLAT } from "./navData";
+import { Logo } from "../brand/Logo";
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -66,10 +67,8 @@ export function MobileNav() {
       className="shv-clear fixed inset-0 z-[100] flex flex-col bg-white md:hidden"
     >
       <div className="flex items-center justify-between px-6 pb-2 pt-[max(18px,env(safe-area-inset-top))]">
-        <Link href="/" onClick={close} className="flex items-center gap-2.5">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/shv-logo.svg" alt="" className="h-6 w-auto" />
-          <span className="text-[0.72rem] font-semibold uppercase tracking-[0.2em]">SHV Groups</span>
+        <Link href="/" onClick={close} aria-label="SHV Groups, home" className="-ml-2 flex items-center">
+          <Logo kind="lockup-small" height={38} label="" />
         </Link>
         <button
           type="button"

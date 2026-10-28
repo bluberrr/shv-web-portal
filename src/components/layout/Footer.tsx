@@ -11,6 +11,7 @@
 //   · h-18 / w-18 are not Tailwind v3 classes, so the social tap targets had
 //     no size; they are now h-14 w-14 (56px) around the same h-12 icons
 import Link from "next/link";
+import { Logo } from "../brand/Logo";
 
 type Column = {
   title: string;
@@ -101,14 +102,15 @@ export function Footer() {
   return (
     <footer className="bg-[#f4f4f8]">
       <div className="mx-auto w-full max-w-[1320px] px-5 pb-10 pt-[clamp(64px,9vw,120px)] md:px-8 lg:px-[72px]">
-        {/* brand */}
-        <div className="max-w-[40ch]">
-          <span className="flex items-center gap-3 text-[13px] font-semibold uppercase tracking-[0.22em]">
-            SHV GROUPS
-          </span>
-          <p className="mt-5 text-[15.5px] leading-[1.55] text-neutral-600">
-            A research lab building general intelligence, emotional systems, and the
-            platforms that carry them into the world.
+        {/* brand: the full horizontal lockup (220 px wide and up). The file
+            carries its own clear space, so -ml lines the mark up with the text. */}
+        <div className="max-w-[44ch]">
+          <Link href="/" aria-label="SHV Groups, home" className="-ml-[9px] inline-block">
+            <Logo kind="lockup" height={64} label="" />
+          </Link>
+          <p className="mt-4 text-[15.5px] leading-[1.55] text-neutral-600">
+            A research lab building safe general intelligence that works alongside people, and the
+            platforms that carry it into the world.
           </p>
         </div>
 
@@ -173,6 +175,11 @@ export function Footer() {
               </a>
             ))}
           </div>
+        </div>
+
+        {/* the wordmark, across the full width, as the last thing on every page */}
+        <div className="mt-[clamp(48px,7vw,96px)]">
+          <Logo kind="wordmark" fluid />
         </div>
       </div>
     </footer>

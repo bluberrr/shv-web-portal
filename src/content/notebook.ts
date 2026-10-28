@@ -44,7 +44,8 @@ export type NotebookBlock =
   | { kind: "stats"; items: { value: string; label: string }[]; note?: string }
   | { kind: "table"; head: string[]; rows: string[][]; caption?: string }
   | { kind: "cta"; title: string; body: string; href: string; label: string; mascot?: MascotPose }
-  | { kind: "refs"; items: { text: string; href?: string }[] };
+  | { kind: "refs"; items: { text: string; href?: string }[] }
+  | { kind: "image"; src: string; alt: string; width: number; height: number; caption?: string };
 
 export type NotebookPost = {
   slug: string;
@@ -69,6 +70,85 @@ export type NotebookPost = {
 };
 
 export const NOTEBOOK: NotebookPost[] = [
+  {
+    slug: "redrawing-our-mark-and-a-typeface-of-our-own",
+    title: "Redrawing our mark, and a typeface of our own",
+    dek: "Why we redrew the SHV mark on one grid without changing what it is, what each part of it stands for, and the typeface we drew to go with it.",
+    date: "2026-10-28",
+    kind: "Notebook",
+    media: "notebook-identity",
+    author: "Shaurya Verma",
+    featured: true,
+    body: [
+      { kind: "p", text: "From today, shvgroups.com uses our new identity: a redrawn SHV mark, a wordmark, and SHV Sans, a typeface we drew for everything we write. This post explains what changed, what did not, and why." },
+
+      { kind: "h", text: "The mark, kept as it was" },
+      { kind: "p", text: "The SHV mark is older than most of what we build, and we did not want a new symbol. We wanted the one we had, drawn properly." },
+      { kind: "p", text: "When we measured the original, its intentions were already there. Every node centre sat within 3% of one ring, every arm within 4° of a 45° axis, and the nodes came in three sizes. The redraw makes those intentions exact. Nothing was added or taken away: it still has eight arms, six signal lines, two solid arms, one bridge and a turbine with sixteen blades." },
+      { kind: "image", src: "/brand/identity/01-meaning.png", alt: "The SHV mark with each part labelled: the core, the bridge, the two solid arms, the nodes and the six signal lines.", width: 1920, height: 1080, caption: "What each part of the mark stands for." },
+      { kind: "h3", text: "What it stands for" },
+      {
+        kind: "list",
+        items: [
+          "The core is SHV and the people in it. The turbine inside it is the engine: sixteen blades turning around one eye.",
+          "Six signal lines run from the core into a node. They are the pillars, ideas that started at the centre and grew into parts of the company.",
+          "Two solid arms carry no signal yet. They are ideas still developing, and they stay in the mark on purpose.",
+          "The bridge joins the north-west node to the north node along the outer ring, because ideas connect to each other and not only to the centre.",
+          "Every node sits on one outer ring. However different the work, it is held to the same standard.",
+        ],
+      },
+      { kind: "h3", text: "How it is built" },
+      { kind: "p", text: "Every measure comes from one unit, U = 16, on a 1000 by 1000 canvas with the eye at the centre. The outer ring has a radius of 384 (24U), the core 176, the turbine 128 and the eye 48. Arms are 64 wide and signal lines 16. Each of the turbine's sixteen separators is a single arc of radius 104, repeated every 22.5°." },
+      { kind: "image", src: "/brand/identity/02-mark-construction.png", alt: "Construction drawing of the mark showing the outer ring, core, turbine and eye radii and the eight axes.", width: 1920, height: 1080, caption: "The construction. Every measure is a multiple of U/4." },
+      { kind: "image", src: "/brand/identity/04-turbine.png", alt: "Construction drawing of the turbine: sixteen curved blades between the eye and the turbine edge.", width: 1920, height: 1080, caption: "The turbine: sixteen blades between the eye (radius 48) and the turbine edge (radius 128)." },
+      { kind: "p", text: "Fine detail does not survive at small sizes, so there is also a small mark for anything from 16 to 47 pixels. It turns the turbine into a plain ring and closes up the signal lines. That is the version in your browser tab." },
+
+      { kind: "h", text: "The wordmark and the lockup" },
+      { kind: "p", text: "“SHV Groups” is drawn from SHV Sans SemiBold and then treated as a drawing, not as typed text. The spacing is set by hand, tighter than the typeface’s own. The o is a perfect circle, like a node. The descender of the p is shortened from 210 units to 150, so the word sits compactly beside the mark." },
+      { kind: "image", src: "/brand/identity/05-wordmark-construction.png", alt: "Construction drawing of the SHV Groups wordmark with its baseline, cap height and the circular o marked.", width: 1920, height: 1080, caption: "The wordmark: hand-set spacing, a circular o and a shortened descender." },
+      { kind: "p", text: "In the lockup, the wordmark’s cap height equals the radius of the mark’s outer ring, the gap between the two is one large node, and the wordmark is centred on the mark’s eye. The lockup is now in the header of this site, and the wordmark on its own sits at the foot of every page." },
+      { kind: "image", src: "/brand/identity/06-lockup-spacing.png", alt: "The horizontal lockup with its clear space and the gap between mark and wordmark measured.", width: 1920, height: 1080, caption: "The lockup. Clear space and the gap are both one large node, 192 units." },
+
+      { kind: "h", text: "SHV Sans" },
+      { kind: "p", text: "SHV Sans is our own typeface, and from today it sets every word on this site. It is built the way the mark is built, from true circles and ellipses, straight stems and horizontal terminals." },
+      {
+        kind: "list",
+        items: [
+          "Every dot is a node. The dots of i and j, the full stop, the colon and the exclamation mark are true circles.",
+          "No vertex ends in a point. A, V, W, M and N, and v, w and y, are cut flat where their strokes meet, the way every arm of the mark ends in a node.",
+          "The asterisk has five arms.",
+          "Figures are tabular, so numbers line up in tables.",
+        ],
+      },
+      { kind: "image", src: "/brand/identity/type-details.png", alt: "SHV Sans details: round dots on i, j and punctuation, a five-armed asterisk, and flat-cut vertices on A, V, W, M, N, v, w and y.", width: 1920, height: 960, caption: "Round dots, flat vertices and a five-armed asterisk." },
+      { kind: "p", text: "It comes in five weights, Light to Bold, each with an italic slanted 9°. The character set covers Latin-1 and Windows-1252, the rupee sign, and Greek Δ and Ω, which we needed for Eunoia Omega." },
+      { kind: "image", src: "/brand/identity/type-weights.png", alt: "The five weights of SHV Sans, Light, Regular, Medium, SemiBold and Bold, each beside its italic.", width: 1920, height: 1080, caption: "Five weights, each with an italic." },
+      { kind: "p", text: "For scripts SHV Sans does not draw, it is paired with Noto Sans, sized and weighted so the two read as one voice: Devanagari and Bengali at 95%, and Japanese, Korean and Chinese at 97%. On this site that happens under one family name, so a page in Hindi or Bengali is set in the same voice as a page in English." },
+      { kind: "image", src: "/brand/identity/type-scripts.png", alt: "The line SHV Groups set beside Hindi, Bengali, Japanese, Korean and Chinese text, showing SHV Sans paired with Noto Sans.", width: 1920, height: 980, caption: "SHV Sans with Noto Sans in Hindi, Bengali, Japanese, Korean and Chinese." },
+
+      { kind: "h", text: "Colour" },
+      { kind: "p", text: "The colours did not change. Ink, paper and SHV Violet are the values this site already used; the guidelines now fix them as the standard and give each a Pantone match for print. SHV Violet is brighter than any Pantone solid, so for print we specify 266 C and approve it against the screen colour. Sky is kept for charts and graphics, and a deep blue for full-bleed dark sections." },
+
+      { kind: "h", text: "What changes today" },
+      {
+        kind: "list",
+        items: [
+          "The new lockup in the header and the wordmark at the foot of every page.",
+          "SHV Sans across the site, including the share images that appear when you post a link to us.",
+          "A new favicon and app icon.",
+          "Logo files, and the rules for using them, on our Press page.",
+        ],
+      },
+      { kind: "p", text: "We have not drawn an icon set yet. Until we do, the site uses plain outline icons. When we draw one, it will follow the mark’s rules: true circles, 45° angles, and a round node wherever a point would otherwise be." },
+      {
+        kind: "cta",
+        title: "Using our logo",
+        body: "If you are writing about us, the logo files are on the Press page, with what you can use them for and what needs our permission first.",
+        href: "/resources/press#brand",
+        label: "Logo files and rules",
+      },
+    ],
+  },
   {
     slug: "opponents-you-cant-memorise",
     title: "Opponents you can't memorise",

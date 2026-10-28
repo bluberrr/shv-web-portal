@@ -25,18 +25,18 @@ export const SITE = {
   legalName: "SHV Groups Private Limited",
   /** Canonical origin. Every URL the site publishes uses this host. */
   url: "https://www.shvgroups.com",
-  title: "SHV Groups · Where intelligence meets presence",
+  title: "SHV Groups · Where intelligence meets Presence",
   description:
     "SHV Groups is an AI research lab building safe, efficient general intelligence: small reasoning models, emotional systems and open tools for people.",
   locale: "en_IN",
-  twitter: "@GroupsShv",
+  twitter: "@shvgroups", // matches the footer link
   founder: "Shaurya Verma",
   email: "contact@shvgroups.com",
-  logo: "/media/shv-mark-black.png",
+  logo: "/brand/shv-logo-512.png",
   sameAs: [
     "https://www.linkedin.com/company/shv-groups",
     "https://www.instagram.com/shvgroups",
-    "https://x.com/GroupsShv",
+    "https://x.com/shvgroups",
     "https://github.com/SHVGroups",
   ],
 } as const;
@@ -154,7 +154,7 @@ export function organization() {
     name: SITE.name,
     legalName: SITE.legalName,
     url: SITE.url,
-    logo: { "@type": "ImageObject", url: absolute(SITE.logo), width: 192, height: 192 },
+    logo: { "@type": "ImageObject", url: absolute(SITE.logo), width: 512, height: 504 },
     description: SITE.description,
     founder: { "@type": "Person", name: SITE.founder },
     email: SITE.email,

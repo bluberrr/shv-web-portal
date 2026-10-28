@@ -6,6 +6,7 @@
 //
 // Citations: write "[3]" in any paragraph, list item or quote and it becomes
 // a superscript link to item 3 of the post's `refs` block.
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { NotebookBlock } from "../../content/notebook";
@@ -159,6 +160,18 @@ function Block({ b }: { b: NotebookBlock }) {
         </aside>
       );
     }
+
+    case "image":
+      // drawings from the brand kit and similar: paper artwork, shown whole,
+      // at the media radius from the brand guidelines (20 px)
+      return (
+        <figure className={`${WIDE} !mt-14`}>
+          <div className="overflow-hidden rounded-[20px] bg-white">
+            <Image src={b.src} alt={b.alt} width={b.width} height={b.height} sizes="(max-width: 1100px) 100vw, 1040px" className="h-auto w-full" />
+          </div>
+          {b.caption && <figcaption className="mt-3.5 text-[14px] text-neutral-400">{b.caption}</figcaption>}
+        </figure>
+      );
 
     case "refs":
       return (

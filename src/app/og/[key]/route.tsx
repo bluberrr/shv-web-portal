@@ -25,7 +25,6 @@ export function generateStaticParams() {
 }
 
 const { width: W, height: H } = OG_SIZE;
-const INDIGO = "#4436e8";
 
 export async function GET(_req: Request, { params }: { params: Promise<{ key: string }> }) {
   const { key } = await params;
@@ -88,7 +87,7 @@ async function picture(asset: MediaAsset): Promise<Buffer | null> {
     const meta = await open().metadata();
     const ratio = (meta.width ?? 1) / (meta.height ?? 1);
 
-    if (ratio > 1.6 && ratio < 2.2) {
+    if (ratio >= 1.5 && ratio < 2.2) {
       return await open()
         .resize(W, H, { fit: "cover", position: "attention", kernel })
         .flatten({ background: "#000" })
@@ -116,51 +115,35 @@ async function picture(asset: MediaAsset): Promise<Buffer | null> {
 
 /* ------------------------------------------------------ branded cards */
 
-async function font(weight: 400 | 500): Promise<ArrayBuffer | null> {
-  // Inter, the site's typeface. Fetched at build; if the network is not
-  // available the card falls back to the built-in sans and still renders.
+async function font(file: string): Promise<ArrayBuffer | null> {
+  // SHV Sans, our typeface. The card renderer cannot read woff2, so it uses
+  // the TTF copies in src/assets/fonts (not in public/, so they are not
+  // served to visitors). Read at build time only.
   try {
-    const css = await fetch(`https://fonts.googleapis.com/css2?family=Inter:wght@${weight}&display=swap`, {
-      signal: AbortSignal.timeout(5000),
-    }).then((r) => r.text());
-    const url = css.match(/src:\s*url\(([^)]+)\)\s*format\('(?:truetype|opentype)'\)/)?.[1];
-    if (!url) return null;
-    return await fetch(url, { signal: AbortSignal.timeout(5000) }).then((r) => r.arrayBuffer());
+    const buf = await readFile(path.join(process.cwd(), "src/assets/fonts", file));
+    return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer;
   } catch {
     return null;
   }
 }
 
 /**
- * The card background: black (or Omega's deep blue) with soft light from
- * the top right. Painted as SVG by sharp, which renders smooth gradients;
- * the card renderer's own radial gradients band and clip.
+ * The card background: a flat field, ink for every card and deep for
+ * Omega's. The brand guidelines allow no glows or gradients, so there are
+ * none.
  */
 async function backdrop(omega: boolean) {
-  const light = omega ? "#6e8cff" : INDIGO;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-    <defs>
-      <linearGradient id="b" x1="0" y1="0" x2="0.45" y2="1">
-        <stop offset="0" stop-color="${omega ? "#070a1f" : "#000"}"/>
-        <stop offset="0.55" stop-color="${omega ? "#0b1240" : "#000"}"/>
-        <stop offset="1" stop-color="${omega ? "#050714" : "#000"}"/>
-      </linearGradient>
-      <radialGradient id="g" cx="${W - 150}" cy="-40" r="620" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="${light}" stop-opacity="${omega ? 0.42 : 0.55}"/>
-        <stop offset="0.45" stop-color="${light}" stop-opacity="${omega ? 0.16 : 0.2}"/>
-        <stop offset="1" stop-color="${light}" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <rect width="${W}" height="${H}" fill="url(#b)"/>
-    <rect width="${W}" height="${H}" fill="url(#g)"/>
-  </svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="${omega ? "#1B1A5E" : "#0B0B12"}"/></svg>`;
   const png = await sharp(Buffer.from(svg)).png().toBuffer();
   return `data:image/png;base64,${png.toString("base64")}`;
 }
 
-async function markDataUri() {
-  const file = (await readPublic("/media/shv-mark-white.png")) ?? (await readPublic("/media/email/shv-mark-white.png"));
-  return file ? `data:image/png;base64,${file.toString("base64")}` : null;
+/** The white small lockup from the brand kit, never retyped. */
+async function lockupDataUri() {
+  const file = await readPublic("/brand/shv-lockup-horizontal-small-white.svg");
+  if (!file) return null;
+  const png = await sharp(file, { density: 200 }).resize({ width: 236 }).png().toBuffer();
+  return `data:image/png;base64,${png.toString("base64")}`;
 }
 
 /**
@@ -203,10 +186,17 @@ async function asciiOmega(cols: number, rows: number) {
 
 async function card(c: { kicker: string; title: string }, variant: "default" | "omega" = "default") {
   const omega = variant === "omega";
-  const [regular, medium, mark, bg] = await Promise.all([font(400), font(500), markDataUri(), backdrop(omega)]);
+  const [regular, medium, semibold, lockup, bg] = await Promise.all([
+    font("SHVSans-Regular.ttf"),
+    font("SHVSans-Medium.ttf"),
+    font("SHVSans-SemiBold.ttf"),
+    lockupDataUri(),
+    backdrop(omega),
+  ]);
   const fonts = [
-    ...(regular ? [{ name: "Inter", data: regular, weight: 400 as const, style: "normal" as const }] : []),
-    ...(medium ? [{ name: "Inter", data: medium, weight: 500 as const, style: "normal" as const }] : []),
+    ...(regular ? [{ name: "SHV Sans", data: regular, weight: 400 as const, style: "normal" as const }] : []),
+    ...(medium ? [{ name: "SHV Sans", data: medium, weight: 500 as const, style: "normal" as const }] : []),
+    ...(semibold ? [{ name: "SHV Sans", data: semibold, weight: 600 as const, style: "normal" as const }] : []),
   ];
   const ascii = omega ? await asciiOmega(46, 26) : null;
   const size = c.title.length > 60 ? 54 : c.title.length > 34 ? 64 : 78;
@@ -221,8 +211,8 @@ async function card(c: { kicker: string; title: string }, variant: "default" | "
           position: "relative",
           background: "#000",
           color: "#fff",
-          // only name Inter if it loaded; an undefined family breaks the renderer
-          ...(regular ? { fontFamily: "Inter" } : {}),
+          // only name the family if it loaded; an undefined family breaks the renderer
+          ...(regular ? { fontFamily: "SHV Sans" } : {}),
           padding: "64px 72px",
         }}
       >
@@ -257,22 +247,19 @@ async function card(c: { kicker: string; title: string }, variant: "default" | "
 
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: "100%" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            {mark && <img src={mark} width={44} height={44} alt="" />}
-            <div style={{ fontSize: 28, fontWeight: 500, letterSpacing: -0.5 }}>SHV Groups</div>
+            {lockup && <img src={lockup} width={236} height={68} alt="" style={{ marginLeft: -14, marginTop: -10 }} />}
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", maxWidth: omega ? 520 : 940 }}>
-            <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 26, color: "rgba(255,255,255,.62)" }}>
-              <div style={{ width: 10, height: 10, borderRadius: 10, background: omega ? "#8ea6ff" : INDIGO, display: "flex" }} />
-              {c.kicker}
-            </div>
+            {/* a plain label, as the guidelines set labels: Medium, no colour */}
+            <div style={{ display: "flex", fontSize: 26, fontWeight: 500, color: "rgba(255,255,255,.62)" }}>{c.kicker}</div>
             <div
               style={{
                 marginTop: 20,
                 fontSize: size,
-                fontWeight: 500,
+                fontWeight: 600,
                 lineHeight: 1.04,
-                letterSpacing: size * -0.035,
+                letterSpacing: size * -0.025,
               }}
             >
               {c.title}

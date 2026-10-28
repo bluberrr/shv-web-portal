@@ -22,9 +22,9 @@ export const OG_SIZE = { width: 1200, height: 630 } as const;
 
 /** Branded title cards for pages that have no picture of their own. */
 export const OG_CARDS = {
-  home: { kicker: "AI research lab", title: "Where intelligence meets presence." },
-  models: { kicker: "Models", title: "Three models. Three different bets." },
-  systems: { kicker: "Systems", title: "Built to be used, not just published." },
+  home: { kicker: "AI research lab", title: "Where intelligence meets Presence" },
+  models: { kicker: "Models", title: "Three separate models" },
+  systems: { kicker: "Systems", title: "Systems you can use" },
   research: { kicker: "Research", title: "We publish when there are results." },
   divisions: { kicker: "Divisions", title: "One company, several frontiers." },
   notebook: { kicker: "Notebook", title: "From the notebook." },

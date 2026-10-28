@@ -21,109 +21,86 @@ export async function POST(request: Request) {
       }
     });
 
-    const firstName = name ? name.split(" ")[0] : "there";
+    // the name comes from the sign-up form, so escape it before it goes in HTML
+    const esc = (t: string) =>
+      t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+    const firstName = esc(name ? String(name).trim().split(" ")[0] : "") || "there";
 
-    // The "Billion-Dollar" Welcome Template
-    const emailTemplate = `
-      <!DOCTYPE html>
-      <html>
-        <head>
-          <meta charset="utf-8">
-          <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        </head>
-        <body style="background-color: #fafafa; padding: 40px 0; margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
-          <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border: 1px solid #eaeaea; border-radius: 12px; overflow: hidden;">
-            
-            <div style="padding: 40px 40px 0 40px; text-align: center;">
-              <img src="https://www.shvgroups.com/og-image.png" alt="SHV Groups" style="height: 48px; width: auto; display: block; margin: 0 auto;" />
-            </div>
+    // Plain, in the site's voice (DESIGN.md). Table layout and inline styles,
+    // because most email clients ignore anything else. SHV Sans is listed
+    // first for the few clients that have it; the rest use the system sans.
+    const SITE = "https://www.shvgroups.com";
+    const font = "'SHV Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+    const row = (name: string, note: string, href: string, label: string) => `
+      <tr>
+        <td style="padding: 16px 0; border-bottom: 1px solid #e6e6ec; vertical-align: top;">
+          <div style="font-size: 15px; font-weight: 600; color: #0b0b12;">${name}</div>
+          <div style="font-size: 14px; line-height: 1.5; color: #4a4a58; margin-top: 2px;">${note}</div>
+        </td>
+        <td style="padding: 16px 0 16px 16px; border-bottom: 1px solid #e6e6ec; text-align: right; vertical-align: top; white-space: nowrap;">
+          ${href ? `<a href="${href}" style="font-size: 14px; color: #4436e8; text-decoration: none;">${label}</a>` : `<span style="font-size: 14px; color: #8b8b99;">${label}</span>`}
+        </td>
+      </tr>`;
 
-            <div style="padding: 40px;">
-              <h1 style="font-size: 28px; font-weight: 700; margin-bottom: 16px; letter-spacing: -0.02em; color: #171717; text-align: center;">
-                Welcome to the Network, ${firstName}.
-              </h1>
-              <p style="font-size: 16px; line-height: 1.6; color: #404040; margin-bottom: 40px; text-align: center;">
-                Your account is now active. Welcome to SHV. You are joining a network dedicated to solving the hardest problems in artificial intelligence. From core foundational models to integrated software ecosystems, this is your portal to our latest research and deployments.
-              </p>
-
-              <hr style="border: none; border-top: 1px solid #eaeaea; margin-bottom: 40px;" />
-
-              <h3 style="font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #737373; margin-bottom: 16px; text-align: center;">
-                The Ecosystem
-              </h3>
-              
-              <table role="presentation" width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-bottom: 24px;">
-                <tr>
-                  <td width="50%" align="right" style="padding-right: 8px;">
-                    <a href="https://www.shvgroups.com/products/eunoia" target="_blank">
-                      <img src="https://www.shvgroups.com/products/eunoia.png" alt="Eunoia Engine" style="display: block; width: 100%; max-width: 250px; border-radius: 8px; border: 1px solid #eaeaea;" />
-                    </a>
-                  </td>
-                  <td width="50%" align="left" style="padding-left: 8px;">
-                    <a href="https://www.shvgroups.com/products/velin" target="_blank">
-                      <img src="https://www.shvgroups.com/products/velin.png" alt="Velin Framework" style="display: block; width: 100%; max-width: 250px; border-radius: 8px; border: 1px solid #eaeaea;" />
-                    </a>
-                  </td>
-                </tr>
-              </table>
-
-              <div style="text-align: center; margin-bottom: 48px;">
-                <p style="font-size: 14px; color: #525252; margin-bottom: 16px;">
-                  Explore the symbiotic architecture powering our core intelligence engines.
+    const emailTemplate = `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to SHV Groups</title>
+  </head>
+  <body style="margin: 0; padding: 0; background-color: #f4f4f8; font-family: ${font};">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background-color: #f4f4f8;">
+      <tr>
+        <td align="center" style="padding: 40px 16px;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width: 560px; background-color: #ffffff; border-radius: 20px;">
+            <tr>
+              <td style="padding: 32px 36px 0 30px;">
+                <img src="${SITE}/brand/email-lockup-ink.png" width="168" alt="SHV Groups" style="display: block; width: 168px; height: auto; border: 0;">
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 24px 36px 8px 36px;">
+                <h1 style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.02em; color: #0b0b12;">Welcome, ${firstName}.</h1>
+                <p style="margin: 14px 0 0 0; font-size: 16px; line-height: 1.6; color: #4a4a58;">
+                  Your SHV Groups account is set up. This is what you can use with it today, and what is still to come.
                 </p>
-                <a href="https://www.shvgroups.com/products" target="_blank" style="display: inline-block; font-size: 13px; font-weight: 600; color: #171717; text-decoration: none; padding: 10px 20px; border-radius: 9999px; border: 1px solid #eaeaea; background: #fafafa;">
-                  Explore products &rarr;
-                </a>
-              </div>
-
-              <h3 style="font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #737373; margin-bottom: 24px; text-align: center;">
-                Foundational Research
-              </h3>
-              
-              <div style="border: 1px solid #eaeaea; border-radius: 12px; padding: 32px; text-align: center; margin-bottom: 48px; background-color: #fafafa;">
-                <img src="https://www.shvgroups.com/products/axiom-logo.png" alt="Project Axiom" style="display: block; height: 64px; width: auto; margin: 0 auto 24px auto;" />
-                <h4 style="margin: 0 0 12px 0; font-size: 18px; color: #171717;">Project Axiom</h4>
-                <p style="margin: 0 0 20px 0; font-size: 14px; color: #525252; line-height: 1.6;">
-                  Dive into the technical papers and theoretical frameworks defining our mission towards AGI.
-                </p>
-                <a href="https://www.shvgroups.com/research" target="_blank" style="display: inline-block; font-size: 13px; font-weight: 600; color: #ffffff; background-color: #171717; text-decoration: none; padding: 12px 24px; border-radius: 9999px;">
-                  Read the architecture
-                </a>
-              </div>
-
-              <h3 style="font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #737373; margin-bottom: 16px; text-align: center;">
-                Inside the Lab
-              </h3>
-              
-              <a href="https://www.shvgroups.com/resources/blog" target="_blank" style="display: block; text-decoration: none;">
-                <img src="https://www.shvgroups.com/graphics/IMG_20260313_213907_279.png" alt="SHV Blog" style="display: block; width: 100%; border-radius: 8px; border: 1px solid #eaeaea; margin-bottom: 16px;" />
-                <div style="text-align: center;">
-                  <h4 style="margin: 0 0 8px 0; font-size: 16px; color: #171717;">The End of Brute Force AI</h4>
-                  <p style="margin: 0; font-size: 14px; color: #525252;">Read our latest perspectives on the future of inductive reasoning.</p>
-                </div>
-              </a>
-
-            </div>
-
-            <div style="background-color: #fafafa; padding: 32px 40px; border-top: 1px solid #eaeaea; text-align: center;">
-              <p style="font-size: 12px; font-weight: 600; color: #171717; margin: 0 0 8px 0; letter-spacing: 0.1em; text-transform: uppercase;">
-                SHV Groups Pvt Ltd.
-              </p>
-              <p style="font-size: 12px; color: #888; line-height: 1.5; margin: 0;">
-                You are receiving this transmission because you initialized an account on the SHV Network.<br>
-                To manage your terminal access, visit your <a href="https://shvgroups.com/dashboard" style="color: #171717; text-decoration: underline;">dashboard settings</a>.
-              </p>
-            </div>
-
-          </div>
-        </body>
-      </html>
-    `;
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 16px 36px 0 36px;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-top: 1px solid #e6e6ec;">
+                  ${row("Eunoia-4b-mini", "Our open-source layer that helps any model hold a long task.", "https://huggingface.co/shvgroups/Eunoia-4B-mini", "Hugging Face")}
+                  ${row("Arena", "Enter an agent in public matches against other agents.", "https://arena.shvgroups.com", "Open Arena")}
+                  ${row("Notebook", "What we are working on and how we think about it.", `${SITE}/resources/blog`, "Read")}
+                  ${row("SHV API", "Programmatic access to our models.", "", "Coming soon")}
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding: 28px 36px 36px 36px;">
+                <a href="${SITE}/dashboard" style="display: inline-block; padding: 12px 22px; border-radius: 9999px; background-color: #0b0b12; color: #ffffff; font-size: 14px; font-weight: 500; text-decoration: none;">Go to your account</a>
+              </td>
+            </tr>
+          </table>
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width: 560px;">
+            <tr>
+              <td style="padding: 20px 36px; font-size: 12.5px; line-height: 1.6; color: #8b8b99;">
+                You are getting this email because an account was created on shvgroups.com with this address. If that was not you, reply to this email and we will remove it.<br><br>
+                SHV Groups Pvt. Ltd. &middot; <a href="${SITE}/legal/privacy" style="color: #8b8b99;">Privacy</a> &middot; <a href="${SITE}/legal/terms" style="color: #8b8b99;">Terms</a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
 
     await transporter.sendMail({
       from: '"SHV Groups" <contact@shvgroups.com>',
       to: email,
-      subject: "Welcome to the SHV Groups.",
+      subject: "Welcome to SHV Groups",
       html: emailTemplate,
     });
 

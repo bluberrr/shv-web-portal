@@ -260,7 +260,7 @@ export function Hero() {
           systems, and the models that will carry them into the physical world.
         </p>
         <div className="mt-10 flex flex-wrap gap-3" style={rise("0.22s")}>
-          <Link href="/products" className={CX.pill}>
+          <Link href="/models" className={CX.pill}>
             Explore the stack
           </Link>
           <Link href="/research" className={CX.pillGhost}>

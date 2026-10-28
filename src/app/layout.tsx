@@ -1,19 +1,13 @@
 // app/layout.tsx
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
 import { Header } from "../components/layout/Header";
 import { Footer } from "../components/layout/Footer";
 import { MainShell } from "../components/layout/MainShell";
 import { SITE } from "../lib/seo";
 import { ogPath } from "../lib/og";
+import "./fonts.css"; // SHV Sans
 import "./globals.css";
 import "./theme.css"; // dark theme layer, switched on by data-theme below
-
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
-});
 
 // Defaults for every page. Pages set their own title, description, canonical
 // URL and share image with pageMeta() from lib/seo.ts; anything a page
@@ -26,9 +20,12 @@ export const metadata: Metadata = {
   applicationName: SITE.name,
   title: { default: SITE.title, template: "%s · SHV Groups" },
   description: SITE.description,
+  // from the brand kit: the small mark at 16 to 64 px, the app icon for phones
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/brand/shv-mark-small-ink.svg", type: "image/svg+xml" },
+    ],
     apple: "/apple-touch-icon.png",
   },
   formatDetection: { telephone: false, email: false, address: false },
@@ -65,8 +62,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
       // "dark" = black site. Delete this one line to go back to the white site.
       data-theme="dark"
       suppressHydrationWarning
-      className={inter.variable}
     >
+      <head>
+        {/* the two weights every page uses, fetched before the CSS asks */}
+        <link rel="preload" href="/fonts/SHVSans-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/SHVSans-Medium.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body className="min-h-screen flex flex-col bg-white font-sans text-neutral-900 antialiased">
         <Header />
         <MainShell>{children}</MainShell>

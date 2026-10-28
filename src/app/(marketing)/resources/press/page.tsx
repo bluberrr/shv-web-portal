@@ -10,11 +10,12 @@ import { PRESS, pressHref, formatDate } from "../../../../content/press";
 import { CX } from "../../../../lib/shv";
 import { pageMeta, breadcrumbs } from "../../../../lib/seo";
 import { JsonLd } from "../../../../components/seo/JsonLd";
+import { BrandAssets } from "../../../../components/brand/BrandAssets";
 
 export const metadata = pageMeta({
   title: "Press",
   description:
-    "Announcements and statements from SHV Groups, the AI research lab, with contacts and resources for journalists and media.",
+    "Announcements and statements from SHV Groups, press contacts, and our logo files with the rules for using them.",
   path: "/resources/press",
   image: "press",
 });
@@ -110,6 +111,8 @@ export default function PressPage() {
           </div>
         </div>
       </Band>
+
+      <BrandAssets />
     </>
   );
 }

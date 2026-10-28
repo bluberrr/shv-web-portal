@@ -24,6 +24,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { MegaMenu } from "../navigation/MegaMenu";
 import { MobileNav } from "../navigation/MobileNav";
 import { NAV } from "../navigation/navData";
+import { Logo } from "../brand/Logo";
 
 const HIDE_AFTER = 120; // px from top before hiding is allowed
 const THRESHOLD = 6; // px of travel before we believe a direction change
@@ -153,12 +154,13 @@ export function Header() {
             contain: "paint",
           }}
         >
-          <Link href="/" className="flex shrink-0 items-center gap-2.5 md:gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/shv-logo.svg" alt="" className="h-6 w-auto md:h-7" />
-            <span className="whitespace-nowrap text-[0.72rem] font-semibold uppercase tracking-[0.2em] md:text-[0.78rem] md:tracking-[0.22em]">
-              SHV GROUPS
-            </span>
+          {/* The small horizontal lockup: the guidelines' file for 110 to 219 px
+              wide. 40 px tall is about 139 px wide on phones, 52 px about 181 px.
+              The negative margins let the file's built-in clear space overlap
+              the pill's padding instead of making the pill taller. */}
+          <Link href="/" aria-label="SHV Groups, home" className="-my-2.5 -ml-2 flex shrink-0 items-center md:-my-3 md:-ml-3">
+            <Logo kind="lockup-small" height={40} label="" className="md:hidden" />
+            <Logo kind="lockup-small" height={52} label="" className="hidden md:inline-block" />
           </Link>
 
           <nav className="hidden flex-1 justify-center md:flex" aria-label="Main">

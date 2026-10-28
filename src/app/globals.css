@@ -105,12 +105,13 @@ body {
   margin: 0;
   background-color: var(--paper);
   color: var(--ink);
-  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
+  /* SHV Sans, our own typeface (public/fonts, set up in fonts.css). It
+     covers Devanagari and Bengali through matched Noto files under the same
+     family name, so every script reads in one voice. */
+  font-family: var(--font-sans);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11"; /* Inter's nicer glyphs */
 
   /* clip, not hidden — `overflow-x: hidden` on body can break position:sticky
      in some browsers, and you have a sticky header. */
@@ -934,3 +935,18 @@ html {
 .shv-rail-x::-webkit-scrollbar {
   display: none;
 }
+
+/* ============================================================================
+   LOGOS
+   <Logo> (components/brand/Logo.tsx) renders the ink and the white file.
+   Ink on light grounds, white on dark ones (brand guidelines, rule 4).
+   ============================================================================ */
+.shv-logo { position: relative; }
+.shv-logo .shv-brand { display: block; user-select: none; }
+.shv-logo .shv-on-dark { display: none; }
+html[data-theme="dark"] .shv-logo .shv-on-light,
+html[data-nav="dark"] .site-nav .shv-logo .shv-on-light,
+.shv-dark-ground .shv-logo .shv-on-light { display: none; }
+html[data-theme="dark"] .shv-logo .shv-on-dark,
+html[data-nav="dark"] .site-nav .shv-logo .shv-on-dark,
+.shv-dark-ground .shv-logo .shv-on-dark { display: block; }

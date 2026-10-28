@@ -88,6 +88,11 @@ export const MEDIA = {
     seed: 5,
   },
   "notebook-emotional-ai": { alt: "Why emotional AI is more than a feature", seed: 5 },
+  "notebook-identity": {
+    alt: "The SHV Groups lockup, white on ink",
+    src: "/media/identity.png",
+    seed: 0,
+  },
   "notebook-generational": { alt: "Designing Eunoia as a generational engine", seed: 6 },
   "notebook-log-bracelet": { alt: "A wooden log and an iron bracelet", seed: 4 },
   "event-lokaksema": { alt: "Lokaksema 2026", seed: 1 },

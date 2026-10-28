@@ -8,10 +8,11 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
-import { getAuth, signOut } from "firebase/auth";
+import { signOut } from "firebase/auth";
 import { ACCOUNT_NAV } from "../../content/account";
 import { CX } from "../../lib/shv";
 import { displayName, initials, useAccountUser } from "../../lib/account";
+import { getFirebaseAuth } from "../../lib/firebase/client";
 
 export function AccountShell({ children }: { children: ReactNode }) {
   const user = useAccountUser();
@@ -22,7 +23,7 @@ export function AccountShell({ children }: { children: ReactNode }) {
   async function leave() {
     setLeaving(true);
     try {
-      await signOut(getAuth());
+      await signOut(getFirebaseAuth());
       router.push("/");
     } finally {
       setLeaving(false);

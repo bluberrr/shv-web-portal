@@ -19,7 +19,7 @@ export default function SystemsIndex() {
     <>
       <JsonLd data={breadcrumbs({ name: "Systems", path: "/systems" })} />
       <PageHero
-        title="Built to be used, not just published."
+        title="Systems you can use"
         lede="Our research programmes are long. These are the parts that are usable now or close to it: one that wraps a model you already run, one that will ship as a product."
       />
       <Band>
