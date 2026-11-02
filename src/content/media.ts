@@ -113,14 +113,16 @@ export const MEDIA = {
 
   /* ----------------------------------------------------------- press */
   // card image (painted background) and article hero (transparent)
-  "press-nvidia-inception": {
+    "press-nvidia-inception": {
     alt: "SHV Groups and the NVIDIA Inception Program logos",
-    src: "/media/press-nvidia.webp",
+    src: "/media/shvxnvidia.gif",
+    animated: true,
     seed: 5,
   },
   "press-nvidia-inception-hero": {
     alt: "SHV Groups and the NVIDIA Inception Program logos",
-    src: "/media/press-nvidia-hero.webp",
+    src: "/media/shvxnvidia.gif",
+    animated: true,
     seed: 5,
   },
   "press-legal": {
