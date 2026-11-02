@@ -77,6 +77,11 @@ export const MEDIA = {
   /* -------------------------------------------------------- research */
   "mg-sglora": { alt: "MG-SGLoRA", src: "/media/mg.svg", seed: 0 },
   axiom: { alt: "Axiom", src: "/media/axiom.svg", seed: 0 },
+  "research-ecad": {
+    alt: "Simulated telescope cutouts: typical galaxies, instrument artifacts and injected anomalies",
+    src: "/research/ecad/simulated-sky.png",
+    seed: 3,
+  },
   crsto: { alt: "CRSTO", src: "/media/crsto.svg", seed: 0 },
   "research-policy": { alt: "Publication policy", seed: 2 },
 

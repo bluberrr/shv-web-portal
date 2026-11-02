@@ -950,3 +950,15 @@ html[data-nav="dark"] .site-nav .shv-logo .shv-on-light,
 html[data-theme="dark"] .shv-logo .shv-on-dark,
 html[data-nav="dark"] .site-nav .shv-logo .shv-on-dark,
 .shv-dark-ground .shv-logo .shv-on-dark { display: block; }
+
+/* ---------------------------------------------------------- ECAD charts
+   Series colours for the native charts on /research/ecad. Validated for
+   colour-vision deficiency on the card surface; dark steps live in theme.css. */
+:root {
+  --ec1: #4436e8;          /* the result: v1.1, L2 */
+  --ec2: #1a8fe0;          /* comparison: L1 */
+  --ec0: #8b8b99;          /* baseline, always with a label */
+  --ec-surface: #f4f4f8;   /* ring around markers = card colour */
+  --ec-cell: #ffffff;
+  --ec-track: rgba(11, 11, 18, 0.05);
+}

@@ -6,7 +6,8 @@ import { pageMeta, breadcrumbs } from "../../../lib/seo";
 import { JsonLd } from "../../../components/seo/JsonLd";
 
 export function generateStaticParams() {
-  return RESEARCH.map((p) => ({ slug: p.slug }));
+  // ECAD has a dedicated page at /research/ecad
+  return RESEARCH.filter((p) => p.slug !== "ecad").map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

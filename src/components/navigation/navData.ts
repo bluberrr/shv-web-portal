@@ -66,6 +66,7 @@ export const NAV: NavGroup[] = [
       {
         heading: "Programmes",
         links: [
+          { label: "ECAD", href: "/research/ecad", note: "When an unusual object counts as a discovery", tag: "New" },
           { label: "Axiom", href: "/research/axiom", note: "How intelligence finds stable structure" },
           { label: "MG-SGLoRA", href: "/research/mg-sglora", note: "Model control without retraining", tag: "Restricted" },
           { label: "CRSTO", href: "/research/crsto", note: "Behaviour-aware compression", tag: "Restricted" },

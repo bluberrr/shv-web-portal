@@ -41,6 +41,7 @@ const COLUMNS: Column[] = [
   {
     title: "Research",
     links: [
+      { label: "ECAD", href: "/research/ecad" },
       { label: "Axiom", href: "/research/axiom" },
       { label: "MG-SGLoRA", href: "/research/mg-sglora" },
       { label: "CRSTO", href: "/research/crsto" },

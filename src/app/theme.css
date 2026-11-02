@@ -145,3 +145,13 @@ html[data-theme="dark"] .fig-paper text[fill="#4436e8"] { fill: #8f86ff; }
 
 /* ------------------------------------------------------------- selection */
 html[data-theme="dark"] ::selection { background: #4436e8; color: #fff; }
+
+/* ------------------------------------------------------------ ECAD charts */
+html[data-theme="dark"] {
+  --ec1: #6f60ff;
+  --ec2: #1e9bef;
+  --ec0: #6e6e7a;
+  --ec-surface: #111114;
+  --ec-cell: #1a1a1f;
+  --ec-track: rgba(255, 255, 255, 0.06);
+}

@@ -9,7 +9,7 @@ import { JsonLd } from "../../components/seo/JsonLd";
 export const metadata = pageMeta({
   title: "Research",
   description:
-    "Research from SHV Groups: Axiom, MG-SGLoRA and CRSTO. A short list, on purpose. We publish when there are results, whichever way they go.",
+    "Research from SHV Groups: ECAD, Axiom, MG-SGLoRA and CRSTO. A short list, on purpose. We publish when there are results, whichever way they go.",
   path: "/research",
   image: "research",
 });
@@ -20,7 +20,7 @@ export default function ResearchIndex() {
       <JsonLd data={breadcrumbs({ name: "Research", path: "/research" })} />
       <PageHero
         title="We publish when there are results."
-        lede="This list is short on purpose. Three programmes are running; several more are not far enough along to be worth anyone's attention yet, and we would rather have an empty page than a speculative one."
+        lede="This list is short on purpose. Several more programmes are not far enough along to be worth anyone's attention yet, and we would rather have an empty page than a speculative one."
       />
       <Band>
         <div className="grid gap-5 lg:grid-cols-3">

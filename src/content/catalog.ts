@@ -333,6 +333,17 @@ export type Paper = {
 
 export const RESEARCH: Paper[] = [
   {
+    // has its own page at src/app/research/ecad (not the generic template)
+    slug: "ecad",
+    title: "Evidence-Carrying Anomaly Discovery",
+    area: "Apeiron, Cosmology and Astrophysics",
+    status: "Open",
+    summary:
+      "When does an unusual object in a telescope survey count as a discovery? A method with a stated error rate, a simulation study, and a pre-registered protocol.",
+    paras: [],
+    media: "research-ecad",
+  },
+  {
     slug: "axiom",
     title: "Axiom",
     area: "Foundational research",
