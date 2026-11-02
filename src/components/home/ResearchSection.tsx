@@ -4,17 +4,18 @@
 import { FeatureScroll } from "./FeatureScroll";
 
 const FEATURED = {
-  title: "MG-SGLoRA: steering a trained model without retraining it",
-  href: "/research/mg-sglora",
-  tag: "Model control",
+  title: "Evidence-Carrying Anomaly Discovery",
+  href: "/research/ecad",
+  tag: "research",
   summary:
-    "Changing what a model does after training usually means an expensive fine-tune or a fragile prompt. This is the third option: sparse to apply, and reversible.",
-  media: "mg-sglora" as const,
+    "A method for deciding when an unusual object in a telescope survey counts as a discovery: a stated error rate, replication across independent exposures, an evidence trail, a simulation study and a pre-registered protocol.",
+  media: "research-ecad" as const,
 };
 
 const ITEMS = [
   { title: "Axiom: how intelligence finds stable structure", href: "/research/axiom", tag: "Foundational research", media: "axiom" as const },
   { title: "CRSTO: behaviour-aware compression", href: "/research/crsto", tag: "Compression", media: "crsto" as const },
+  { title: "MG-SGLoRA: steering a trained model without retraining it", href: "/research/mg-sglora", tag: "Model control", media: "mg-sglora" as const },
   { title: "Publishing when there are results, and not before", href: "/research", tag: "Policy", media: "research-policy" as const },
 ];
 
