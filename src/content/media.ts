@@ -99,6 +99,11 @@ export const MEDIA = {
     seed: 0,
   },
   "notebook-generational": { alt: "Designing Eunoia as a generational engine", seed: 6 },
+  "notebook-kingdom-of-science": {
+    alt: "Two million years on one line: darkness, a flame kept alive about a million years ago, and the first power stations in 1882",
+    src: "/media/kingdom-of-science.jpg",
+    seed: 4,
+  },
   "notebook-log-bracelet": { alt: "A wooden log and an iron bracelet", seed: 4 },
   "event-lokaksema": { alt: "Lokaksema 2026", seed: 1 },
   // the Arena research post; same film as the Arena card until it has its own
@@ -124,6 +129,16 @@ export const MEDIA = {
     src: "/media/shvxnvidia.gif",
     animated: true,
     seed: 5,
+  },
+  "press-annual-report-2026": {
+    alt: "The cover of the SHV Groups 2026 annual report on an ink background",
+    src: "/media/annual-report-2026.jpg",
+    seed: 1,
+  },
+  "press-annual-report-2026-hero": {
+    alt: "The cover and two inside pages of the SHV Groups 2026 annual report",
+    src: "/media/annual-report-2026-hero.png",
+    seed: 1,
   },
   "press-legal": {
     alt: "Legal press release",

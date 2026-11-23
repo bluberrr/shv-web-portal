@@ -593,10 +593,147 @@ function RatingCertainty({ caption }: FigProps) {
   );
 }
 
+/* ==========================================================================
+   YEAR 2026: SHV Groups' year on one line. Only events whose month is
+   known are placed; the rest are listed under the line. Source: the 2026
+   annual report.
+   ======================================================================== */
+function Year2026({ caption }: FigProps) {
+  const x0 = 40;
+  const x1 = 860;
+  const y = 150;
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const step = (x1 - x0) / 11;
+  const X = (m: number) => x0 + m * step;
+  const events: { m: number; lift: number; anchor: "start" | "middle" | "end"; a: string; b: string }[] = [
+    { m: 8, lift: 40, anchor: "end", a: "Arena opens", b: "4 September" },
+    { m: 9, lift: 100, anchor: "middle", a: "NVIDIA Inception, Veto 1.0", b: "and the new identity" },
+    { m: 10, lift: 40, anchor: "start", a: "ECAD paper", b: "2 November" },
+  ];
+  return (
+    <Frame viewBox="0 0 900 300" caption={caption}>
+      <title>2026 at SHV Groups, month by month</title>
+      <line x1={x0} y1={y} x2={x1} y2={y} stroke={INK} strokeWidth="1.2" />
+      {months.map((m, i) => {
+        const on = events.some((e) => e.m === i);
+        return (
+          <g key={m}>
+            {on ? (
+              <circle cx={X(i)} cy={y} r="9" fill={VIOLET} />
+            ) : (
+              <circle cx={X(i)} cy={y} r="6" fill="#ffffff" stroke={INK} strokeWidth="1.2" />
+            )}
+            <text x={X(i)} y={y + 34} textAnchor="middle" fill={INK} fillOpacity="0.55" fontSize="14">
+              {m}
+            </text>
+          </g>
+        );
+      })}
+      {events.map((e) => {
+        const x = X(e.m);
+        const dx = e.anchor === "end" ? -10 : e.anchor === "start" ? 10 : 0;
+        const ty = y - e.lift;
+        return (
+          <g key={e.a}>
+            <line x1={x} y1={y - 10} x2={x} y2={ty + 6} stroke={MUTE} strokeWidth="1.2" />
+            <text x={x + dx} y={ty - 18} textAnchor={e.anchor} fill={INK} fontSize="15" fontWeight="500">
+              {e.a}
+            </text>
+            <text x={x + dx} y={ty + 2} textAnchor={e.anchor} fill={INK} fillOpacity="0.55" fontSize="14">
+              {e.b}
+            </text>
+          </g>
+        );
+      })}
+      <text x={x0} y={y + 92} fill={INK} fillOpacity="0.55" fontSize="14">
+        Through the year: Startup India recognition, AWS Activate support, the Project Tulips charter
+      </text>
+      <text x={x0} y={y + 114} fill={INK} fillOpacity="0.55" fontSize="14">
+        and the Eunoia Omega pre-registration.
+      </text>
+    </Frame>
+  );
+}
+
+/* A row of steps joined by one hairline; the last step carries the accent. */
+function StepPath({ title, steps, caption }: { title: string; steps: [string, string][]; caption?: string }) {
+  const x0 = 70;
+  const x1 = 830;
+  const y = 60;
+  const step = (x1 - x0) / (steps.length - 1);
+  return (
+    <Frame viewBox="0 0 900 170" caption={caption}>
+      <title>{title}</title>
+      <line x1={x0} y1={y} x2={x1} y2={y} stroke={INK} strokeWidth="1.2" />
+      {steps.map(([a, b], i) => {
+        const x = x0 + i * step;
+        const last = i === steps.length - 1;
+        return (
+          <g key={a}>
+            {last ? (
+              <circle cx={x} cy={y} r="12" fill={VIOLET} />
+            ) : (
+              <>
+                <circle cx={x} cy={y} r="12" fill="#ffffff" stroke={INK} strokeWidth="1.4" />
+                <circle cx={x} cy={y} r="3.4" fill={INK} />
+              </>
+            )}
+            <text x={x} y={y + 44} textAnchor="middle" fill={last ? VIOLET : INK} fontSize="15" fontWeight="500">
+              {a}
+            </text>
+            <text x={x} y={y + 65} textAnchor="middle" fill={INK} fillOpacity="0.55" fontSize="14">
+              {b}
+            </text>
+          </g>
+        );
+      })}
+    </Frame>
+  );
+}
+
+/* ECAD: how a flagged source becomes a claim. Source: ECAD v1.1, Apeiron, DoCA. */
+function EcadPath({ caption }: FigProps) {
+  return (
+    <StepPath
+      title="How ECAD decides whether an unusual source can be claimed"
+      caption={caption}
+      steps={[
+        ["Quality gate", "same rule for all"],
+        ["Calibrate", "like with like"],
+        ["Replicate", "two of three groups"],
+        ["Control errors", "false discovery rate"],
+        ["Known or new", "class-conditional test"],
+        ["Evidence", "levels L0 to L4"],
+      ]}
+    />
+  );
+}
+
+/* Veto: how a proposed call moves through it. Source: the Veto README. */
+function VetoPath({ caption }: FigProps) {
+  return (
+    <StepPath
+      title="How a proposed agent call moves through Veto"
+      caption={caption}
+      steps={[
+        ["Proposal", "the agent asks"],
+        ["Policies", "rules run first"],
+        ["Safer version", "built in code"],
+        ["Typed model", "chooses an option"],
+        ["Person", "if uncertain"],
+        ["Grant", "signed, logged"],
+      ]}
+    />
+  );
+}
+
 export const BLOG_FIGURES = {
   "memorisation-gap": MemorisationGap,
   "the-cage": TheCage,
   "three-fights": ThreeFights,
   "attack-techniques": AttackTechniques,
   "rating-certainty": RatingCertainty,
+  "year-2026": Year2026,
+  "ecad-path": EcadPath,
+  "veto-path": VetoPath,
 } satisfies Record<BlogFigureId, (p: FigProps) => ReactElement>;

@@ -9,6 +9,7 @@ import { PRESS, pressHref, formatDate } from "../../../../../content/press";
 import { CX } from "../../../../../lib/shv";
 import { JsonLd } from "../../../../../components/seo/JsonLd";
 import { ReadingProgress, ShareBar } from "../../../../../components/article/ArticleTools";
+import { PostBody } from "../../../../../components/blog/PostBody";
 import { absolute, article, breadcrumbs, pageMeta } from "../../../../../lib/seo";
 
 const hosted = PRESS.filter((p) => !p.href && p.body);
@@ -88,25 +89,12 @@ export default async function PressArticle({ params }: { params: Promise<{ slug:
       </div>
 
       <div id="press-body" className={`${CX.wrap} py-[clamp(64px,8vw,112px)]`}>
-        <div className="mx-auto max-w-[68ch] space-y-6 text-[18px] leading-[1.7] text-neutral-700">
-          {item.body.map((b, i) =>
-            b.kind === "h" ? (
-              <h2 key={i} className="pt-6 text-[clamp(22px,2.2vw,28px)] font-medium leading-[1.2] tracking-[-0.02em] text-neutral-950">
-                {b.text}
-              </h2>
-            ) : b.kind === "quote" ? (
-              <figure key={i} className="my-10 border-l-2 border-[#4436e8] pl-7">
-                <blockquote className="text-[clamp(20px,2vw,24px)] leading-[1.5] tracking-[-0.01em] text-neutral-950">
-                  {b.text}
-                </blockquote>
-                {b.by && <figcaption className="mt-4 text-[15px] text-neutral-500">{b.by}</figcaption>}
-              </figure>
-            ) : (
-              <p key={i}>{b.text}</p>
-            ),
-          )}
+        {/* same renderer as notebook posts, so press can use figures, stats,
+            tables, lists, images and call-to-action cards too */}
+        <PostBody blocks={item.body} />
 
-          <div className="mt-12 rounded-[22px] bg-[#f4f4f8] p-8">
+        <div className="mx-auto mt-16 w-full max-w-[680px] space-y-6">
+          <div className="rounded-[22px] bg-[#f4f4f8] p-8">
             <p className="text-[15px] text-neutral-500">Press contact</p>
             <a href="mailto:contact@shvgroups.com" className="mt-1 block text-[19px] font-medium text-neutral-950">
               contact@shvgroups.com

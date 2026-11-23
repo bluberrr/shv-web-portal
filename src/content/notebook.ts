@@ -26,7 +26,10 @@ export type BlogFigureId =
   | "the-cage"
   | "three-fights"
   | "attack-techniques"
-  | "rating-certainty";
+  | "rating-certainty"
+  | "year-2026"
+  | "ecad-path"
+  | "veto-path";
 
 /** Mascot poses served from the Arena site (arena.shvgroups.com/mascot). */
 export type MascotPose =
@@ -70,6 +73,44 @@ export type NotebookPost = {
 };
 
 export const NOTEBOOK: NotebookPost[] = [
+  {
+    slug: "a-kingdom-of-science",
+    title: "A kingdom of science",
+    dek: "Two million years to make a spark. We are only getting started. Why we build, from our founder.",
+    date: "2026-11-23",
+    kind: "Essay",
+    media: "notebook-kingdom-of-science",
+    author: "Shaurya Verma",
+    body: [
+      { kind: "p", text: "It took humanity about two million years of evolution to create electricity." },
+      { kind: "p", text: "Think about that number. Two million years. For the first million of them there was no fire. None. When the sun went down, our ancestors sat in pure darkness and waited for it to come back. Every night, for a million years. Half of our entire story was lived like that, with nothing between us and the dark." },
+      { kind: "p", text: "Then someone kept a flame alive." },
+      { kind: "p", text: "The oldest traces of fire kept by human hands are about a million years old, in a cave in South Africa [1]. I think about that person a lot. They knew nothing about chemistry. They had no word for combustion. But they noticed something, tried it, and refused to let it die. That is the whole of science in a single moment: notice, try, keep what works, pass it on." },
+      { kind: "h", text: "The road" },
+      { kind: "p", text: "From there the road is so beautiful it barely looks real. Fire cooked our food and kept us warm. About 7,000 years ago someone heated green stone until copper ran out of it [2]. About 5,000 years ago someone pressed marks into wet clay, and memory stopped dying with the people who carried it. Around 1440 the printing press made knowledge cheap enough to share." },
+      { kind: "p", text: "In 1800 Alessandro Volta stacked discs of zinc and copper with brine-soaked cloth between them and got a steady electric current. In 1831 Michael Faraday moved a magnet through a coil of wire and turned motion into electricity. In 1882 the first public power stations switched on in London and New York." },
+      { kind: "p", text: "Fire, copper, writing, printing, the battery, the dynamo, the power station. Each one stood on the shoulders of the last, and none of them could have been skipped." },
+      { kind: "p", text: "One of my favourite stories, Dr. Stone, is about a boy who wakes up in a world turned to stone and decides to rebuild civilisation from nothing, one experiment at a time. People call it fantasy. To me it is one of the truest stories ever told about us, because that is exactly what humanity did. Nobody handed us any of it. We built it, step by step, out of rocks and curiosity." },
+      { kind: "h", text: "Grateful" },
+      { kind: "p", text: "I am grateful to every one of them. To the person who kept the first fire. To the first one who planted a seed on purpose. To everyone who failed a thousand times and wrote down why, so the next person would not have to. Almost all of their names are lost. We live inside what they built anyway." },
+      { kind: "p", text: "And I am grateful to science, because science is what joined all of them together. A law of physics works the same in Chennai and in Chicago. It does not care who your parents are, what you believe or how much money you have. It asks one question: does the evidence hold? That is why science did what no empire, no king and no ideology ever managed. It united us." },
+      { kind: "p", text: "It kept us alive, too. Around 1800, more than one child in three died before their fifth birthday. Today it is fewer than one in twenty [3]. In 1900 a newborn could expect to live 32 years. By 2021 it was 71 [3]. Smallpox killed hundreds of millions of people, and in 1980 it was declared gone from the earth. None of that was luck. It was science." },
+      { kind: "h", text: "Why I build" },
+      { kind: "p", text: "I was fourteen when I knew what I wanted to build: a machine that could think alongside a person. Human creativity and judgement on one side, machine-scale calculation on the other, working on the same problem at the same time." },
+      { kind: "p", text: "Since then, much of the field has turned toward machines that replace people. I think that is the wrong goal. Everything I just described is a history of people: curious people who refused to stop. The best thing intelligence can do is give every one of them a partner that never gets tired, runs the calculation in a second, checks the thousandth idea and says, try this next." },
+      { kind: "p", text: "That is what SHV Groups is for. Safe general intelligence that works alongside humanity, as a catalyst, never a replacement." },
+      { kind: "h", text: "The next million years" },
+      { kind: "p", text: "I am an optimist, not a naive one. More than 660 million people still live without electricity [4]. The light it took us two million years to make has not reached everyone yet. Science is slow and it is hard. Most experiments fail, and that is how it is supposed to work." },
+      { kind: "p", text: "But imagine every scientist, every student and every curious kid with a question having a partner like that. From the first fire to the first power station took a million years. I believe that general intelligence, built safely and shared with everyone, can carry us across the next million years of progress within our own lifetimes." },
+      { kind: "h", text: "A kingdom of science" },
+      { kind: "p", text: "Science will always prevail. It is the most important thing we have ever made, and it belongs to all of us." },
+      { kind: "quote", text: "So let us build a kingdom of science, where everyone is equal. Because everything is science, and to science, everyone is equal.", by: "Shaurya Verma, Founder, SHV Groups" },
+      { kind: "h", text: "One sentence, every language" },
+      { kind: "p", text: "The closing line, in English and 24 more languages, all set in SHV Sans, the typeface of SHV Groups." },
+      { kind: "table", head: ["Language", "Let us build a kingdom of science, where everyone is equal."], rows: [["Français", "Bâtissons un royaume de la science, où tous sont égaux."], ["Español", "Construyamos un reino de la ciencia, donde todos seamos iguales."], ["Português", "Construamos um reino da ciência, onde todos sejam iguais."], ["Italiano", "Costruiamo un regno della scienza, dove tutti siano uguali."], ["Deutsch", "Lasst uns ein Königreich der Wissenschaft errichten, in dem alle gleich sind."], ["Nederlands", "Laten we een koninkrijk van de wetenschap bouwen, waarin iedereen gelijk is."], ["Català", "Construïm un regne de la ciència, on tothom sigui igual."], ["Galego", "Construamos un reino da ciencia, onde todos sexamos iguais."], ["Euskara", "Eraiki dezagun zientziaren erresuma, non guztiok berdinak garen."], ["Dansk", "Lad os bygge et videnskabens kongerige, hvor alle er lige."], ["Norsk", "La oss bygge et vitenskapens kongerike, der alle er like."], ["Svenska", "Låt oss bygga ett vetenskapens kungarike, där alla är lika."], ["Íslenska", "Byggjum konungsríki vísindanna, þar sem allir eru jafnir."], ["Suomi", "Rakentakaamme tieteen valtakunta, jossa kaikki ovat tasa-arvoisia."], ["Eesti", "Ehitagem teaduse kuningriik, kus kõik on võrdsed."], ["Gaeilge", "Tógaimis ríocht na heolaíochta, ina bhfuil gach duine comhionann."], ["Cymraeg", "Gadewch inni adeiladu teyrnas gwyddoniaeth, lle mae pawb yn gyfartal."], ["Latina", "Aedificemus regnum scientiae, ubi omnes aequales sunt."], ["Afrikaans", "Kom ons bou ’n koninkryk van die wetenskap, waar almal gelyk is."], ["Shqip", "Le të ndërtojmë një mbretëri të shkencës, ku të gjithë janë të barabartë."], ["Bahasa Indonesia", "Mari kita bangun kerajaan ilmu pengetahuan, tempat semua orang setara."], ["Bahasa Melayu", "Marilah kita membina kerajaan sains, tempat semua orang sama rata."], ["Kiswahili", "Tujenge ufalme wa sayansi, ambapo kila mtu ni sawa."], ["Filipino", "Bumuo tayo ng kaharian ng agham, kung saan pantay-pantay ang lahat."]] },
+      { kind: "refs", items: [{ text: "Earliest controlled fire: Wonderwerk Cave, South Africa. Berna et al., 2012, PNAS." }, { text: "Earliest copper smelting: Belovode, Serbia. Radivojević et al., 2010, Journal of Archaeological Science." }, { text: "Child mortality and life expectancy: Our World in Data.", href: "https://ourworldindata.org" }, { text: "Electricity access: Tracking SDG7, The Energy Progress Report 2025." }]},
+    ],
+  },
   {
     slug: "redrawing-our-mark-and-a-typeface-of-our-own",
     title: "Redrawing our mark, and a typeface of our own",
