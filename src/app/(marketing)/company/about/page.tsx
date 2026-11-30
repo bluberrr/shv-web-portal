@@ -1,308 +1,131 @@
-import type { Metadata } from "next";
+// src/app/(marketing)/company/about/page.tsx
+import Link from "next/link";
+import { PageHero, SpecStrip, Band, SectionTitle, Prose, Points, Claim } from "../../../../components/page/PageKit";
+import { LinkRows, Timeline } from "../../../../components/company/CompanyKit";
+import { JsonLd } from "../../../../components/seo/JsonLd";
+import { CX } from "../../../../lib/shv";
+import { pageMeta, breadcrumbs } from "../../../../lib/seo";
 
-/* ----------------------------------------
-   SEO Metadata
------------------------------------------ */
-export const metadata: Metadata = {
-  title: "About SHV Groups | Where Intelligence Meets Presence",
+export const metadata = pageMeta({
+  title: "About",
   description:
-    "SHV Groups is a founder-led intelligence company building AGI, emotional AI, and foundational research systems with long-term responsibility. Where intelligence meets presence.",
-  keywords: [
-    "SHV Groups",
-    "Shaurya Verma",
-    "AGI Research India",
-    "Responsible AI",
-    "IndiaAI Vision",
-    "Emotional AI",
-    "Foundational AI Research",
-    "Long-term Intelligence Systems",
-    "AI Safety and Alignment"
-  ],
-  openGraph: {
-    title: "About SHV Groups",
-    description:
-      "SHV Groups is a founder-led intelligence company focused on AGI, emotional AI, and foundational research. Built for coherence, stability, and long-term impact.",
-    url: "https://shvgroups.com/company/about",
-    siteName: "SHV Groups",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "SHV Groups — Where Intelligence Meets Presence"
-      }
-    ],
-    type: "website"
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "About SHV Groups",
-    description:
-      "A founder-led intelligence company building AGI, emotional AI, and foundational research systems responsibly.",
-    images: ["/og-image.png"]
-  },
-  robots: {
-    index: true,
-    follow: true
-  }
-};
+    "SHV Groups is a human-centric research lab working toward general intelligence that acts as a catalyst for people and for science, rather than a replacement for them.",
+  path: "/company/about",
+});
 
-/* ----------------------------------------
-   Page Component
------------------------------------------ */
 export default function AboutPage() {
   return (
-    <main className="w-full bg-white text-black">
-      <section className="px-6 py-20">
-        <div className="max-w-4xl mx-auto flex flex-col gap-16">
+    <>
+      <JsonLd data={breadcrumbs({ name: "Company", path: "/company" }, { name: "About", path: "/company/about" })} />
+      <PageHero
+        kicker="Company"
+        title="About SHV Groups"
+        lede="We are a human-centric research lab working toward general intelligence. We want intelligence that works alongside people across science, work and everyday life, and makes them more capable rather than taking their place."
+        actions={
+          <>
+            <Link href="/resources/press/annual-report-2026" className={CX.pill}>
+              Read the 2026 annual report
+            </Link>
+            <Link href="/company/vision" className={CX.pillGhost}>
+              Our vision
+            </Link>
+          </>
+        }
+      />
+      <SpecStrip
+        items={[
+          { label: "Legal name", value: "SHV Groups Pvt. Ltd." },
+          { label: "Incorporated", value: "November 2025" },
+          { label: "Based in", value: "New Delhi, India" },
+          { label: "Founder", value: "Shaurya Verma" },
+          { label: "Recognition", value: "Startup India" },
+          { label: "Programmes", value: "NVIDIA Inception" },
+        ]}
+      />
 
-          {/* Header */}
-          <header className="space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">
-              Company · About
-            </p>
-            <h1 className="text-4xl md:text-5xl font-semibold tracking-tight">
-              The story behind SHV Groups
-            </h1>
-            <p className="text-lg text-neutral-700 max-w-3xl">
-              Where intelligence meets presence.
-            </p>
-          </header>
+      <Band>
+        <SectionTitle>How SHV started.</SectionTitle>
+        <Prose>
+          <p>
+            SHV began with a simple want: a machine that could think alongside a person. A person brings creativity
+            and judgement. A machine brings calculation at a scale no person will ever have. Put the two together and
+            people can do things neither could do alone.
+          </p>
+          <p>
+            It started as one person's research project, built up through papers and early models, and became a
+            company, SHV Groups Pvt. Ltd., in November 2025. Since then the field has turned more and more toward
+            building systems that replace people. That made our own aim clearer: safe general intelligence that acts
+            as a catalyst for people, and above all for science.
+          </p>
+        </Prose>
+      </Band>
 
-          {/* Story */}
-          <section className="space-y-6 text-base md:text-lg leading-relaxed text-neutral-800">
-            <p>
-              SHV Groups was founded to address a limitation that became
-              increasingly difficult to ignore.
-            </p>
+      <Band tone="mist">
+        <SectionTitle>What we work on.</SectionTitle>
+        <Prose>
+          <p>
+            Most of our work sits under Eunoia, our name for the goal of general intelligence. It is pursued through
+            separate models with different purposes, alongside research, open tools and a committee on safety.
+          </p>
+        </Prose>
+        <LinkRows
+          items={[
+            { title: "Eunoia", note: "Our programme toward general intelligence, built from several models rather than one.", href: "/eunoia", meta: "Programme" },
+            { title: "Apeiron", note: "Our Department of Cosmology and Astrophysics. Its first paper, ECAD, asks when an unusual object in a survey counts as a discovery.", href: "/research/ecad", meta: "Research" },
+            { title: "Project Tulips", note: "The AGI Safety and Alignment Committee of the Eunoia Foundation, convened by SHV.", href: "/tulips", meta: "Safety" },
+            { title: "Eunoia-4b-mini", note: "An open-source layer that keeps a model on task across long, multi-step work.", href: "/systems/eunoia-4b-mini", meta: "Open source" },
+            { title: "Arena", note: "A live evaluation where AI agents face matched opponents and every match is logged.", href: "/platforms/arena", meta: "Platform" },
+          ]}
+        />
+      </Band>
 
-            <p>
-              As artificial intelligence systems grew more capable, they also
-              became more fragmented. Models improved at specific tasks, but
-              their behavior across time, context, and scale remained unstable.
-              Intelligence advanced faster than understanding. Speed outpaced
-              structure.
-            </p>
-
-            <p>
-              SHV Groups was created to work on that gap.
-            </p>
-
-            <p>
-              From the beginning, the goal was not to build a single product or
-              chase a market opportunity. It was to approach intelligence as a
-              long-term system, one that evolves, accumulates memory, and carries
-              real consequences.
-            </p>
-
-            <p className="font-medium">
-              SHV Groups exists to build intelligence that lasts.
-            </p>
-          </section>
-
-          {/* Why */}
-          <section className="space-y-6">
-            <h2 className="text-2xl font-semibold">
-              Why SHV Groups was created
-            </h2>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              Most technology companies are designed around outputs. They
-              measure progress through launches, features, and short-term
-              metrics. That approach works well for many kinds of software. It
-              does not work well for intelligence.
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              Intelligence is not static. It adapts. It remembers. It changes its
-              own structure. When systems like this are developed without strong
-              foundations, complexity compounds faster than control.
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              The founder of SHV Groups began by working across artificial
-              intelligence, neuroscience, psychology, and human behavior. Over
-              time, it became clear that isolated solutions were insufficient.
-              Intelligence needed to be designed as an ecosystem, not a feature.
-            </p>
-          </section>
-
-          {/* Founder */}
-          <section className="space-y-6">
-            <h2 className="text-2xl font-semibold">
-              Founder’s note
-            </h2>
-
-            <p className="text-sm font-medium text-neutral-600">
-              From Shaurya Verma, Founder
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              SHV Groups was not created to be a startup in the conventional
-              sense.
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              It was created because I could not find an existing structure that
-              allowed me to work on intelligence seriously, without reducing it
-              to a product, a demo, or a short-term objective.
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              Intelligence is not something you ship once. It grows, adapts, and
-              influences the systems around it. If built carelessly, it creates
-              instability. If built thoughtfully, it can support decades of
-              progress.
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              I founded SHV Groups to create the conditions for that kind of
-              work. A place where research is not rushed, where systems are
-              allowed to mature, and where responsibility is treated as a design
-              constraint, not an afterthought.
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              The company is built with the assumption that its most important
-              contributions will take time. That is intentional.
-            </p>
-          </section>
-
-          {/* What we do */}
-          <section className="space-y-6">
-            <h2 className="text-2xl font-semibold">
-              What SHV Groups does
-            </h2>
-
-            <ul className="list-disc pl-6 space-y-2 text-base md:text-lg text-neutral-800">
-              <li>Artificial General Intelligence systems such as Eunoia</li>
-              <li>Emotional intelligence systems focused on presence and attachment</li>
-              <li>Foundational research into convergence, control, and stability</li>
-              <li>Neuroscience-inspired intelligence architectures</li>
-              <li>Applied platforms and real-world deployment systems</li>
-              <li>Creative and narrative systems at the intersection of intelligence and meaning</li>
-            </ul>
-          </section>
-
-          {/* Responsibility */}
-          <section className="space-y-6">
-            <h2 className="text-2xl font-semibold">
-              Responsibility and long-term alignment
-            </h2>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              SHV Groups treats the development of advanced intelligence as a
-              responsibility, not just a technical challenge.
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              As intelligent systems become more capable, the risks associated
-              with misuse, misalignment, and instability increase. Addressing
-              these risks requires more than policy compliance. It requires
-              responsible design at the architectural level.
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              SHV Groups approaches responsible AI as a first-principles
-              problem. Safety, control, transparency, and long-term stability
-              are treated as design constraints, not external requirements added
-              after deployment.
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              Research decisions are evaluated not only by what systems can do,
-              but by how they behave over time, under uncertainty, and at scale.
-            </p>
-          </section>
-
-          {/* Commitment */}
-          <section className="space-y-6">
-            <h2 className="text-2xl font-semibold">
-              Commitment to responsible AI development
-            </h2>
-
-            <ul className="list-disc pl-6 space-y-2 text-base md:text-lg text-neutral-800">
-              <li>Designed with clear constraints and accountability</li>
-              <li>Aligned with human values and social context</li>
-              <li>Developed with long-term safety and stability in mind</li>
-              <li>Resistant to misuse through architectural safeguards</li>
-            </ul>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              This commitment applies across research, deployment, and real-world
-              applications. Responsible AI is not a single feature. It is a
-              continuous process that spans the full lifecycle of an intelligent
-              system.
-            </p>
-          </section>
-
-          {/* IndiaAI */}
-          <section className="space-y-6">
-            <h2 className="text-2xl font-semibold">
-              Alignment with India’s AI vision
-            </h2>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              SHV Groups’ approach aligns closely with India’s national vision
-              for artificial intelligence. IndiaAI emphasizes the development
-              of AI systems that are ethical, inclusive, secure, and beneficial
-              at scale.
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              As an Indian-founded company, SHV Groups recognizes the importance
-              of developing advanced intelligence that serves national
-              interests, respects societal values, and contributes to long-term
-              technological sovereignty.
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              The company supports the broader objective of positioning India as
-              a global leader in responsible AI research and deployment through
-              foundational work, not short-term imitation.
-            </p>
-          </section>
-
-          {/* Pace */}
-          <section className="space-y-6">
-            <h2 className="text-2xl font-semibold">
-              Building with responsibility, not haste
-            </h2>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              SHV Groups does not pursue capability without consideration.
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              Progress is deliberately paced. Disclosure is intentional.
-              Deployment follows readiness.
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              This approach ensures that advanced intelligence is introduced
-              into the world with care, foresight, and respect for its potential
-              impact.
-            </p>
-          </section>
-
-          {/* Closing */}
-          <section className="space-y-4">
-            <h2 className="text-2xl font-semibold">
-              Looking forward
-            </h2>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              SHV Groups was founded with the expectation that its most important
-              work would unfold over decades.
-            </p>
-
-            <p className="text-base md:text-lg font-medium text-neutral-900">
-              The goal is not to be early. The goal is to be correct.
-            </p>
-          </section>
-
+      <Band>
+        <SectionTitle>How we work.</SectionTitle>
+        <Points
+          items={[
+            "We keep what exists apart from what is planned, and say which is which.",
+            "We publish the problem, the bet and the test. We keep the architecture of our private models private.",
+            "We fix how our work will be judged before we have results, and we publish results that go against us.",
+            "We build small on purpose. Capability per unit of energy matters to us more than size.",
+            "We stay a small team, so that the people doing the research are the people making the decisions.",
+          ]}
+        />
+        <div className="mt-16">
+          <Claim cite="From our 2026 annual report">
+            Safe general intelligence that acts as a catalyst for people, rather than a replacement for them.
+          </Claim>
         </div>
-      </section>
-    </main>
+      </Band>
+
+      <Band tone="mist">
+        <SectionTitle>The first year.</SectionTitle>
+        <Prose>
+          <p>Only events with a known date are listed. The full account, including what did not go to plan, is in the annual report.</p>
+        </Prose>
+        <Timeline
+          items={[
+            { when: "November 2025", what: "SHV Groups is incorporated as a private limited company" },
+            { when: "4 September 2026", what: "Arena opens to anyone's agent", href: "/platforms/arena" },
+            { when: "October 2026", what: "SHV joins the NVIDIA Inception programme" },
+            { when: "October 2026", what: "A redrawn mark and our own typeface, SHV Sans", href: "/resources/blog/redrawing-our-mark-and-a-typeface-of-our-own" },
+            { when: "2 November 2026", what: "Apeiron publishes its first paper, Evidence-Carrying Anomaly Discovery", href: "/research/ecad" },
+            { when: "23 November 2026", what: "We publish our first annual report", href: "/resources/press/annual-report-2026" },
+          ]}
+        />
+      </Band>
+
+      <Band>
+        <SectionTitle>More about SHV.</SectionTitle>
+        <LinkRows
+          items={[
+            { title: "Vision", note: "Where we are going, and what would change our mind.", href: "/company/vision" },
+            { title: "Founder", note: "Shaurya Verma, and why he started SHV.", href: "/company/founder" },
+            { title: "AI safety framework", note: "The commitments every model we release is held to.", href: "/legal/ai-safety-framework" },
+            { title: "Careers", note: "How we hire, and how to stay in touch.", href: "/company/careers" },
+            { title: "Contact", note: "Research, partnerships, press and everything else.", href: "/company/contact" },
+          ]}
+        />
+      </Band>
+    </>
   );
 }

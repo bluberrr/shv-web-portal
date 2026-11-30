@@ -237,7 +237,7 @@ export function Hero() {
   return (
     <section
       ref={sectionRef}
-      className="relative flex min-h-[100svh] items-center overflow-hidden"
+      className="relative -mt-[60px] flex min-h-[100svh] items-center overflow-hidden md:-mt-[64px]"
     >
       <canvas
         ref={canvasRef}

@@ -106,25 +106,33 @@ export function ResponsibleAgi({ children }: { children?: ReactNode }) {
       ctx2d.globalCompositeOperation = "lighter";
       ctx2d.lineCap = "round";
 
+      // How far a streak keeps travelling after it crosses the centre. The two
+      // streams overlap across this band instead of stopping at a seam, so
+      // they read as one light meeting itself.
+      const reach = w * 0.16;
+
       for (const p of parts) {
         p.px = p.x;
         p.py = p.y;
         const d = Math.abs(p.x - cx) / (w * 0.5); // 1 at the edge, 0 where they meet
-        const ease = Math.max(0.15, d * d); // they slow as they arrive
+        const past = (p.x - cx) * p.dir; // < 0 still arriving, > 0 crossed over
+        const ease = Math.max(0.26, d * d); // slow as they arrive, but never stall
         p.x += p.dir * p.sp * ease * 2.3;
         p.y += Math.sin(t * 0.5 + p.ph) * p.amp * ease;
         p.y += (cy - p.y) * 0.0055; // the horizon gathers them
 
-        const glow = 1 - d;
+        // brightest where the streams meet; once across, fade into the other side
+        const glow = 1 - Math.min(1, d);
+        const fade = past > 0 ? Math.max(0, 1 - past / reach) : 1;
         ctx2d.strokeStyle = p.c;
-        ctx2d.globalAlpha = p.a * (0.25 + glow * glow * 1.5);
+        ctx2d.globalAlpha = p.a * (0.25 + glow * glow * 1.5) * fade;
         ctx2d.lineWidth = p.wd * (1 + glow * 1.6);
         ctx2d.beginPath();
         ctx2d.moveTo(p.px, p.py);
         ctx2d.lineTo(p.x, p.y);
         ctx2d.stroke();
 
-        if (d < 0.02) Object.assign(p, spawn(p.dir));
+        if (past > reach) Object.assign(p, spawn(p.dir));
       }
       ctx2d.globalAlpha = 1;
       raf = requestAnimationFrame(frame);

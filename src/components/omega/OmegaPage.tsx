@@ -46,7 +46,7 @@ html[data-omega] footer a:hover { color:#fff !important; }
 html[data-omega] footer span { color:#fff; }
 html[data-omega] footer [class*="border-"] { border-color:rgba(255,255,255,.1) !important; }
 html[data-omega] footer img:not(.shv-brand) { filter:invert(1); }
-html[data-omega] .site-nav { background-color:rgba(12,14,28,.55) !important; border-color:rgba(255,255,255,.1) !important;
+html[data-omega] .site-nav { background-color:transparent !important; border-color:rgba(255,255,255,.1) !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 18px 40px -22px rgba(0,0,0,.8) !important; }
 html[data-omega] .site-nav img:not(.shv-brand) { filter:invert(1); }
 html[data-omega] .site-nav button[aria-label="Open navigation"] { background:transparent !important; border-color:rgba(255,255,255,.4) !important; color:#fff !important; }

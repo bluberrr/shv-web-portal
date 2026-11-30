@@ -508,18 +508,21 @@ a:focus-visible {
    Dark sections set html[data-nav="dark"] and the header inverts.
    ============================================================================ */
 
+/* The bar is transparent. Once the page scrolls (Header.tsx adds
+   .is-scrolled) it gains a blur, with no tint, so the links stay readable
+   over content. Blur kept at 10px: the bar sits over animating canvases,
+   which are re-blurred every frame. */
 .site-nav {
-  transition: background-color var(--t-mid) var(--ease),
-    color var(--t-mid) var(--ease), border-color var(--t-mid) var(--ease),
-    box-shadow var(--t-mid) var(--ease);
+  background-color: transparent;
+  transition: backdrop-filter var(--t-mid) var(--ease), color var(--t-mid) var(--ease);
+}
+.is-scrolled .site-nav {
+  -webkit-backdrop-filter: blur(10px) saturate(1.3);
+  backdrop-filter: blur(10px) saturate(1.3);
 }
 
 html[data-nav="dark"] .site-nav {
-  background-color: rgba(20, 20, 32, 0.5);
-  border-color: var(--line-inverse);
   color: #ffffff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 12px 40px -18px rgba(0, 0, 0, 0.8);
 }
 
 html[data-nav="dark"] .site-nav a,
@@ -530,6 +533,7 @@ html[data-nav="dark"] .site-nav button {
 
 /* Invert the "Get started" pill so it stays legible on black */
 html[data-nav="dark"] .site-nav .pill,
+html[data-nav="dark"] .site-nav .nav-login,
 html[data-nav="dark"] .site-nav a[href="/signup"] {
   background-color: #ffffff;
   border-color: #ffffff;
@@ -961,4 +965,10 @@ html[data-nav="dark"] .site-nav .shv-logo .shv-on-dark,
   --ec-surface: #f4f4f8;   /* ring around markers = card colour */
   --ec-cell: #ffffff;
   --ec-track: rgba(11, 11, 18, 0.05);
+}
+
+/* ECAD hero: a slow drift across Webb's deep field. Off for reduced motion. */
+@keyframes ecad-drift {
+  from { transform: scale(1.04) translate3d(0, 0, 0); }
+  to   { transform: scale(1.12) translate3d(-1.5%, -1%, 0); }
 }

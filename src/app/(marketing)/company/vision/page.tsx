@@ -1,74 +1,139 @@
-// app/(marketing)/company/vision/page.tsx
+// src/app/(marketing)/company/vision/page.tsx
+import Link from "next/link";
+import { PageHero, Band, SectionTitle, Prose, Points, Claim, Steps } from "../../../../components/page/PageKit";
+import { LinkRows } from "../../../../components/company/CompanyKit";
+import { JsonLd } from "../../../../components/seo/JsonLd";
+import { CX } from "../../../../lib/shv";
+import { pageMeta, breadcrumbs } from "../../../../lib/seo";
 
-export default function CompanyVisionPage() {
+export const metadata = pageMeta({
+  title: "Vision",
+  description:
+    "Where SHV Groups is going: general intelligence built from several kinds of model, small enough to run where people are, working alongside people rather than in their place.",
+  path: "/company/vision",
+});
+
+export default function VisionPage() {
   return (
-    <section className="section">
-      <div className="container space-y-8">
-        <header className="max-w-3xl space-y-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">
-            Company · Vision
+    <>
+      <JsonLd data={breadcrumbs({ name: "Company", path: "/company" }, { name: "Vision", path: "/company/vision" })} />
+      <PageHero
+        kicker="Company"
+        title="Where SHV is going"
+        lede="General intelligence that works alongside people and makes them more capable. Built from more than one kind of model, small enough to run where people are, and tested in public before we claim anything."
+        actions={
+          <>
+            <Link href="/eunoia" className={CX.pill}>
+              Read about Eunoia
+            </Link>
+            <Link href="/company/about" className={CX.pillGhost}>
+              About SHV
+            </Link>
+          </>
+        }
+      />
+
+      <Band>
+        <SectionTitle>A catalyst, not a replacement.</SectionTitle>
+        <Prose>
+          <p>
+            Much of the field now measures progress by how much of a person's work a system can take over. We measure
+            it differently: by how much more a person can do with it. A researcher who can test ten ideas in the time
+            it used to take to test one. A student who gets an explanation that fits how they think. A scientist who
+            can search a sky survey that no team could read by eye.
           </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            Where SHV is going.
-          </h1>
-          <p className="text-sm text-neutral-700">
-            SHV&apos;s vision is to build an intelligence stack that can outlast
-            hype cycles, handle real-world responsibility, and stay rooted in
-            human values—even as it scales in power.
+          <p>
+            That is what we mean by human-centric. It is a design constraint as much as a value: it changes what we
+            build, how we test it and who we give it to.
           </p>
-        </header>
+        </Prose>
+      </Band>
 
-        <div className="grid gap-8 md:grid-cols-2">
-          <div className="card-base p-5 space-y-3">
-            <h2 className="text-sm font-semibold tracking-tight text-neutral-950">
-              Long-term horizon
-            </h2>
-            <p className="text-sm text-neutral-700">
-              SHV thinks in decades, not quarters. It sees AGI, emotional AI,
-              and world models as infrastructure for entire industries: defense,
-              research, storytelling, hospitality, and more.
-            </p>
-            <p className="text-sm text-neutral-700">
-              The aim is not to chase every possible use case. It is to build a
-              few deep, aligned systems that other people and organizations can
-              safely build on top of.
-            </p>
-          </div>
+      <Band tone="mist">
+        <SectionTitle>General intelligence will not come from one model.</SectionTitle>
+        <Prose>
+          <p>
+            The founder's analogy: general intelligence is a heavy iron bracelet you are trying to keep afloat. Much
+            of the field is trying to float it on a toothpick, a language model on its own, and pushing harder each
+            year. We think it needs a log: language models together with world models and new architectures, each
+            doing the part it is suited to.
+          </p>
+          <p>
+            That is why Eunoia is a programme, not a model. Omega works on abstract and interactive reasoning, Zeta on
+            an internal state that keeps changing between inputs, Sigma on predicting what happens next in the world.
+            Each is a separate bet with its own test.
+          </p>
+        </Prose>
+        <LinkRows
+          items={[
+            { title: "A wooden log and an iron bracelet", note: "The argument in full.", href: "/eunoia", meta: "Argument" },
+            { title: "Designing Eunoia as a generational engine", note: "Why we want models that keep learning, and how we will check they do not forget.", href: "/resources/blog/designing-eunoia-from-theory-to-architecture", meta: "Essay" },
+          ]}
+        />
+      </Band>
 
-          <div className="card-base p-5 space-y-3">
-            <h2 className="text-sm font-semibold tracking-tight text-neutral-950">
-              Human-first intelligence
-            </h2>
-            <p className="text-sm text-neutral-700">
-              SHV treats emotional presence, trust, and psychological safety as
-              central parts of intelligence—not side features. Systems like
-              Velin are designed around human nervous systems, not just prompts.
-            </p>
-            <p className="text-sm text-neutral-700">
-              The vision is a world where advanced AI is powerful, but feels
-              understandable, grounded, and on your side.
-            </p>
-          </div>
+      <Band>
+        <SectionTitle>Capability per watt.</SectionTitle>
+        <Prose>
+          <p>
+            The most capable general learner we know of, the human brain, runs on roughly twenty watts. Frontier AI
+            runs on data centres that are planned like power stations. We build small on purpose, because the cost of
+            intelligence decides who gets to use it and where it can run: a hospital that cannot send records off
+            site, a robot in a field with no signal, an instrument that needs an answer in milliseconds.
+          </p>
+          <p>
+            So the question we care about is not how large a model can get. It is how much it can do for each unit of
+            energy, and how well it copes with something it has never seen.
+          </p>
+        </Prose>
+        <div className="mt-16">
+          <Claim>Intelligence should get cheaper the more of it a system does.</Claim>
         </div>
+      </Band>
 
-        <div className="card-base p-5 space-y-3">
-          <h2 className="text-sm font-semibold tracking-tight text-neutral-950">
-            How SHV plans to scale
-          </h2>
-          <ul className="space-y-2 text-sm text-neutral-700">
-            <li>• Keep the core AGI brain internal and secure.</li>
-            <li>• Offer layered access for governments, enterprises, and devs.</li>
-            <li>
-              • Build a portfolio of products powered by the same core
-              intelligence.
-            </li>
-            <li>
-              • Grow cautiously into new areas—space, defense, hospitality,
-              creative ecosystems.
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
+      <Band tone="mist">
+        <SectionTitle>Where it applies.</SectionTitle>
+        <Prose>
+          <p>
+            Today we work in AI research and, through Apeiron, in cosmology and astrophysics. Our other divisions are
+            a statement of where general intelligence should help next. They are plans, and we label them that way.
+          </p>
+        </Prose>
+        <LinkRows
+          items={[
+            { title: "Tech and research", note: "The Eunoia models, open tools and evaluation.", href: "/divisions/tech-and-research", meta: "Active" },
+            { title: "Cosmology and astrophysics", note: "Apeiron, and an evidence standard for discoveries in survey data.", href: "/divisions/apeiron", meta: "Active" },
+            { title: "Bioengineering and neural biology", note: "What learning systems can borrow from the brain, and give back to biology.", href: "/divisions/bioengineering-neural-biology", meta: "Planned" },
+            { title: "Robotics", note: "Models that understand the physical world, running on the machines that work in it.", href: "/divisions/robotics", meta: "Planned" },
+          ]}
+        />
+      </Band>
+
+      <Band>
+        <SectionTitle>What the next year looks like.</SectionTitle>
+        <Prose>
+          <p>These are intentions, not results. We will report against them in our next annual report.</p>
+        </Prose>
+        <Steps
+          items={[
+            { title: "Publish what we owe", body: "Eunoia Omega's first verified results by January 2027 at the latest, under the protocol we fixed in advance, whichever way they go." },
+            { title: "Open models to people", body: "Begin releasing SHV models for public and scientific use, each behind the safety framework we publish." },
+            { title: "Take ECAD to real data", body: "Register the protocol, run it on public telescope archives and publish every criterion, pass or fail." },
+            { title: "Give Tulips its members", body: "Name the first members of Project Tulips and start its work on the energy and water cost of AI." },
+          ]}
+        />
+      </Band>
+
+      <Band tone="mist">
+        <SectionTitle>What would change our mind.</SectionTitle>
+        <Points
+          items={[
+            "If small models cannot reach the capability we expect on the tests we fixed in advance, we will say so and change course.",
+            "If systems built to work alongside people end up replacing them in practice, our design is wrong, not the people using it.",
+            "If keeping our architectures private stops others from checking our claims, we will publish more.",
+          ]}
+        />
+      </Band>
+    </>
   );
 }

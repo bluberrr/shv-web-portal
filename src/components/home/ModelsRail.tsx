@@ -125,23 +125,37 @@ export function ModelsRail() {
                 data-card
                 aria-hidden={clone || undefined}
                 tabIndex={clone ? -1 : undefined}
-                className={`${CX.card} group w-[clamp(200px,17vw,250px)] snap-start rounded-[22px]`}
+                // Full-bleed card, laid out in reading order: the picture's
+                // focal point in the middle stays clear, the area sits top
+                // left where reading starts, the name and two lines of
+                // summary sit at the bottom, and the arrow says it opens.
+                // Each text zone has its own fade, so the middle stays bright.
+                className="group relative block aspect-[4/5] w-[min(78vw,320px)] snap-start sm:w-[clamp(260px,24vw,340px)] overflow-hidden rounded-[26px] bg-[#0b0b12] text-white outline-none focus-visible:ring-2 focus-visible:ring-[#9b8cff] focus-visible:ring-offset-2"
                 style={{ flex: "0 0 auto" }}
               >
-                <div className="relative aspect-[3/3] overflow-hidden">
-                  <Media
-                    id={m.media}
-                    sizes="(max-width: 1024px) 60vw, 18vw"
-                    className="transition-transform duration-[1200ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.035]"
-                  />
-                </div>
-                <div className="p-4 pb-5">
-                  <span className={CX.chip}>
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#4436e8]" />
-                    {m.kicker}
-                  </span>
-                  <h3 className="mt-3 text-[17px] font-medium leading-[1.25] tracking-[-0.015em]">{m.name}</h3>
-                  <p className="mt-1.5 line-clamp-3 text-[13.5px] leading-[1.5] text-neutral-600">{m.lede}</p>
+                <Media
+                  id={m.media}
+                  sizes="(max-width: 1024px) 70vw, 24vw"
+                  className="transition-transform duration-[1200ms] ease-[cubic-bezier(.16,1,.3,1)] group-hover:scale-[1.035]"
+                />
+                <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[26%] bg-[linear-gradient(to_bottom,rgba(0,0,0,0.55),transparent)]" />
+                <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[52%] bg-[linear-gradient(to_top,rgba(0,0,0,0.92),rgba(0,0,0,0.7)_45%,transparent)]" />
+
+                <p className="absolute left-6 right-6 top-5 text-[13px] font-medium tracking-[0.01em] text-white/75">{m.kicker}</p>
+
+                <div className="absolute inset-x-0 bottom-0 p-6">
+                  <div className="flex items-end justify-between gap-3">
+                    <h3 className="text-[24px] font-medium leading-[1.1] tracking-[-0.025em] text-white">{m.name}</h3>
+                    <span
+                      aria-hidden
+                      className="mb-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/15 text-white backdrop-blur-md transition-colors duration-300 group-hover:bg-white group-hover:text-[#0b0b12]"
+                    >
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </span>
+                  </div>
+                  <p className="mt-2 line-clamp-2 min-h-[3em] text-[14px] leading-[1.5] text-white/75">{m.lede}</p>
                 </div>
               </Link>
             );

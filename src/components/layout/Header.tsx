@@ -55,9 +55,17 @@ export function Header() {
         : "translate3d(0,0,0)";
     };
 
+    // At the very top the bar is fully transparent. Once the page has moved,
+    // it gains a blur (no tint) so the links stay readable over content.
+    const setScrolled = (y: number) => {
+      el.classList.toggle("is-scrolled", y > 24);
+    };
+    setScrolled(window.scrollY);
+
     const read = () => {
       ticking = false;
       const y = window.scrollY;
+      setScrolled(y);
       const delta = y - lastY;
       if (Math.abs(delta) <= THRESHOLD) return;
 
@@ -133,38 +141,29 @@ export function Header() {
     <header
       ref={shellRef}
       onMouseLeave={leave}
-      className="sticky top-3 z-50 px-3 md:px-4"
+      className="sticky top-0 z-50"
       style={{
         transform: "translate3d(0,0,0)",
         transition: "transform 450ms cubic-bezier(.16,1,.3,1)",
         willChange: "transform",
       }}
     >
-      <div className="relative mx-auto w-full max-w-[1320px]">
-        <div
-          className="site-nav flex w-full items-center gap-3 rounded-full border border-neutral-200 py-2 pl-4 pr-2 md:gap-6 md:px-6 md:py-2.5"
-          style={{
-            // Blur dropped from 22px to 10px. Its cost scales with radius, and
-            // this sits over an animating canvas, so it is re-blurred every
-            // frame. At this size the visual difference is nil; the cost isn't.
-            backgroundColor: "rgba(255,255,255,0.86)",
-            backdropFilter: "blur(10px) saturate(1.4)",
-            WebkitBackdropFilter: "blur(10px) saturate(1.4)",
-            boxShadow: "0 18px 40px -22px rgba(15,23,42,0.28)",
-            contain: "paint",
-          }}
-        >
-          {/* The small horizontal lockup: the guidelines' file for 110 to 219 px
-              wide. 40 px tall is about 139 px wide on phones, 52 px about 181 px.
-              The negative margins let the file's built-in clear space overlap
-              the pill's padding instead of making the pill taller. */}
-          <Link href="/" aria-label="SHV Groups, home" className="-my-2.5 -ml-2 flex shrink-0 items-center md:-my-3 md:-ml-3">
-            <Logo kind="lockup-small" height={40} label="" className="md:hidden" />
-            <Logo kind="lockup-small" height={52} label="" className="hidden md:inline-block" />
+      {/* A flat bar the width of the page, not a floating capsule. The brand
+          and the menu sit together on the left, one action on the right, the
+          way research sites like DeepMind's and OpenAI's are laid out. */}
+      {/* Transparent: no colour behind the bar. See .site-nav in globals.css
+          for the blur it gains once the page is scrolled. */}
+      <div className="site-nav w-full" style={{ contain: "paint" }}>
+        <div className="relative flex h-[60px] w-full items-center gap-6 px-5 md:h-[64px] md:px-8 lg:px-12">
+          {/* The small horizontal lockup, the guidelines' file for 110 to 219 px
+              wide: 44 px tall is about 153 px wide. The negative margin lets
+              the file's built-in clear space overlap the bar's padding. */}
+          <Link href="/" aria-label="SHV Groups, home" className="-my-2 -ml-3 flex shrink-0 items-center">
+            <Logo kind="lockup-small" height={44} label="" />
           </Link>
 
-          <nav className="hidden flex-1 justify-center md:flex" aria-label="Main">
-            <ul className="flex items-center gap-1">
+          <nav className="hidden md:flex" aria-label="Main">
+            <ul className="flex items-center gap-0.5">
               {NAV.map((group) => {
                 const isOpen = open === group.label;
                 return (
@@ -175,7 +174,7 @@ export function Header() {
                       aria-haspopup="true"
                       onClick={() => setOpen(isOpen ? null : group.label)}
                       className={[
-                        "rounded-full px-3.5 py-1.5 text-[0.8rem] font-medium",
+                        "rounded-full px-3.5 py-1.5 text-[0.84rem] font-medium",
                         "transition-colors duration-200",
                         isOpen
                           ? "bg-black/[0.06] text-neutral-950"
@@ -190,27 +189,26 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="hidden shrink-0 items-center gap-3 md:flex">
-            <Link
-              href="/login"
-              className="whitespace-nowrap text-[0.78rem] font-medium text-neutral-700 hover:text-neutral-950"
-            >
-              Log in
-            </Link>
-            <Link
-              href="/signup"
-              className="inline-flex items-center justify-center whitespace-nowrap rounded-full border border-neutral-900 px-4 py-1.5 text-[0.78rem] font-medium text-neutral-950 transition-colors hover:bg-neutral-950 hover:text-white"
-            >
-              Get started
-            </Link>
-          </div>
+          {/* One way in. The login page links to sign-up for anyone without
+              an account, so there is no separate "Get started". */}
+          <Link
+            href="/login"
+            className="nav-login ml-auto hidden items-center justify-center whitespace-nowrap rounded-full bg-neutral-950 px-[18px] py-2 text-[0.84rem] font-medium text-white transition-opacity duration-200 hover:opacity-85 md:inline-flex"
+          >
+            Log in
+          </Link>
 
           <div className="ml-auto md:hidden">
             <MobileNav />
           </div>
         </div>
+      </div>
 
-        <MegaMenu groups={NAV} active={open} onClose={() => setOpen(null)} onKeepOpen={clearTimers} />
+      {/* the panel lines up with the bar's edges */}
+      <div className="w-full px-5 md:px-8 lg:px-12">
+        <div className="relative">
+          <MegaMenu groups={NAV} active={open} onClose={() => setOpen(null)} onKeepOpen={clearTimers} />
+        </div>
       </div>
     </header>
   );

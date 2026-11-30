@@ -144,16 +144,9 @@ export function MobileNav() {
         <Link
           href="/login"
           onClick={close}
-          className="inline-flex flex-1 items-center justify-center rounded-full px-5 py-3.5 text-[15px] font-medium ring-1 ring-black/10"
-        >
-          Log in
-        </Link>
-        <Link
-          href="/signup"
-          onClick={close}
           className="inline-flex flex-1 items-center justify-center rounded-full bg-neutral-950 px-5 py-3.5 text-[15px] font-medium text-white"
         >
-          Get started
+          Log in
         </Link>
       </div>
     </div>

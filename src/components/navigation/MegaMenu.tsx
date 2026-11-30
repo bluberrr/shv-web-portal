@@ -21,7 +21,7 @@ export function MegaMenu({ groups, active, onClose, onKeepOpen }: Props) {
       // between top-level items — same motion idea as the rest of the site
       key={group.label}
       onMouseEnter={onKeepOpen}
-      className="shv-clear absolute left-0 right-0 top-[calc(100%+10px)] z-50 hidden md:block"
+      className="shv-clear absolute left-0 right-0 top-[10px] z-50 hidden md:block"
     >
       <div className="overflow-hidden rounded-[28px] border border-neutral-200 bg-white/85 p-8 shadow-[0_40px_90px_-40px_rgba(15,23,42,0.38)] backdrop-blur-xl">
         <div

@@ -1,6 +1,6 @@
 // src/app/divisions/page.tsx
 // Grouped by whether the division actually exists yet. Six equal cards implied
-// six equal divisions; two of these are running and three are intent.
+// six equal divisions; three of these are running and the rest are research or intent.
 import Link from "next/link";
 import { PageHero, Band, SectionTitle, Prose, StatusChip } from "../../components/page/PageKit";
 import { DIVISIONS } from "../../content/divisions";
@@ -11,7 +11,7 @@ import { JsonLd } from "../../components/seo/JsonLd";
 export const metadata = pageMeta({
   title: "Divisions",
   description:
-    "How SHV Groups is organised: two divisions running today and three stated as intent, with a plain note on which is which.",
+    "How SHV Groups is organised: three divisions running today, one in research and two stated as intent, with a plain note on which is which.",
   path: "/divisions",
   image: "divisions",
 });
@@ -24,13 +24,13 @@ export default function DivisionsIndex() {
     <>
       <JsonLd data={breadcrumbs({ name: "Divisions", path: "/divisions" })} />
       <PageHero
-        title="One company, several frontiers. Two of them staffed."
-        lede="SHV is structured as divisions because the problems are genuinely different. Right now two of them are running and the rest are stated intent, and we would rather label that plainly than present five equal cards."
+        title="One company, several frontiers. Three of them running."
+        lede="SHV is structured as divisions because the problems are genuinely different. Right now three of them are running and the rest are research or stated intent, and we would rather label that plainly than present six equal cards."
       />
 
       <Band>
         <SectionTitle>Running today.</SectionTitle>
-        <div className="mt-12 grid gap-5 lg:grid-cols-2">
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
           {active.map((d) => (
             <DivisionCard key={d.slug} d={d} large />
           ))}

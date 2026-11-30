@@ -1,78 +1,58 @@
-// app/(marketing)/company/page.tsx
+// src/app/(marketing)/company/page.tsx
 import Link from "next/link";
+import { PageHero, Band, SectionTitle } from "../../../components/page/PageKit";
+import { LinkRows } from "../../../components/company/CompanyKit";
+import { JsonLd } from "../../../components/seo/JsonLd";
+import { CX } from "../../../lib/shv";
+import { pageMeta, breadcrumbs } from "../../../lib/seo";
+
+export const metadata = pageMeta({
+  title: "Company",
+  description:
+    "SHV Groups is a human-centric research lab working toward general intelligence. Who we are, where we are going, how we hold ourselves to account, and how to reach us.",
+  path: "/company",
+});
 
 export default function CompanyPage() {
   return (
-    <section className="section">
-      <div className="container space-y-10">
-        <header className="max-w-2xl space-y-3">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">
-            Company
-          </p>
-          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-            SHV Groups — the parent intelligence company.
-          </h1>
-          <p className="text-sm text-neutral-700">
-            SHV Groups is a multi-division intelligence lab working on AGI,
-            emotional AI, neuroscience, space, and creative systems. This is
-            where you understand the people, principles, and structure behind
-            the work.
-          </p>
-        </header>
-
-        <div className="grid gap-6 md:grid-cols-3">
-          <CompanyCard
-            title="About"
-            description="How SHV came together, what it stands for, and how the divisions fit into one vision."
-            href="/company/about"
-          />
-          <CompanyCard
-            title="Vision"
-            description="Where SHV is going—its long-term view on AGI, emotional presence, and human futures."
-            href="/company/vision"
-          />
-          <CompanyCard
-            title="Ethics & safety"
-            description="The guardrails, principles, and processes that shape how SHV deploys intelligence."
-            href="/company/ethics-safety"
-          />
-          <CompanyCard
-            title="Careers"
-            description="Work with SHV across research, engineering, design, operations, and more."
-            href="/company/careers"
-          />
-          <CompanyCard
-            title="Contact"
-            description="Reach out to SHV for collaborations, partnerships, media, and more."
-            href="/company/contact"
-          />
-        </div>
-      </div>
-    </section>
-  );
-}
-
-type CompanyCardProps = {
-  title: string;
-  description: string;
-  href: string;
-};
-
-function CompanyCard({ title, description, href }: CompanyCardProps) {
-  return (
-    <Link
-      href={href}
-      className="card-base flex flex-col justify-between p-5 transition-transform hover:-translate-y-1 hover:shadow-[0_18px_40px_rgba(15,23,42,0.08)]"
-    >
-      <div className="space-y-3">
-        <h2 className="text-sm font-semibold tracking-tight text-neutral-950">
-          {title}
-        </h2>
-        <p className="text-sm text-neutral-700">{description}</p>
-      </div>
-      <span className="mt-4 text-xs font-medium text-neutral-900">
-        Open section →
-      </span>
-    </Link>
+    <>
+      <JsonLd data={breadcrumbs({ name: "Company", path: "/company" })} />
+      <PageHero
+        kicker="Company"
+        title="The people and principles behind SHV."
+        lede="A human-centric research lab working toward general intelligence that makes people more capable. Who we are, where we are going, and how we hold ourselves to account."
+        actions={
+          <>
+            <Link href="/company/about" className={CX.pill}>
+              About SHV
+            </Link>
+            <Link href="/company/contact" className={CX.pillGhost}>
+              Contact
+            </Link>
+          </>
+        }
+      />
+      <Band>
+        <SectionTitle>About SHV.</SectionTitle>
+        <LinkRows
+          items={[
+            { title: "About", note: "How SHV started, what we work on and how we work.", href: "/company/about" },
+            { title: "Vision", note: "Where we are going, and what would change our mind.", href: "/company/vision" },
+            { title: "Founder", note: "Shaurya Verma, and why he started SHV.", href: "/company/founder" },
+          ]}
+        />
+      </Band>
+      <Band tone="mist">
+        <SectionTitle>Working with us.</SectionTitle>
+        <LinkRows
+          items={[
+            { title: "AI safety framework", note: "The commitments every model we release is held to.", href: "/legal/ai-safety-framework" },
+            { title: "Careers", note: "We are not hiring right now. How to stay in touch.", href: "/company/careers" },
+            { title: "Contact", note: "Research, partnerships, press and safety concerns.", href: "/company/contact" },
+            { title: "Support", note: "Help with accounts, Arena and developer access.", href: "/resources/support" },
+          ]}
+        />
+      </Band>
+    </>
   );
 }

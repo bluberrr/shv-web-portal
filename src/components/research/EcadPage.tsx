@@ -15,8 +15,8 @@ import {
   KnownFigure,
   PurityFigure,
 } from "./ecad/EcadCharts";
+import { SpaceHero, FieldExplorer, ImageBreak, RealVsSimulated, ImageCredits, HERO_PILL, HERO_GHOST } from "./ecad/EcadSpace";
 import {
-  PageHero,
   SpecStrip,
   Band,
   SectionTitle,
@@ -172,32 +172,58 @@ function SubTitle({ children }: { children: React.ReactNode }) {
   return <h3 className="mt-[clamp(56px,7vw,88px)] text-[clamp(20px,1.8vw,24px)] font-medium tracking-[-0.025em]">{children}</h3>;
 }
 
+const SECTIONS = [
+  ["problem", "The problem"],
+  ["method", "How ECAD decides"],
+  ["simulation", "The simulation"],
+  ["results", "What held"],
+  ["failures", "What failed"],
+  ["next", "What comes next"],
+  ["access", "Access"],
+];
+
+/** Jump links, set as plain text between hairlines. */
+function OnThisPage() {
+  return (
+    <nav aria-label="On this page" className="mx-auto w-full max-w-[1320px] px-5 md:px-8 lg:px-[72px]">
+      <div className="flex flex-wrap items-baseline gap-x-7 gap-y-3 border-b border-black/[0.09] pb-6 pt-2 text-[14.5px]">
+        <span className="text-neutral-400">On this page</span>
+        {SECTIONS.map(([id, label]) => (
+          <a key={id} href={`#${id}`} className="text-neutral-600 transition-colors hover:text-neutral-950">
+            {label}
+          </a>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
 export function EcadPage() {
   return (
     <>
-      <PageHero
+      <SpaceHero
         kicker="Apeiron, Department of Cosmology and Astrophysics"
-        status="Open"
         title={ECAD.title}
         lede={ECAD.lede}
         actions={
           <>
-            <a href={ECAD.pdf} className={CX.pill} target="_blank" rel="noopener noreferrer">
+            <a href={ECAD.pdf} className={HERO_PILL} target="_blank" rel="noopener noreferrer">
               Read the paper
             </a>
-            <a href={ECAD.zenodo} className={CX.pillGhost} target="_blank" rel="noopener noreferrer">
+            <a href={ECAD.zenodo} className={HERO_GHOST} target="_blank" rel="noopener noreferrer">
               Zenodo record
             </a>
-            <a href="#access" className={CX.pillGhost}>
+            <a href="#access" className={HERO_GHOST}>
               Request the simulation
             </a>
           </>
         }
       />
       <SpecStrip items={ECAD_SPECS} />
+      <OnThisPage />
 
       {/* ------------------------------------------------------ problem */}
-      <Band>
+      <Band id="problem">
         <SectionTitle>A ranking is not a discovery.</SectionTitle>
         <Prose>
           <p>
@@ -210,8 +236,11 @@ export function EcadPage() {
         <Trio items={ECAD_GAPS} />
       </Band>
 
+      {/* ------------------------------------------------------ a real field */}
+      <FieldExplorer />
+
       {/* ------------------------------------------------------ method */}
-      <Band tone="mist">
+      <Band tone="mist" id="method">
         <SectionTitle>How ECAD decides.</SectionTitle>
         <Prose>
           <p>
@@ -247,8 +276,17 @@ export function EcadPage() {
         </div>
       </Band>
 
+      <ImageBreak
+        src="/research/ecad/space/carina-cosmic-cliffs.jpg"
+        alt="The Cosmic Cliffs in the Carina Nebula, a wall of glowing gas and dust under a field of stars, imaged by Webb"
+        width={1920}
+        height={1111}
+        line="Webb, Hubble, Euclid, Rubin and Roman will return far more sources than people can ever inspect one by one."
+        credit="The Cosmic Cliffs in the Carina Nebula, Webb NIRCam. NASA, ESA, CSA, STScI."
+      />
+
       {/* ------------------------------------------------------ simulation */}
-      <Band tone="mist">
+      <Band tone="mist" id="simulation">
         <SectionTitle>A sky where the truth is known.</SectionTitle>
         <Prose>
           <p>
@@ -259,6 +297,7 @@ export function EcadPage() {
             out-of-library class standing in for something genuinely new.
           </p>
         </Prose>
+        <RealVsSimulated />
         <Gallery />
         <p className="mt-8 max-w-[62ch] text-[15px] leading-[1.6] text-neutral-500">
           Everything in this section is synthetic. It tests whether the statistics behave as claimed when their
@@ -267,7 +306,7 @@ export function EcadPage() {
       </Band>
 
       {/* ------------------------------------------------------ results */}
-      <Band>
+      <Band id="results">
         <SectionTitle>What held.</SectionTitle>
         <Facts items={ECAD_RESULTS} />
 
@@ -306,7 +345,7 @@ export function EcadPage() {
       </Band>
 
       {/* ------------------------------------------------------ failures */}
-      <Band tone="mist">
+      <Band tone="mist" id="failures">
         <SectionTitle>What failed, and what we kept.</SectionTitle>
         <Prose>
           <p>
@@ -326,7 +365,7 @@ export function EcadPage() {
       </Band>
 
       {/* ------------------------------------------------------ next */}
-      <Band>
+      <Band id="next">
         <SectionTitle>What comes next.</SectionTitle>
         <Prose>
           <p>
@@ -364,6 +403,7 @@ export function EcadPage() {
             { label: "Licence", value: "CC BY 4.0" },
           ]}
         />
+        <ImageCredits />
       </Band>
     </>
   );

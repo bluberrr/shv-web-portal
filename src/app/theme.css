@@ -100,12 +100,14 @@ html[data-theme="dark"] [class*="shadow-[inset_0_-1px_0_rgba(11,11,18"]:hover { 
 /* ------------------------------------------------------------------ header */
 /* Header.tsx sets its background inline, so this needs !important */
 html[data-theme="dark"] .site-nav {
-  background-color: rgba(14, 14, 18, 0.72) !important;
-  border-color: rgba(255, 255, 255, 0.1) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 40px -22px rgba(0, 0, 0, 0.9) !important;
+  background-color: transparent !important;
   color: #fff;
 }
 html[data-theme="dark"] .site-nav img:not(.shv-brand) { filter: invert(1); }
+html[data-theme="dark"] .site-nav .nav-login {
+  background-color: #fff !important;
+  color: #0b0b12 !important;
+}
 html[data-theme="dark"] .site-nav a[href="/signup"] {
   background-color: #fff;
   border-color: #fff;

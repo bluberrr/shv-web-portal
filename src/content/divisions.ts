@@ -183,14 +183,26 @@ export const DIVISIONS: Division[] = [
 
   /* ------------------------------------------------------ PLANNED */
   {
-    slug: "space-defense-robotics",
-    name: "SHV Space, Defense & Robotics",
-    short: "Space, Defense & Robotics",
-    status: "Planned",
-    summary: "Intelligence for places where nobody can help you.",
+    slug: "apeiron",
+    name: "Apeiron",
+    short: "Apeiron (Space)",
+    status: "Open",
+    summary: "Cosmology, astrophysics, and AI that can be trusted with the sky.",
     lede:
-      "The environments where autonomy matters most are the ones where asking for instructions is not an option. This division does not exist yet. This is what it is for.",
-    media: "division-space",
+      "SHV's Department of Cosmology and Astrophysics. Its first paper, ECAD, gives astronomers a way to claim a discovery in survey data with a stated error rate.",
+    media: "division-apeiron",
+    // the page itself is custom: app/divisions/apeiron/page.tsx
+    blocks: [],
+  },
+  {
+    slug: "robotics",
+    name: "SHV Robotics",
+    short: "Robotics",
+    status: "Planned",
+    summary: "Models that have to act in the physical world, not just describe it.",
+    lede:
+      "A model that reasons well and cannot act changes nothing physical. This division does not exist yet. This is what it is for.",
+    media: "division-robotics",
     blocks: [
       {
         kind: "prose",
@@ -202,56 +214,24 @@ export const DIVISIONS: Division[] = [
       {
         kind: "claim",
         tone: "ink",
-        text: "A probe at Jupiter is forty minutes from an answer. It has to decide alone.",
+        text: "Robotics is where a world model stops being a claim and starts being testable against the floor.",
       },
       {
-        kind: "split",
-        title: "Space is an autonomy problem before it is a rocket problem.",
-        media: "division-ai-systems",
-        ratio: "4/5",
-        caption: "Media slot: spacecraft or deep-space imagery",
-        paras: [
-          "Every kilometre of distance makes remote control less viable. Beyond a certain range a craft is not being operated at all. It is being trusted, and everything it does between transmissions it does on its own judgement.",
-          "That is the same problem we are already working on: reasoning that holds across a long horizon, adapts to an environment nobody could fully specify in advance, and does not drift from what it was sent to do. We are approaching it through benchmarks today because that is where it can be measured. The application is elsewhere.",
-        ],
-      },
-      {
-        kind: "cards",
-        title: "Where we think this leads.",
-        intro: "Four directions, in rough order of how soon they could matter.",
+        kind: "prose",
+        title: "Why it follows from the rest of our work.",
         tone: "mist",
-        items: [
-          {
-            title: "Earth observation",
-            body: "Satellites already record far more of this planet than anyone will ever look at. The bottleneck is not sensing, it is judgement: knowing which few frames out of millions someone needs to see today.",
-            media: "eunoia-zeta",
-          },
-          {
-            title: "Climate systems",
-            body: "Climate is the long-horizon problem: slow, coupled, and punishing to model. Systems that reason about how a situation develops rather than how a sentence continues are the right shape of tool for it.",
-            media: "eunoia-sigma",
-          },
-          {
-            title: "Robotics",
-            body: "A model that reasons well and cannot act changes nothing physical. Robotics is where a world model stops being a claim and starts being testable against the floor.",
-            media: "crsto",
-          },
-          {
-            title: "Deep-space autonomy",
-            body: "Missions that operate for years past the point of useful contact, making decisions their designers could not have enumerated. The furthest out, and the reason the rest is worth doing.",
-            media: "division-space",
-          },
+        paras: [
+          "Our research is about reasoning that holds across a long horizon and adapts to situations nobody specified in advance. A robot meets exactly that problem every minute it runs, with the added rule that mistakes are physical.",
+          "We are approaching it through benchmarks today because that is where it can be measured. The application is elsewhere.",
         ],
       },
       {
         kind: "points",
-        title: "On the defense part of the name.",
-        intro:
-          "It sits in the division title, so it deserves a direct answer rather than a paragraph that avoids the question.",
+        title: "What we would hold ourselves to.",
         items: [
-          "Any work in this area will operate under human control, with review that can stop it.",
-          "We will publish what we are prepared to defend, and decline work we are not.",
-          "Autonomy in high-stakes environments is a safety problem before it is a capability problem, and we intend to treat it in that order.",
+          "Any machine we build or program operates under human control, with a way to stop it that does not depend on the model.",
+          "We publish what we are prepared to defend, and decline work we are not.",
+          "Autonomy in the physical world is a safety problem before it is a capability problem, and we intend to treat it in that order.",
           "None of this is active. When it is, this page changes and says so.",
         ],
       },

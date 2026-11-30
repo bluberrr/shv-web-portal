@@ -98,7 +98,12 @@ export const MEDIA = {
     src: "/media/identity.png",
     seed: 0,
   },
-  "notebook-generational": { alt: "Designing Eunoia as a generational engine", seed: 6 },
+  // Vincent van Gogh, Almond Blossom, 1890. Van Gogh Museum, Amsterdam. Public domain.
+  "notebook-generational": {
+    alt: "Almond Blossom by Vincent van Gogh, 1890: white blossom on branching almond boughs against a blue sky",
+    src: "/media/almond-blossom.jpg",
+    seed: 6,
+  },
   "notebook-kingdom-of-science": {
     alt: "Two million years on one line: darkness, a flame kept alive about a million years ago, and the first power stations in 1882",
     src: "/media/kingdom-of-science.jpg",
@@ -152,6 +157,12 @@ export const MEDIA = {
   "division-bio": { alt: "BioEngineering & Neural Biology", seed: 2 },
   "division-space": { alt: "Space, Defense & Robotics", seed: 3 },
   "division-creative": { alt: "Creative & Arts", seed: 7 },
+  "division-apeiron": {
+    alt: "An observatory dome open under the southern Milky Way, its telescope pointed at Webb's first deep field",
+    src: "/space/posters/apeiron-og.jpg",
+    seed: 3,
+  },
+  "division-robotics": { alt: "Robotics", seed: 4 },
 } satisfies Record<string, MediaAsset>;
 
 export type MediaKey = keyof typeof MEDIA;

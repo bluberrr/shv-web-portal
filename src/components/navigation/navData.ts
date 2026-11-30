@@ -108,7 +108,8 @@ export const NAV: NavGroup[] = [
             href: "/divisions/bioengineering-neural-biology",
             tag: "In research",
           },
-          { label: "Space, Defense & Robotics", href: "/divisions/space-defense-robotics", tag: "Planned" },
+          { label: "Apeiron (Space)", href: "/divisions/apeiron", tag: "Open" },
+          { label: "Robotics", href: "/divisions/robotics", tag: "Planned" },
           { label: "Creative & Arts", href: "/divisions/creative-and-arts", tag: "Planned" },
         ],
       },
@@ -157,7 +158,7 @@ export const NAV: NavGroup[] = [
       {
         heading: "Working with us",
         links: [
-          { label: "Careers", href: "/company/careers", note: "Research, engineering, design" },
+          { label: "Careers", href: "/company/careers", note: "Not hiring right now" },
           { label: "Contact", href: "/company/contact" },
           { label: "AI safety framework", href: "/legal/ai-safety-framework" },
         ],

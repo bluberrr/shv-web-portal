@@ -8,7 +8,7 @@ import { pageMeta, breadcrumbs } from "../../../lib/seo";
 import { JsonLd } from "../../../components/seo/JsonLd";
 
 export function generateStaticParams() {
-  return DIVISIONS.map((d) => ({ slug: d.slug }));
+  return DIVISIONS.filter((d) => d.slug !== "apeiron").map((d) => ({ slug: d.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {

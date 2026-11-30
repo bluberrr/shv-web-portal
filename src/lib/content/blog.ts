@@ -3,14 +3,6 @@ import type { BlogPost } from "../../types/blog";
 
 const blogPosts: BlogPost[] = [
   {
-    slug: "why-emotional-ai-is-more-than-a-feature",
-    title: "Why emotional AI is more than a feature.",
-    summary:
-      "Emotional intelligence is not a cosmetic layer; it changes what systems are allowed to do.",
-    publishedAt: "2025-01-10",
-    tags: ["emotional-ai", "architecture"],
-  },
-  {
     slug: "designing-eunoia-from-theory-to-architecture",
     title: "Designing Eunoia: from theory to architecture.",
     summary:

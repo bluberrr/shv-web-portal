@@ -1,205 +1,111 @@
-import type { Metadata } from "next";
+// src/app/(marketing)/company/founder/page.tsx
+import Link from "next/link";
+import { PageHero, SpecStrip, Band, SectionTitle, Prose, Points } from "../../../../components/page/PageKit";
+import { LinkRows } from "../../../../components/company/CompanyKit";
+import { JsonLd } from "../../../../components/seo/JsonLd";
+import { CX } from "../../../../lib/shv";
+import { pageMeta, breadcrumbs, absolute } from "../../../../lib/seo";
 
-/* ----------------------------------------
-   SEO Metadata
------------------------------------------ */
-export const metadata: Metadata = {
-  title: "Shaurya Verma | Founder, Research Lead, and Steward of SHV Groups",
+export const metadata = pageMeta({
+  title: "Shaurya Verma, Founder",
   description:
-    "Shaurya Verma is the founder, research lead, and steward of SHV Groups, working on AGI, emotional intelligence, and foundational AI systems with long-term responsibility. Where intelligence meets presence.",
-  keywords: [
-    "Shaurya Verma",
-    "Founder of SHV Groups",
-    "Founder of SHV Groups Pvt Ltd",
-    "Founder of SHV Groups India",
-    "Founder of SHV Groups India Pvt Ltd",
-    "Founder of SHV Groups India Private Limited",
-    "Founder of SHV Groups Pvt. Ltd.",
-    "Founder of SHV Groups pvt. ltd.",
-    "AGI Researcher India",
-    "Artificial General Intelligence Research",
-    "Responsible AI Leadership",
-    "AI Safety and Governance",
-    "Foundational AI Research",
-    "Emotional AI Research",
-    "IndiaAI Vision",
-    "Long-term AI Systems"
-  ],
-  openGraph: {
-    title: "Shaurya Verma | Founder of SHV Groups",
-    description:
-      "Founder, research lead, and steward of SHV Groups. Focused on AGI, emotional intelligence, and responsible AI systems built for long-term stability.",
-    url: "https://shvgroups.com/company/founder",
-    siteName: "SHV Groups",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Shaurya Verma — Founder and Research Lead of SHV Groups"
-      }
-    ],
-    type: "profile"
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Shaurya Verma | Founder of SHV Groups",
-    description:
-      "Founder, research lead, and steward building AGI and foundational intelligence systems with long-term responsibility.",
-    images: ["/og-image.png"]
-  },
-  robots: {
-    index: true,
-    follow: true
-  }
+    "Shaurya Verma is the founder and research lead of SHV Groups. He leads the research behind Eunoia, SHV's programme toward general intelligence.",
+  path: "/company/founder",
+});
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Shaurya Verma",
+  jobTitle: "Founder and research lead",
+  worksFor: { "@type": "Organization", name: "SHV Groups", url: absolute("/") },
+  url: absolute("/company/founder"),
 };
 
-/* ----------------------------------------
-   Page Component
------------------------------------------ */
 export default function FounderPage() {
   return (
-    <main className="w-full bg-white text-black">
-      <section className="px-6 py-20">
-        <div className="max-w-4xl mx-auto flex flex-col gap-16">
+    <>
+      <JsonLd data={[breadcrumbs({ name: "Company", path: "/company" }, { name: "Founder", path: "/company/founder" }), person]} />
+      <PageHero
+        kicker="Founder"
+        title="Shaurya Verma"
+        lede="Founder and research lead of SHV Groups. He leads the research behind Eunoia, our programme toward general intelligence, and wrote Apeiron's first paper."
+        actions={
+          <>
+            <Link href="/resources/blog" className={CX.pill}>
+              Read his writing
+            </Link>
+            <Link href="/company/contact?topic=press" className={CX.pillGhost}>
+              Press and speaking
+            </Link>
+          </>
+        }
+      />
+      <SpecStrip
+        items={[
+          { label: "Role", value: "Founder and research lead" },
+          { label: "Founded", value: "SHV Groups, 2025" },
+          { label: "Works on", value: "General intelligence" },
+          { label: "Studies at", value: "IIT Madras" },
+          { label: "Based in", value: "India" },
+          { label: "Leads", value: "Eunoia, Apeiron" },
+        ]}
+      />
 
-          {/* Header */}
-          <header className="space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-500">
-              Company · Founder
-            </p>
-            <h1 className="text-4xl md:text-5xl font-semibold tracking-tight">
-              Shaurya Verma
-            </h1>
-            <p className="text-lg text-neutral-700 max-w-3xl">
-              Founder, Research Lead, and Steward of SHV Groups.
-              <br />
-              Where intelligence meets presence.
-            </p>
-          </header>
+      <Band>
+        <SectionTitle>Why he started SHV.</SectionTitle>
+        <Prose>
+          <p>
+            "When I was fourteen I wanted a machine that could think alongside me. Not one that would think for me.
+            One that would bring the calculation I could never do on my own, while I brought the judgement and the
+            ideas it could never have.
+          </p>
+          <p>
+            I spent the years after that reading, writing papers and building models toward that idea, and in the
+            end the only way to keep doing it seriously was to start a company around it.
+          </p>
+          <p>
+            Since then the field has turned more and more toward systems that replace people. I think that is the
+            wrong goal, and an unnecessary one. SHV exists to build general intelligence that makes people more
+            capable, and to do it safely, in public, and small enough that it can run where people actually are."
+          </p>
+        </Prose>
+        <p className="mt-6 text-[14px] text-neutral-400">Shaurya Verma</p>
+      </Band>
 
-          {/* Who */}
-          <section className="space-y-6 text-base md:text-lg leading-relaxed text-neutral-800">
-            <h2 className="text-2xl font-semibold">
-              Who is Shaurya Verma
-            </h2>
+      <Band tone="mist">
+        <SectionTitle>What he works on.</SectionTitle>
+        <LinkRows
+          items={[
+            { title: "Eunoia", note: "The research programme toward general intelligence, including Omega, Zeta and Sigma.", href: "/eunoia", meta: "Research lead" },
+            { title: "ECAD", note: "Evidence-Carrying Anomaly Discovery, Apeiron's first paper.", href: "/research/ecad", meta: "Author" },
+            { title: "Project Tulips", note: "The AGI Safety and Alignment Committee SHV is convening.", href: "/tulips", meta: "Convenor" },
+          ]}
+        />
+      </Band>
 
-            <p>
-              Shaurya Verma is the founder and research lead of SHV Groups, an
-              intelligence research organization focused on the long-term
-              development of advanced artificial intelligence systems.
-            </p>
+      <Band>
+        <SectionTitle>How he works.</SectionTitle>
+        <Points
+          items={[
+            "From first principles: what a system is for, then what would show it does not work.",
+            "Tests are fixed before the results exist, and results that go against us are published.",
+            "What is private stays private. What is claimed has to be checkable.",
+          ]}
+        />
+      </Band>
 
-            <p>
-              His work centers on understanding intelligence not as a static
-              artifact, but as a system that evolves over time. This includes
-              studying how learning, memory, emotion, and control interact as
-              intelligence scales across complexity, context, and autonomy.
-            </p>
-
-            <p>
-              SHV Groups was founded to create a structure where this kind of
-              work could be pursued seriously, without being constrained by
-              short-term product cycles or surface-level optimization.
-            </p>
-          </section>
-
-          {/* Research Philosophy */}
-          <section className="space-y-6">
-            <h2 className="text-2xl font-semibold">
-              Research philosophy
-            </h2>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              Shaurya’s research approach is grounded in first principles. Rather
-              than optimizing solely for performance metrics, the focus is on
-              coherence, stability, and long-term behavior.
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              His work spans artificial intelligence, neuroscience-inspired
-              architectures, psychology, and systems thinking. These domains are
-              treated as interconnected components of the same problem rather
-              than isolated disciplines.
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              Intelligence, in this view, must remain governable as it grows.
-              Capability without structure is treated as a liability, not an
-              achievement.
-            </p>
-          </section>
-
-          {/* Role */}
-          <section className="space-y-6">
-            <h2 className="text-2xl font-semibold">
-              Role within SHV Groups
-            </h2>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              As founder and research lead, Shaurya Verma remains directly
-              involved in defining research direction, architectural principles,
-              and safety constraints across SHV Groups.
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              Accountability for foundational decisions remains explicit and
-              centralized. The role is not to maximize visibility, but to
-              maintain intellectual continuity and responsibility across all
-              systems developed within the organization.
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              Research is treated as a continuous process rather than a phase
-              that ends when products begin.
-            </p>
-          </section>
-
-          {/* Responsibility */}
-          <section className="space-y-6">
-            <h2 className="text-2xl font-semibold">
-              Responsibility and stewardship
-            </h2>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              Building advanced intelligence carries responsibility that extends
-              beyond technical success. Decisions made at the research and
-              architectural level influence how systems behave years later.
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              As steward of SHV Groups, Shaurya Verma treats safety, governance,
-              and long-term alignment as design constraints, not afterthoughts.
-              Progress is deliberately paced. Disclosure is intentional.
-              Deployment follows readiness.
-            </p>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              This approach aligns closely with India’s national AI vision,
-              emphasizing ethical, secure, and socially responsible development
-              of advanced intelligence.
-            </p>
-          </section>
-
-          {/* Closing */}
-          <section className="space-y-4">
-            <h2 className="text-2xl font-semibold">
-              Looking ahead
-            </h2>
-
-            <p className="text-base md:text-lg text-neutral-800">
-              The work undertaken at SHV Groups is expected to unfold over long
-              horizons. The objective is not rapid exposure, but durable
-              contribution.
-            </p>
-
-            <p className="text-base md:text-lg font-medium text-neutral-900">
-              The goal is not to be early. The goal is to be correct.
-            </p>
-          </section>
-
-        </div>
-      </section>
-    </main>
+      <Band tone="mist">
+        <SectionTitle>Selected writing.</SectionTitle>
+        <LinkRows
+          items={[
+            { title: "Designing Eunoia as a generational engine", note: "Models as lineages that keep learning, not frozen checkpoints.", href: "/resources/blog/designing-eunoia-from-theory-to-architecture", meta: "Essay" },
+            { title: "The end of brute force", note: "Why the next gains in AI will not come from size.", href: "/resources/blog/the-end-of-brute-force-ai", meta: "Essay" },
+            { title: "A kingdom of science", note: "Two million years to make a spark. Why we build.", href: "/resources/blog/a-kingdom-of-science", meta: "Essay" },
+            { title: "Evidence-Carrying Anomaly Discovery", note: "The paper, open access.", href: "https://doi.org/10.5281/zenodo.23883469", meta: "Paper" },
+          ]}
+        />
+      </Band>
+    </>
   );
 }
