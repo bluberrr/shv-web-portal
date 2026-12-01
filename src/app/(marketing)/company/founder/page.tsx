@@ -3,8 +3,9 @@ import Link from "next/link";
 import { PageHero, SpecStrip, Band, SectionTitle, Prose, Points } from "../../../../components/page/PageKit";
 import { LinkRows } from "../../../../components/company/CompanyKit";
 import { JsonLd } from "../../../../components/seo/JsonLd";
+import StructuredData from "../../../../components/seo/StructuredData";
 import { CX } from "../../../../lib/shv";
-import { pageMeta, breadcrumbs, absolute } from "../../../../lib/seo";
+import { pageMeta, breadcrumbs } from "../../../../lib/seo";
 
 export const metadata = pageMeta({
   title: "Shaurya Verma, Founder",
@@ -13,19 +14,11 @@ export const metadata = pageMeta({
   path: "/company/founder",
 });
 
-const person = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Shaurya Verma",
-  jobTitle: "Founder and research lead",
-  worksFor: { "@type": "Organization", name: "SHV Groups", url: absolute("/") },
-  url: absolute("/company/founder"),
-};
-
 export default function FounderPage() {
   return (
     <>
-      <JsonLd data={[breadcrumbs({ name: "Company", path: "/company" }, { name: "Founder", path: "/company/founder" }), person]} />
+      <JsonLd data={breadcrumbs({ name: "Company", path: "/company" }, { name: "Founder", path: "/company/founder" })} />
+      <StructuredData />
       <PageHero
         kicker="Founder"
         title="Shaurya Verma"
