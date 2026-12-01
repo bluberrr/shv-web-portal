@@ -1,8 +1,6 @@
 // src/components/seo/StructuredData.tsx
 // SHV Groups structured data (schema.org JSON-LD): the company, the founder, the site and the ECAD paper
 // as one linked graph. Rendered on the founder page.
-// To add your photo later: put it in public/ and add  image: `${SITE}/your-photo.jpg`,
-// to the Person block below.
 
 const SITE = "https://www.shvgroups.com";
 
@@ -74,6 +72,7 @@ const graph = {
       givenName: "Shaurya",
       familyName: "Verma",
       url: `${SITE}/company/founder`,
+      image: `${SITE}/founder/shaurya-verma.jpg`,
       jobTitle: "Founder",
       worksFor: { "@id": `${SITE}/#organization` },
       nationality: { "@type": "Country", name: "India" },

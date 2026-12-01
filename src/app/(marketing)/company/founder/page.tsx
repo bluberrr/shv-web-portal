@@ -1,7 +1,8 @@
 // src/app/(marketing)/company/founder/page.tsx
 import Link from "next/link";
-import { PageHero, SpecStrip, Band, SectionTitle, Prose, Points } from "../../../../components/page/PageKit";
+import { SpecStrip, Band, SectionTitle, Prose, Points } from "../../../../components/page/PageKit";
 import { LinkRows } from "../../../../components/company/CompanyKit";
+import { FounderPortrait } from "../../../../components/company/FounderPortrait";
 import { JsonLd } from "../../../../components/seo/JsonLd";
 import StructuredData from "../../../../components/seo/StructuredData";
 import { CX } from "../../../../lib/shv";
@@ -19,21 +20,27 @@ export default function FounderPage() {
     <>
       <JsonLd data={breadcrumbs({ name: "Company", path: "/company" }, { name: "Founder", path: "/company/founder" })} />
       <StructuredData />
-      <PageHero
-        kicker="Founder"
-        title="Shaurya Verma"
-        lede="Founder and research lead of SHV Groups. He leads the research behind Eunoia, our programme toward general intelligence, and wrote Apeiron's first paper."
-        actions={
-          <>
-            <Link href="/resources/blog" className={CX.pill}>
-              Read his writing
-            </Link>
-            <Link href="/company/contact?topic=press" className={CX.pillGhost}>
-              Press and speaking
-            </Link>
-          </>
-        }
-      />
+      <header className="pb-[clamp(56px,7vw,96px)] pt-[clamp(120px,14vw,200px)]">
+        <div className="mx-auto grid w-full max-w-[1320px] items-end gap-12 px-5 md:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)] lg:gap-20 lg:px-[72px]">
+          <div>
+            <div className="mb-7 text-[14px] text-neutral-500">Founder</div>
+            <h1 className="max-w-[18ch] text-[clamp(40px,6vw,84px)] font-medium leading-[1.02] tracking-[-0.042em]">Shaurya Verma</h1>
+            <p className="mt-7 max-w-[62ch] text-[clamp(17px,1.6vw,22px)] leading-[1.5] text-neutral-600">
+              Founder and research lead of SHV Groups. He leads the research behind Eunoia, our programme toward general intelligence, and
+              wrote Apeiron&rsquo;s first paper.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link href="/resources/blog" className={CX.pill}>
+                Read his writing
+              </Link>
+              <Link href="/company/contact?topic=press" className={CX.pillGhost}>
+                Press and speaking
+              </Link>
+            </div>
+          </div>
+          <FounderPortrait className="max-w-[340px] lg:max-w-none" />
+        </div>
+      </header>
       <SpecStrip
         items={[
           { label: "Role", value: "Founder and research lead" },
