@@ -46,9 +46,8 @@ export default function FounderPage() {
           { label: "Role", value: "Founder and research lead" },
           { label: "Founded", value: "SHV Groups, 2025" },
           { label: "Works on", value: "General intelligence" },
-          { label: "Studies at", value: "IIT Madras" },
           { label: "Based in", value: "India" },
-          { label: "Leads", value: "Eunoia, Apeiron" },
+          { label: "Leads", value: "SHV Groups And Board of Directors" },
         ]}
       />
 
