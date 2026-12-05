@@ -8,10 +8,10 @@
 //   · phones get two link columns instead of one very long list
 //   · any href starting with http opens in a new tab automatically, so the
 //     Arena and Developers Platform subdomains no longer need a flag
-//   · h-18 / w-18 are not Tailwind v3 classes, so the social tap targets had
-//     no size; they are now h-14 w-14 (56px) around the same h-12 icons
+//   · social icons are inline SVG (see SocialLinks.tsx) instead of PNGs
 import Link from "next/link";
 import { Logo } from "../brand/Logo";
+import { SocialLinks } from "./SocialLinks";
 
 type Column = {
   title: string;
@@ -87,12 +87,6 @@ const COLUMNS: Column[] = [
   },
 ];
 
-const SOCIALS = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/shv-groups", icon: "/icons/linkedin.png" },
-  { label: "Instagram", href: "https://www.instagram.com/shvgroups", icon: "/icons/instagram.png" },
-  { label: "X", href: "https://x.com/shvgroups", icon: "/icons/x.png" },
-  { label: "GitHub", href: "https://github.com/SHVGroups", icon: "/icons/GIT.png" },
-];
 
 const LINK = "text-[15px] leading-[1.35] text-neutral-600 transition-colors duration-300 hover:text-neutral-950";
 
@@ -157,25 +151,9 @@ export function Footer() {
             </Link>
           </div>
 
-          {/* Icon size is the img's h-12. The h-14 w-14 wrapper is the tap
-              target and should stay a little larger than the icon. On phones
-              the row starts flush left, so the first icon's padding is pulled
-              back with -ml-2 to line up with the text above. */}
-          <div className="-ml-2 flex items-center gap-1 md:ml-0">
-            {SOCIALS.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`SHV Groups on ${s.label}`}
-                className="grid h-14 w-14 place-items-center rounded-full opacity-60 transition-opacity duration-300 hover:opacity-100"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={s.icon} alt="" aria-hidden className="h-12 w-auto" />
-              </a>
-            ))}
-          </div>
+          {/* Sharp SVG icons in currentColor. The -ml-3 pulls the first
+              icon's tap area back so its glyph lines up with the text above. */}
+          <SocialLinks className="-ml-3 text-neutral-700 md:ml-0" />
         </div>
 
         {/* the wordmark, across the full width, as the last thing on every page */}
