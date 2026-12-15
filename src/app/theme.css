@@ -136,7 +136,7 @@ html[data-theme="dark"] .hero-veil {
 /* Hand-built SVGs on transparent "paper" frames. Their colours are SVG
    attributes, which CSS can override by value. Ink frames are already dark
    and are left alone. */
-html[data-theme="dark"] .fig-paper text[fill="#0b0b12"] { fill: #f5f5f7; }
+html[data-theme="dark"] .fig-paper :is(text, tspan)[fill="#0b0b12"] { fill: #f5f5f7; }
 html[data-theme="dark"] .fig-paper :is(rect, circle, path, ellipse)[fill="#0b0b12"] { fill: #2a2a35; }
 html[data-theme="dark"] .fig-paper :is(rect, circle, path, ellipse)[fill="#ffffff"] { fill: #111114; }
 html[data-theme="dark"] .fig-paper [stroke="#0b0b12"] { stroke: rgba(255, 255, 255, 0.75); }
@@ -157,3 +157,7 @@ html[data-theme="dark"] {
   --ec-cell: #1a1a1f;
   --ec-track: rgba(255, 255, 255, 0.06);
 }
+
+/* footer wordmark film: on dark grounds the film is screen-blended over the
+   faint wordmark, so black frames fall back to the letters instead of vanishing */
+html[data-theme="dark"] .wm-film-layer { mix-blend-mode: screen; }

@@ -23,7 +23,7 @@ export default function ApiPage() {
           action={<TextLink href="https://huggingface.co/shvgroups/Eunoia-4B-mini">Hugging Face</TextLink>}
         />
         <Row label="Source" value="SHV Groups on GitHub" action={<TextLink href="https://github.com/SHVGroups">GitHub</TextLink>} />
-        <Row label="Guide" value="What you can build with today" action={<TextLink href="/developers">For developers</TextLink>} />
+        <Row label="Guide" value="What you can build with today" action={<TextLink href="https://developers.shvgroups.com">Developer portal</TextLink>} />
       </Section>
     </>
   );

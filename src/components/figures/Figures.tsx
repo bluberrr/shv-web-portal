@@ -371,103 +371,226 @@ export function ConvergenceFigure() {
 
 /* ==========================================================================
    BUOYANCY — the wooden log and the iron bracelet.
-   Two scenes across one waterline. Left: dense ring on something too thin to
-   displace, below the line. Right: same ring, same weight, riding the line.
-   The ring is identical in both — that is the entire argument.
+   One sea, one waterline, two scenes. Left: the bracelet threaded on a
+   toothpick, sinking, bubbles rising off it. Right: the same bracelet wrapped
+   round a log that rides the line, with the displaced water pushing up.
+   The water is drawn over the objects, so whatever is submerged is tinted.
+   The ring is identical in both: that is the entire argument.
    ========================================================================== */
 
 export function BuoyancyFigure() {
-  const WATER = 224;
+  const W = 960;
+  const H = 470;
+  const WATER = 252;
+  const RING = 8; // band thickness
 
-  const ring = (cx: number, cy: number, rx: number, ry: number, o = 1) => (
-    <g opacity={o}>
-      <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke={VIOLET} strokeWidth="9" />
-      <ellipse
-        cx={cx}
-        cy={cy}
-        rx={rx}
-        ry={ry}
+  // A bracelet seen side-on: back half first (behind the object), front half
+  // last. rx is the foreshortened width, ry the band's radius.
+  const ringBack = (cx: number, cy: number, rx: number, ry: number) => (
+    <path
+      d={`M ${cx} ${cy - ry} A ${rx} ${ry} 0 0 0 ${cx} ${cy + ry}`}
+      fill="none"
+      stroke="#2c2391"
+      strokeWidth={RING}
+      strokeLinecap="round"
+    />
+  );
+  const ringFront = (cx: number, cy: number, rx: number, ry: number) => (
+    <g>
+      <path
+        d={`M ${cx} ${cy - ry} A ${rx} ${ry} 0 0 1 ${cx} ${cy + ry}`}
         fill="none"
-        stroke="#ffffff"
-        strokeOpacity="0.22"
+        stroke={VIOLET}
+        strokeWidth={RING}
+        strokeLinecap="round"
+      />
+      <path
+        d={`M ${cx + 1} ${cy - ry + 6} A ${rx - 2} ${ry - 6} 0 0 1 ${cx + rx - 2} ${cy - 4}`}
+        fill="none"
+        stroke="#9b8cff"
         strokeWidth="2"
+        strokeLinecap="round"
       />
     </g>
   );
 
+  // the log
+  const L = { x0: 552, x1: 848, cy: WATER + 6, r: 40, cap: 13 };
+  const RX = 694; // where the bracelet sits on the log
+
   return (
     <Frame
-      viewBox="0 0 920 430"
+      viewBox={`0 0 ${W} ${H}`}
       caption="The bracelet is the same weight in both scenes. Only what it is attached to changes."
     >
-      <title>An iron bracelet on a toothpick and on a log</title>
+      <title>An iron bracelet sinking on a toothpick, and floating on a log</title>
       <defs>
-        <linearGradient id="bo-water" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={SKY} stopOpacity="0.1" />
+        <linearGradient id="bo-sea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={SKY} stopOpacity="0.26" />
+          <stop offset="45%" stopColor={SKY} stopOpacity="0.1" />
           <stop offset="100%" stopColor={SKY} stopOpacity="0" />
         </linearGradient>
         <linearGradient id="bo-log" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#d8d8e2" />
-          <stop offset="100%" stopColor="#b9b9c8" />
+          <stop offset="0%" stopColor="#ececf2" />
+          <stop offset="38%" stopColor="#cfcfda" />
+          <stop offset="100%" stopColor="#8f8fa2" />
         </linearGradient>
+        <linearGradient id="bo-pick" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#e4e4ec" />
+          <stop offset="100%" stopColor="#9a9aac" />
+        </linearGradient>
+        <radialGradient id="bo-cap" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0%" stopColor="#d9d9e3" />
+          <stop offset="100%" stopColor="#b4b4c3" />
+        </radialGradient>
       </defs>
 
-      {/* water */}
-      <rect x="0" y={WATER} width="920" height={430 - WATER} fill="url(#bo-water)" />
-      <line x1="0" y1={WATER} x2="920" y2={WATER} stroke={SKY} strokeOpacity="0.4" strokeWidth="1.5" />
+      <style>{`
+        @media (prefers-reduced-motion: no-preference) {
+          .bo-float { animation: bo-float 5.5s ease-in-out infinite; }
+          .bo-sink  { animation: bo-sink 7s ease-in-out infinite; }
+          .bo-bub   { animation: bo-bub 3.6s ease-in infinite; opacity: 0; }
+          .bo-push  { animation: bo-push 2.8s ease-in-out infinite; }
+        }
+        @keyframes bo-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(3px) } }
+        @keyframes bo-sink  { 0%,100% { transform: translateY(0) rotate(0deg) } 50% { transform: translateY(5px) rotate(1.2deg) } }
+        @keyframes bo-bub   { 0% { transform: translateY(0); opacity: 0 } 15% { opacity: .7 } 100% { transform: translateY(-96px); opacity: 0 } }
+        @keyframes bo-push  { 0%,100% { transform: translateY(0); opacity: .45 } 50% { transform: translateY(-6px); opacity: .9 } }
+      `}</style>
 
-      {/* ---------- left: too thin to displace ---------- */}
-      <g>
-        {/* the toothpick, tilted and sinking */}
-        <g transform="rotate(14 230 300)">
-          <rect x="150" y="294" width="160" height="10" rx="5" fill="#c4c4d0" />
+      {/* headings, level with each other */}
+      <text x="250" y="96" textAnchor="middle" fill={INK} fontSize="19" fontWeight="500">
+        One model, made larger
+      </text>
+      <text x="250" y="122" textAnchor="middle" fill={INK} fillOpacity="0.45" fontSize="14.5">
+        not enough displacement, at any size
+      </text>
+      <text x="700" y="96" textAnchor="middle" fill={INK} fontSize="19" fontWeight="500">
+        Several kinds of system together
+      </text>
+      <text x="700" y="122" textAnchor="middle" fill={INK} fillOpacity="0.45" fontSize="14.5">
+        enough displacement to carry it
+      </text>
+
+      {/* ---------- left: the toothpick, sinking ----------
+          Same bracelet as on the right, so it hangs loose off the stick. */}
+      <g className="bo-sink" style={{ transformOrigin: "250px 330px" }}>
+        <g transform="rotate(-8 250 330)">
+          {ringBack(254, 368, 14, 47)}
+          <path d="M 104 330 L 128 326 H 372 L 396 330 L 372 334 H 128 Z" fill="url(#bo-pick)" />
+          {ringFront(254, 368, 14, 47)}
         </g>
-        {ring(232, 306, 30, 30)}
-        {/* trail of where it was */}
-        {[268, 250, 238].map((y, i) => (
-          <ellipse
-            key={y}
-            cx={232}
-            cy={y}
-            rx={30 - i * 3}
-            ry={30 - i * 3}
+      </g>
+      {/* bubbles off the sinking ring */}
+      {[
+        { x: 262, y: 312, r: 3.2, d: "0s" },
+        { x: 274, y: 304, r: 2.2, d: "1.1s" },
+        { x: 256, y: 316, r: 1.8, d: "2s" },
+        { x: 279, y: 314, r: 2.6, d: "2.7s" },
+      ].map((b) => (
+        <circle
+          key={b.d}
+          className="bo-bub"
+          style={{ animationDelay: b.d }}
+          cx={b.x}
+          cy={b.y}
+          r={b.r}
+          fill="none"
+          stroke={SKY}
+          strokeWidth="1.2"
+        />
+      ))}
+
+      {/* ---------- right: the log, riding the line ---------- */}
+      <g className="bo-float">
+        {ringBack(RX, L.cy, 14, L.r + 7)}
+        {/* body, with the far end rounded off */}
+        <path
+          d={`M ${L.x0} ${L.cy - L.r} H ${L.x1} V ${L.cy + L.r} H ${L.x0} A ${L.cap} ${L.r} 0 0 1 ${L.x0} ${L.cy - L.r} Z`}
+          fill="url(#bo-log)"
+        />
+        {/* grain */}
+        {[-22, -8, 9, 24].map((dy, i) => (
+          <path
+            key={dy}
+            d={`M ${L.x0 + 30 + i * 18} ${L.cy + dy} C ${L.x0 + 110} ${L.cy + dy - 3}, ${L.x1 - 120} ${L.cy + dy + 3}, ${L.x1 - 24 - i * 10} ${L.cy + dy}`}
             fill="none"
-            stroke={VIOLET}
-            strokeOpacity={0.1 - i * 0.03}
-            strokeWidth="9"
+            stroke="#6f6f84"
+            strokeOpacity="0.18"
+            strokeWidth="1.2"
           />
         ))}
-        <text x="232" y="190" textAnchor="middle" fill={INK} fontSize="17" fontWeight="500">
-          One model, made larger
-        </text>
-        <text x="232" y="214" textAnchor="middle" fill={INK} fillOpacity="0.4" fontSize="14">
-          not enough displacement, at any size
-        </text>
-      </g>
-
-      {/* ---------- right: displaces enough ---------- */}
-      <g>
-        <rect x="560" y={WATER - 34} width="300" height="76" rx="38" fill="url(#bo-log)" />
-        {/* the part below the line reads as submerged */}
         <path
-          d={`M 560 ${WATER} h 300 v 4 a 38 38 0 0 1 -38 38 h -224 a 38 38 0 0 1 -38 -38 z`}
-          fill={INK}
-          fillOpacity="0.06"
+          d={`M ${L.x0 + 6} ${L.cy - L.r + 7} H ${L.x1 - 4}`}
+          stroke="#ffffff"
+          strokeOpacity="0.55"
+          strokeWidth="2"
+          strokeLinecap="round"
         />
-        {ring(710, WATER + 4, 30, 46)}
-        <text x="710" y="146" textAnchor="middle" fill={INK} fontSize="17" fontWeight="500">
-          Several kinds of system together
-        </text>
-        <text x="710" y="170" textAnchor="middle" fill={INK} fillOpacity="0.4" fontSize="14">
-          enough displacement to carry it
-        </text>
+        {/* near end: the cut face, with its rings */}
+        <ellipse cx={L.x1} cy={L.cy} rx={L.cap} ry={L.r} fill="url(#bo-cap)" />
+        {[0.72, 0.46, 0.22].map((k) => (
+          <ellipse
+            key={k}
+            cx={L.x1}
+            cy={L.cy}
+            rx={L.cap * k}
+            ry={L.r * k}
+            fill="none"
+            stroke="#6f6f84"
+            strokeOpacity="0.35"
+            strokeWidth="1"
+          />
+        ))}
+        {ringFront(RX, L.cy, 14, L.r + 7)}
       </g>
 
-      <text x="60" y="404" fill={VIOLET} fontSize="15" fontWeight="500">
-        the bracelet
+      {/* the displaced water pushing back */}
+      {[628, 700, 772].map((x, i) => (
+        <g key={x} className="bo-push" style={{ animationDelay: `${i * 0.35}s` }}>
+          <line x1={x} y1="352" x2={x} y2="324" stroke={SKY} strokeWidth="2" strokeLinecap="round" />
+          <path d={`M ${x - 6} ${331} L ${x} ${323} L ${x + 6} ${331}`} fill="none" stroke={SKY} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      ))}
+      <text x="700" y="384" textAnchor="middle" fill={INK} fillOpacity="0.45" fontSize="13.5">
+        displaced water pushes back
       </text>
-      <text x="60" y="426" fill={INK} fillOpacity="0.4" fontSize="14">
-        generality: dense, and sinks alone
+
+      {/* ---------- the sea, drawn over everything below the line ---------- */}
+      <rect x="0" y={WATER} width={W} height={H - WATER} fill="url(#bo-sea)" />
+      <path
+        d={`M 0 ${WATER} ${Array.from({ length: 16 }, (_, i) => {
+          const x = (i + 1) * (W / 16);
+          return `Q ${x - W / 32} ${WATER + (i % 2 ? 2.5 : -2.5)} ${x} ${WATER}`;
+        }).join(" ")}`}
+        fill="none"
+        stroke={SKY}
+        strokeOpacity="0.7"
+        strokeWidth="1.5"
+      />
+      {/* ripples where the log meets the water */}
+      {[
+        [520, 30],
+        [494, 18],
+        [882, 30],
+        [906, 18],
+      ].map(([x, w]) => (
+        <path
+          key={x}
+          d={`M ${x - w / 2} ${WATER + 4} Q ${x} ${WATER + 9} ${x + w / 2} ${WATER + 4}`}
+          fill="none"
+          stroke={SKY}
+          strokeOpacity="0.5"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+        />
+      ))}
+
+      {/* key */}
+      <ellipse cx="74" cy="448" rx="5" ry="10" fill="none" stroke={VIOLET} strokeWidth="4" />
+      <text x="92" y="453" fontSize="14.5">
+        <tspan fill={VIOLET} fontWeight="500">the bracelet</tspan>
+        <tspan fill={INK} fillOpacity="0.5">{"  is generality: dense, and it sinks alone"}</tspan>
       </text>
     </Frame>
   );

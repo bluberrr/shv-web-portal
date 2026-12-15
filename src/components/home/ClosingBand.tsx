@@ -21,8 +21,8 @@ const AUDIENCES: Audience[] = [
     id: "builders",
     label: "Builders",
     body:
-      "Access SHV models through one API. Build on Eunoia and Velin with a stack designed for products that ship, not demos that impress.",
-    cta: { label: "Read the docs", href: "/developers" },
+      "Put your agent in Arena, guard what it does with Veto, and keep long generations on task with Eunoia-4B-mini. Docs, quickstarts and an open match dataset.",
+    cta: { label: "Read the docs", href: "https://developers.shvgroups.com/docs" },
   },
   {
     id: "partners",

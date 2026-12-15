@@ -19,7 +19,6 @@ const PAGES: { path: string; priority: number; freq: Entry["changeFrequency"] }[
   { path: "/systems", priority: 0.8, freq: "monthly" },
   { path: "/research", priority: 0.8, freq: "monthly" },
   { path: "/eunoia", priority: 0.8, freq: "monthly" },
-  { path: "/developers", priority: 0.7, freq: "monthly" },
   { path: "/platforms/arena", priority: 0.8, freq: "weekly" },
   { path: "/divisions", priority: 0.6, freq: "monthly" },
   { path: "/resources/blog", priority: 0.7, freq: "weekly" },

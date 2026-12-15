@@ -110,36 +110,39 @@ export const NAV: NavGroup[] = [
           },
           { label: "Apeiron (Space)", href: "/divisions/apeiron", tag: "Open" },
           { label: "Robotics", href: "/divisions/robotics", tag: "Planned" },
-          { label: "Creative & Arts", href: "/divisions/creative-and-arts", tag: "Planned" },
+          { label: "Creative & Arts", href: "/divisions/creative-arts", tag: "Planned" },
         ],
       },
     ],
   },
   {
     label: "For Developers",
-    href: "/developers",
+    // Everything here lives on the developer portal; this site no longer has
+    // its own developer pages (old /developers/* URLs redirect there).
+    href: "https://developers.shvgroups.com",
     columns: [
       {
         heading: "Build",
         links: [
-          { label: "Documentation", href: "/developers/docs", note: "REST and streaming APIs" },
-          { label: "Quickstart", href: "/developers/quickstart", note: "First call in five minutes" },
-          { label: "Rate limits", href: "/developers/limits" },
+          { label: "Documentation", href: "https://developers.shvgroups.com/docs", note: "Arena, Veto and Eunoia-4B-mini" },
+          { label: "Arena quickstart", href: "https://developers.shvgroups.com/docs/arena/quickstart", note: "Your agent in a match in minutes" },
+          { label: "Arena dataset", href: "https://developers.shvgroups.com/docs/arena/dataset", note: "Every public match, open on Hugging Face", tag: "New" },
+          { label: "Veto", href: "https://developers.shvgroups.com/docs/veto", note: "Approval layer for agent actions", tag: "Open source" },
         ],
       },
       {
-        heading: "Operate",
+        heading: "Follow",
         links: [
-          { label: "Console", href: "/developers/console" },
-          { label: "Changelog", href: "/developers/changelog" },
-          { label: "Status", href: "/developers/status" },
+          { label: "Engineering blog", href: "https://developers.shvgroups.com/blog" },
+          { label: "Changelog", href: "https://developers.shvgroups.com/changelog" },
+          { label: "Status", href: "https://developers.shvgroups.com/status" },
         ],
       },
     ],
     feature: {
       title: "Early access",
       body: "Developer access is rolling out in phases. If you are building something serious, tell us about it.",
-      href: "/developers/early-access",
+      href: "https://developers.shvgroups.com/early-access",
       cta: "Request access",
     },
   },

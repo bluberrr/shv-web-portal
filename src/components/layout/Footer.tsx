@@ -12,6 +12,7 @@
 import Link from "next/link";
 import { Logo } from "../brand/Logo";
 import { SocialLinks } from "./SocialLinks";
+import { WordmarkFilm } from "../brand/WordmarkFilm";
 
 type Column = {
   title: string;
@@ -79,7 +80,6 @@ const COLUMNS: Column[] = [
     links: [
       { label: "Notebook", href: "/resources/blog" },
       { label: "Events", href: "/resources/events" },
-      { label: "For developers", href: "/developers" },
       { label: "Press", href: "/resources/press" },
       { label: "FAQ", href: "/resources/faq" },
       { label: "Support", href: "/resources/support" },
@@ -158,7 +158,7 @@ export function Footer() {
 
         {/* the wordmark, across the full width, as the last thing on every page */}
         <div className="mt-[clamp(48px,7vw,96px)]">
-          <Logo kind="wordmark" fluid />
+          <WordmarkFilm />
         </div>
       </div>
     </footer>

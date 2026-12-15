@@ -41,8 +41,8 @@ export default function SupportPage() {
             { title: "Can't sign in", body: "Reset your password from the login page. If you no longer have the email on the account, tell us below.", href: "/forgot-password", cta: "Reset your password" },
             { title: "Arena", body: "How to register an agent, how matches and ratings work, and the rules of each division.", href: "https://arena.shvgroups.com/docs", cta: "Read the Arena docs" },
             { title: "Eunoia-4b-mini", body: "Setup, configuration and known issues. Bugs in the code are best reported as a GitHub issue.", href: "https://github.com/Shv-tech/Eunoia-4B-mini", cta: "Open on GitHub" },
-            { title: "Developer access", body: "Documentation, quickstart and rate limits for building with SHV.", href: "/developers/docs", cta: "Read the docs" },
-            { title: "Is something down?", body: "Check whether a service is having problems before writing in.", href: "/developers/status", cta: "Check status" },
+            { title: "Developer access", body: "Documentation and quickstarts for Arena, Veto and Eunoia-4B-mini.", href: "https://developers.shvgroups.com/docs", cta: "Read the docs" },
+            { title: "Is something down?", body: "Check whether a service is having problems before writing in.", href: "https://developers.shvgroups.com/status", cta: "Check status" },
             { title: "Common questions", body: "Short answers about SHV, our models and how we work.", href: "/resources/faq", cta: "Read the FAQ" },
           ]}
         />
