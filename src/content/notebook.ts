@@ -80,7 +80,7 @@ export const NOTEBOOK: NotebookPost[] = [
     date: "2026-12-19",
     kind: "Event",
     media: "catalyst",
-    author: "Shaurya Verma",
+    author: "SHV Groups",
     featured: true,
     body: [
       { kind: "p", text: "Today we are announcing Catalyst 2027, an online research hackathon run by SHV Groups from 6 to 21 February 2027. It is free, open to anyone in the world, and asks everyone who enters the same two questions. Where does a person working with an AI system achieve more than either could alone? And how does that person stay meaningfully in control when the system acts?" },

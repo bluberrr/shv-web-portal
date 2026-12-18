@@ -5,13 +5,13 @@
 //
 // Environment. Set these on THIS site's Vercel project (shvgroups.com). The
 // developer site is a separate project, so its variables do not carry over.
-//   RESEND_API_KEY               required. The same key as the developer site
+//   RESEND_API_KEY               required. A key from the same Resend account
+//                                as the developer site (a new key is fine)
 //   RESEND_CATALYST_SEGMENT_ID   optional. A segment named "Catalyst 2027"
-//   MAIL_FROM                    optional. The same value as the developer
-//                                site; Catalyst sends from the same verified
-//                                domain, as "SHV Catalyst <catalyst@...>"
-//   CATALYST_MAIL_FROM           optional. Overrides the sender completely
-//   UNSUBSCRIBE_SECRET           optional. Signs the unsubscribe links
+//   CATALYST_MAIL_FROM           optional. Defaults to
+//                                SHV Catalyst <updates@email.shvgroups.com>
+//   UNSUBSCRIBE_SECRET           optional. Signs the unsubscribe links. Any long
+//                                random string
 //
 // When registration opens, send one broadcast to the "Catalyst 2027" segment
 // from Resend. Everyone who signed up here is in it.
@@ -77,12 +77,9 @@ export async function unsubscribe(email: string) {
 /** Is Resend set up on this deployment? */
 export const configured = () => Boolean(process.env.RESEND_API_KEY);
 
-/** Send from the same verified domain as the developer site. */
+/** Catalyst mail comes from updates@email.shvgroups.com unless overridden. */
 function sender() {
-  if (process.env.CATALYST_MAIL_FROM) return process.env.CATALYST_MAIL_FROM;
-  const shared = process.env.MAIL_FROM || "";
-  const domain = shared.match(/@([^>\s]+)/)?.[1];
-  return `SHV Catalyst <catalyst@${domain || "shvgroups.com"}>`;
+  return process.env.CATALYST_MAIL_FROM || "SHV Catalyst <updates@email.shvgroups.com>";
 }
 
 export async function sendEmail(msg: { to: string; subject: string; html: string; text: string; headers?: Record<string, string> }) {
