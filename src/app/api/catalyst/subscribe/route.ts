@@ -1,7 +1,8 @@
 // POST /api/catalyst/subscribe  { email }  → adds the address to the
-// "Catalyst 2027" segment in Resend and sends one confirmation email.
+// "Catalyst 2027" segment in Resend and sends the welcome email once.
 import { NextResponse } from "next/server";
-import { EMAIL_RE, limited, saveContact, sendEmail, confirmationEmail, unsubscribeUrl } from "../../../../lib/catalyst-mail";
+import { EMAIL_RE, configured, limited, passCode, saveContact, sendEmail, unsubscribeUrl } from "../../../../lib/catalyst-mail";
+import { catalystWelcomeEmail } from "../../../../lib/catalyst-welcome";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,13 +18,18 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "That email address does not look right." }, { status: 400 });
   }
 
+  if (!configured()) {
+    console.error("catalyst: RESEND_API_KEY is not set on this deployment");
+    return NextResponse.json({ error: "We could not add you right now. Please try again shortly, or email contact@shvgroups.com." }, { status: 503 });
+  }
+
   try {
     const r = await saveContact(email);
     if (!r.ok) return NextResponse.json({ error: "We could not add you right now. Please try again later." }, { status: 502 });
-    // confirm new signups only, so signing up twice does not send twice
-    if (r.created) {
+    // welcome people new to Catalyst only, so signing up twice does not send twice
+    if (r.welcome) {
       const unsub = unsubscribeUrl(email);
-      const mail = confirmationEmail(unsub);
+      const mail = catalystWelcomeEmail({ email, passCode: passCode(email), unsubscribeUrl: unsub });
       const sent = await sendEmail({
         to: email,
         ...mail,
@@ -34,6 +40,6 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true });
   } catch (e) {
     console.error(e);
-    return NextResponse.json({ error: "Signups are not open yet. Email contact@shvgroups.com and we will add you." }, { status: 503 });
+    return NextResponse.json({ error: "We could not add you right now. Please try again shortly, or email contact@shvgroups.com." }, { status: 503 });
   }
 }

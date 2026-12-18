@@ -347,8 +347,8 @@ export function Pass({ interactive = false, className = "" }: { interactive?: bo
           {interactive ? (
             state === "done" ? (
               <div className="cx-stamp mt-6" role="status">
-                <p className="text-[18px] font-medium text-white">You are on the list.</p>
-                <p className="mt-1 text-[14px] leading-[1.5] text-white/60">A confirmation is on its way. We will write again the day registration opens.</p>
+                <p className="text-[18px] font-medium text-white">You&apos;re in.</p>
+                <p className="mt-1 text-[14px] leading-[1.5] text-white/60">Your pass is on its way to your inbox. We will write again the day registration opens.</p>
               </div>
             ) : (
               <form onSubmit={submit} className="mt-6" noValidate>
