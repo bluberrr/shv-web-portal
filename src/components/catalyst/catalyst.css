@@ -1,0 +1,207 @@
+/* src/components/catalyst/catalyst.css
+   Styles for the Catalyst page only, all scoped under .cx. Motion is
+   transform and opacity, nothing that triggers layout, and every animation
+   is switched off under prefers-reduced-motion. */
+
+.cx { --ease: cubic-bezier(.2, .7, .2, 1); interpolate-size: allow-keywords; background: #000; }
+
+/* fade up on reveal. Hidden only once the script is running, so the page is
+   fully readable without JavaScript. */
+.cx[data-ready] [data-reveal]:not(.is-in) { opacity: 0; transform: translate3d(0, 22px, 0); }
+.cx [data-reveal] { transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0ms); }
+
+/* bars that grow from the left once their row is revealed */
+.cx .grow { transform: scaleX(0); transform-origin: left center; transition: transform 1.2s var(--ease) var(--d, 0ms); }
+.cx .is-in .grow, .cx .grow.is-in { transform: scaleX(1); }
+.cx .cx-pop { transform: translate(-50%, -50%) scale(0); transition: transform .7s cubic-bezier(.3, 1.5, .5, 1) var(--d, 0ms); }
+.cx .is-in .cx-pop { transform: translate(-50%, -50%) scale(1); }
+
+/* the repository tree types itself in, row by row */
+.cx .cx-tree-row { opacity: 0; transform: translate3d(-8px, 0, 0); transition: opacity .7s var(--ease) var(--d), transform .7s var(--ease) var(--d); }
+.cx .is-in .cx-tree-row { opacity: 1; transform: none; }
+
+/* hero entrance */
+.cx-rise { animation: cx-rise 1.2s var(--ease, cubic-bezier(.2, .7, .2, 1)) both; animation-delay: var(--d, 0ms); }
+@keyframes cx-rise { from { opacity: 0; transform: translate3d(0, 26px, 0); } to { opacity: 1; transform: none; } }
+.cx-fade { animation: cx-fade 1.4s ease both; animation-delay: var(--d, 0ms); }
+@keyframes cx-fade { from { opacity: 0; } to { opacity: 1; } }
+.cx-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: cx-draw 2s cubic-bezier(.65, 0, .25, 1) forwards; animation-delay: var(--d, 0ms); }
+@keyframes cx-draw { to { stroke-dashoffset: 0; } }
+.cx-axis { font-size: 15px; fill: rgba(255, 255, 255, .42); letter-spacing: .01em; }
+.cx-axis-hi { fill: #c9c0ff; }
+
+/* the faint lab-notebook grid behind the hero and the signup */
+.cx-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+          mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 20%, transparent 75%);
+}
+
+/* buttons */
+.cx-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border-radius: 999px; font-size: 15.5px; font-weight: 500; transition: background-color .25s ease, color .25s ease, border-color .25s ease, transform .25s var(--ease, ease); white-space: nowrap; }
+.cx-btn:active { transform: scale(.98); }
+.cx-btn-solid { background: #fff; color: #000; }
+.cx-btn-solid:hover { background: #e7e5ff; }
+.cx-btn-ghost { border: 1px solid rgba(255, 255, 255, .2); color: #fff; }
+.cx-btn-ghost:hover { border-color: rgba(255, 255, 255, .5); }
+
+/* accordions: native <details>, with an animated open where the browser
+   supports it, and an instant one where it does not */
+.cx-details::details-content { block-size: 0; overflow: clip; transition: block-size .45s var(--ease), content-visibility .45s allow-discrete; }
+.cx-details[open]::details-content { block-size: auto; }
+.cx-details summary::-webkit-details-marker { display: none; }
+.cx-plus { position: relative; width: 14px; height: 14px; flex-shrink: 0; }
+.cx-plus::before, .cx-plus::after { content: ""; position: absolute; left: 0; top: 50%; width: 14px; height: 1.5px; background: rgba(255, 255, 255, .6); transition: transform .35s var(--ease, ease); }
+.cx-plus::after { transform: rotate(90deg); }
+.cx-details[open] .cx-plus::after { transform: rotate(0deg); }
+.cx-details summary:hover .cx-plus::before, .cx-details summary:hover .cx-plus::after { background: #fff; }
+
+.cx-pulse { animation: cx-pulse 2.4s ease-in-out infinite; }
+@keyframes cx-pulse { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+.cx-done { animation: cx-rise .8s var(--ease, ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cx[data-ready] [data-reveal]:not(.is-in) { opacity: 1; transform: none; }
+  .cx [data-reveal], .cx .grow, .cx .cx-pop, .cx .cx-tree-row { transition: none !important; }
+  .cx .grow { transform: none; }
+  .cx .cx-pop { transform: translate(-50%, -50%); }
+  .cx .cx-tree-row { opacity: 1; transform: none; }
+  .cx-rise, .cx-fade, .cx-done, .cx-pulse { animation: none; }
+  .cx-draw { animation: none; stroke-dashoffset: 0; }
+  .cx-details::details-content { transition: none; }
+}
+
+/* ------------------------------------------------------------ photographs */
+/* one grade for every photo, so they read as one set: a touch less colour,
+   a touch more depth, sitting into the black */
+.cx-grade { filter: saturate(.86) contrast(1.05) brightness(.9); }
+.cx-dusk { filter: saturate(.8) brightness(.62) contrast(1.08) hue-rotate(-22deg); }
+
+/* a photo that opens from a narrow window, then settles */
+.cx-plate { clip-path: inset(9% 7% 9% 7% round 28px); transition: clip-path 1.5s var(--ease); }
+.cx-plate.is-in { clip-path: inset(0 0 0 0 round 28px); }
+.cx-plate .cx-plate-img { transform: scale(1.14); transition: transform 2s var(--ease); }
+.cx-plate.is-in .cx-plate-img { transform: scale(1); }
+
+/* "2027", filled with the scales of a butterfly wing */
+.cx-fill { color: transparent; background-size: cover; background-position: 50% 45%; -webkit-background-clip: text; background-clip: text; filter: saturate(1.15) brightness(1.15); }
+
+.cx-scrollcue { transform-origin: top; animation: cx-cue 2.4s ease-in-out infinite; }
+@keyframes cx-cue { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* the energy diagram draws when its section arrives, not at page load */
+.cx[data-ready] [data-reveal]:not(.is-in) .cx-draw,
+.cx[data-ready] [data-reveal]:not(.is-in) .cx-fade { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cx-plate, .cx-plate.is-in { clip-path: inset(0 0 0 0 round 28px); transition: none; }
+  .cx-plate .cx-plate-img { transform: none; transition: none; }
+  .cx-scrollcue { animation: none; }
+}
+
+/* ------------------------------------------------------------------- hero */
+.cx-glow { background: radial-gradient(60% 55% at 50% 48%, rgba(68, 54, 232, .16), transparent 70%); }
+.cx-hero { --p: 0; }
+/* each piece arrives from the centre, then scatters outward as the hero leaves */
+.cx-piece {
+  rotate: var(--rot, 0deg);
+  translate: calc(var(--dx) * var(--p) * 26vw) calc(var(--dy) * var(--p) * 30vh);
+  scale: calc(1 + var(--p) * .1);
+  animation: cx-arrive 1.6s var(--ease) both;
+  animation-delay: var(--d, 0ms);
+}
+@keyframes cx-arrive {
+  from { opacity: 0; transform: translate(calc(var(--dx) * -5vw), calc(var(--dy) * -6vh)) scale(.9); }
+  to { opacity: 1; transform: none; }
+}
+.cx-hero-copy { opacity: clamp(0, calc(1 - var(--p) * 1.7), 1); translate: 0 calc(var(--p) * -6vh); }
+
+/* ------------------------------------------------- theme: the window scene */
+.cx-theme {
+  --p: 0;
+  --e: clamp(0, calc(var(--p) * 2.8), 1);               /* the window opening */
+  --w: clamp(0, calc((var(--p) - .36) * 2.5), 1);       /* words lighting up */
+  --q: clamp(0, calc((var(--p) - .8) * 6), 1);          /* questions arriving */
+}
+.cx-window { clip-path: inset(calc((1 - var(--e)) * 31%) calc((1 - var(--e)) * 37%) round calc((1 - var(--e)) * 22px)); }
+.cx-window-img { transform: scale(calc(1.3 - .3 * var(--e))); }
+.cx-window-shade { background: linear-gradient(180deg, rgba(0,0,0,.72), rgba(0,0,0,.5) 50%, rgba(0,0,0,.78)); opacity: calc(var(--e) * 1); }
+.cx-window-blocks { opacity: clamp(0, calc(1 - var(--e) * 1.15), 1); scale: calc(1.3 - .3 * var(--e)); }
+.cx-window-cap { opacity: clamp(0, calc(1 - var(--e) * 3), 1); }
+.cx-theme-label { opacity: var(--w); }
+.cx-word { opacity: clamp(calc((var(--e) - .9) * 1.2), calc(var(--w) * 22 - var(--i)), 1); }
+.cx-word-dim { color: rgba(255, 255, 255, .55); }
+.cx-questions { opacity: var(--q); translate: 0 calc((1 - var(--q)) * 28px); }
+
+/* --------------------------------------------------------- tracks: the rail */
+[data-rail] { will-change: transform; }
+.cx-step { color: rgba(255, 255, 255, .35); transition: color .4s ease; }
+.cx-step-dot { width: 22px; height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .2); transition: width .5s var(--ease), background .4s ease; }
+[data-step="0"] .cx-step[data-i="0"], [data-step="1"] .cx-step[data-i="1"], [data-step="2"] .cx-step[data-i="2"], [data-step="3"] .cx-step[data-i="3"] { color: #fff; }
+[data-step="0"] .cx-step[data-i="0"] .cx-step-dot, [data-step="1"] .cx-step[data-i="1"] .cx-step-dot, [data-step="2"] .cx-step[data-i="2"] .cx-step-dot, [data-step="3"] .cx-step[data-i="3"] .cx-step-dot { width: 40px; background: #fff; }
+
+/* --------------------------------------------------------------- the pass */
+.cx-pass-wrap { perspective: 1400px; --mx: 0; --my: 0; }
+.cx-pass {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 220px; overflow: hidden; border-radius: 26px;
+  background: linear-gradient(140deg, #17154a 0%, #0c0b1c 42%, #0a0a10 70%, #0a1626 100%);
+  border: 1px solid rgba(255, 255, 255, .13);
+  box-shadow: 0 50px 100px -40px rgba(68, 54, 232, .55), inset 0 1px 0 rgba(255, 255, 255, .08);
+  transform: rotateX(calc(var(--my) * -4deg)) rotateY(calc(var(--mx) * 6deg));
+  transition: transform .7s var(--ease);
+}
+.cx-pass-sheen {
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(112deg, transparent 32%, rgba(155, 140, 255, .14) 45%, rgba(42, 167, 255, .12) 53%, transparent 66%);
+  background-size: 260% 100%; background-position: calc(50% - var(--mx) * 45%) 0; transition: background-position .7s var(--ease);
+}
+.cx-pass-main { position: relative; padding: clamp(22px, 2.6vw, 34px); }
+.cx-pass-stub { position: relative; display: flex; flex-direction: column; padding: clamp(20px, 2.2vw, 28px); border-left: 1.5px dashed rgba(255, 255, 255, .18); }
+.cx-pass-stub::before, .cx-pass-stub::after { content: ""; position: absolute; left: -12px; width: 22px; height: 22px; border-radius: 50%; background: #000; border: 1px solid rgba(255, 255, 255, .13); }
+.cx-pass-stub::before { top: -12px; }
+.cx-pass-stub::after { bottom: -12px; }
+.cx-stamp { animation: cx-rise .8s var(--ease) both; }
+@media (max-width: 640px) {
+  .cx-pass { grid-template-columns: minmax(0, 1fr); }
+  .cx-pass-stub { border-left: 0; border-top: 1.5px dashed rgba(255, 255, 255, .18); }
+  .cx-pass-stub::before, .cx-pass-stub::after { top: -12px; bottom: auto; }
+  .cx-pass-stub::before { left: -12px; }
+  .cx-pass-stub::after { left: auto; right: -12px; }
+}
+
+/* -------------------------------------------- reduced motion: still scenes */
+@media (prefers-reduced-motion: reduce) {
+  .cx-piece { animation: none; translate: none; scale: none; }
+  .cx-hero-copy { opacity: 1; translate: none; }
+  .cx-pass { transform: none; }
+}
+.cx[data-still] .cx-theme { height: auto; }
+.cx[data-still] .cx-theme > div { position: relative; height: auto; min-height: 100svh; padding: 120px 0; }
+.cx[data-still] .cx-rail-scene { height: auto; }
+.cx[data-still] .cx-rail-scene > div { position: relative; height: auto; }
+.cx[data-still] [data-rail] { flex-direction: column; width: auto; }
+.cx[data-still] [data-rail] > article { width: auto; height: auto; }
+
+/* --------------------------------------------- hero: the pixel field scene */
+.cx-hero3 { --p: 0; }
+.cx-hero3-shade { background: linear-gradient(90deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.45) 38%, transparent 62%), linear-gradient(0deg, rgba(0,0,0,.7), transparent 40%); }
+.cx-hero3-copy { opacity: clamp(0, calc(1 - var(--p) * 2.4), 1); translate: 0 calc(var(--p) * -10vh); }
+@media (max-width: 1023px) {
+  .cx-hero3-shade { background: linear-gradient(0deg, #000 30%, rgba(0,0,0,.6) 55%, transparent 75%); }
+}
+.cx[data-still] .cx-hero3 { height: 100svh; }
+
+/* the same cell grid laid over photographs elsewhere on the page, so they
+   read as one set: an LED-panel texture, fine enough to keep the picture */
+.cx-px { position: relative; }
+.cx-px::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background-image: linear-gradient(rgba(0, 0, 0, .5) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 0, 0, .5) 1px, transparent 1px);
+  background-size: 5px 5px;
+}
+/* a low-resolution copy of a photo, shown as hard pixels */
+.cx-blocky { image-rendering: pixelated; }
