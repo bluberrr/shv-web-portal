@@ -184,6 +184,7 @@ export const NAV: NavGroup[] = [
         heading: "Events & help",
         links: [
           { label: "Events", href: "/resources/events" },
+          { label: "Catalyst 2027", href: "/catalyst", note: "Online research hackathon, 6 to 21 Feb", tag: "New" },
           { label: "Lokaksema 2026", href: "https://lokaksema.shvgroups.com", note: "Global AI Wellbeing Summit" },
           { label: "Support", href: "/resources/support" },
         ],

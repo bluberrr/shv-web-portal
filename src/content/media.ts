@@ -47,6 +47,7 @@ export type MediaAsset = {
 };
 
 export const MEDIA = {
+  catalyst: { alt: "SHV Catalyst 2027, an online research hackathon", src: "/catalyst/og.jpg", seed: 3 },
   /* ---------------------------------------------------------- models */
   // Live ASCII mark (SHV logo forms, dissolves, becomes Omega), drawn in
   // code. Same animation as the Omega launch page. To go back to the video:

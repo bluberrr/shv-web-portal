@@ -74,6 +74,108 @@ export type NotebookPost = {
 
 export const NOTEBOOK: NotebookPost[] = [
   {
+    slug: "catalyst-2027",
+    title: "Catalyst 2027: research on what people and AI can do together",
+    dek: "A two-week online research hackathon, 6 to 21 February 2027. Free, open to anyone, and judged on the question asked, the fairness of the test and the honesty of the result.",
+    date: "2026-12-19",
+    kind: "Event",
+    media: "catalyst",
+    author: "Shaurya Verma",
+    featured: true,
+    body: [
+      { kind: "p", text: "Today we are announcing Catalyst 2027, an online research hackathon run by SHV Groups from 6 to 21 February 2027. It is free, open to anyone in the world, and asks everyone who enters the same two questions. Where does a person working with an AI system achieve more than either could alone? And how does that person stay meaningfully in control when the system acts?" },
+      { kind: "p", text: "Teams of one to four people will spend two weeks designing an experiment, running it and writing up what they found. We will judge the question they asked, the fairness of their test and the honesty of their report. We will not judge how polished their demo looks." },
+      { kind: "stats", items: [{ value: "2 weeks", label: "Research period" }, { value: "4", label: "Tracks" }, { value: "1 to 4", label: "People per team" }, { value: "Free", label: "Entry, from anywhere" }], note: "Online, 6 to 21 February 2027. All times are Indian Standard Time." },
+
+      { kind: "h", text: "Why we are running it" },
+      { kind: "p", text: "SHV Groups exists to build safe general intelligence that works alongside people, as a catalyst for what they do rather than a replacement for them. That is a claim about the world, and claims about the world need evidence." },
+      { kind: "p", text: "The evidence is thin. The field measures, in great detail, what models can do on their own. It measures far less about what happens when a model and a person work on the same problem. In one of the few large controlled studies, 758 consultants were given realistic tasks with and without GPT-4. With it, their work was rated about 40% higher in quality on tasks within the model's reach, and they were 19 percentage points less likely to reach a correct answer on a task just outside it [1]. The same tool made the same people better and worse, depending on a boundary nobody could see in advance." },
+      { kind: "p", text: "Agents raise the stakes. Systems now run code, send messages and change files on our behalf. Most oversight today is all or nothing: a person approves every step, or approves none. Between those two there is very little measured evidence of what works." },
+      { kind: "p", text: "These are empirical questions. They will be settled by experiments, not by opinion, and there are far more of them than any single lab can run. So we are opening them up." },
+
+      { kind: "h", text: "Why the name" },
+      { kind: "p", text: "In chemistry, a catalyst does not do the reaction for you. It lowers the barrier, so that a reaction which would have stalled goes ahead, and it comes out of the reaction unchanged. The reactants do the work." },
+      { kind: "image", src: "/catalyst/email-figure.jpg", alt: "Two effort curves over the progress of a piece of work. The grey curve, labelled barrier, alone, rises high. The violet curve, labelled with a catalyst, rises much less and ends at the same place.", width: 1200, height: 326, caption: "A catalyst lowers the barrier. It does not change where the work starts or where it ends." },
+      { kind: "p", text: "That is the relationship we want between people and AI systems, and it is the standard every Catalyst project is held to. The system lowers the cost of hard work. The person still decides what the work is." },
+
+      { kind: "h", text: "A research hackathon" },
+      { kind: "p", text: "Most hackathons reward what can be shown at the end of a weekend. That favours demos, and a demo is the wrong unit for the questions above. A system that looks impressive in a three-minute video tells you almost nothing about whether it helps people, or how often it fails them." },
+      { kind: "p", text: "Catalyst rewards what a good paper rewards:" },
+      { kind: "list", items: [
+        "A clear question, specific and not already answered.",
+        "A fair test, with baselines and enough samples to support the claims.",
+        "Results that match the data, failures included.",
+        "A repository that lets someone else rerun the work and get the same numbers.",
+      ] },
+      { kind: "p", text: "Two decisions follow from this. First, a carefully tested negative result scores as highly as a positive one, and has an award of its own. Knowing that an idea does not work, and why, is a result. Second, we check. The twenty highest-scoring submissions are rerun from their repositories before any finalist is chosen." },
+
+      { kind: "h", text: "The four tracks" },
+      { kind: "p", text: "Every project sits in one of four tracks. Each starts from a question." },
+      { kind: "h3", text: "A. Oversight and control of agents" },
+      { kind: "p", text: "How can people approve, steer, interrupt and audit autonomous agents without losing most of their usefulness? In 1983 the engineer Lisanne Bainbridge described the “ironies of automation”: the more a system is automated, the more depends on the person supervising it, and the less practice that person gets [2]. Aviation has spent decades working on that problem. Agents have only just met it. Strong entries measure the trade-off between safety and task success on a defined set of tasks, and state what it costs the human." },
+      { kind: "h3", text: "B. Human and AI teaming" },
+      { kind: "p", text: "On which tasks does a person working with an AI system outperform both the person and the system alone, and why? In 2005 an open “freestyle” chess tournament was won not by a grandmaster or a supercomputer, but by two amateur players running three ordinary computers, who had learned how to direct them [3]. The question is when that kind of partnership appears in other work, and when it turns into over-reliance. Strong entries compare a person alone, a model alone and the two together, and explain the study's design and its limits." },
+      { kind: "h3", text: "C. Evaluations and harnesses" },
+      { kind: "p", text: "Which important capabilities are poorly measured today, and how can they be measured reliably? Benchmarks shape what the field builds, and many of the capabilities that matter for working alongside people, such as long-horizon planning and reliable tool use, have weak or saturated benchmarks. Strong entries separate models meaningfully, resist shortcuts, document how their data was made, and can be rerun by anyone from the repository alone." },
+      { kind: "h3", text: "D. Open research" },
+      { kind: "p", text: "Any rigorous project within the theme that does not fit the other three, held to the same standard. Directions we would like to see include interpretability methods that help people understand a model's decisions, small models that people can run on their own hardware, and alignment methods centred on the people who use a system." },
+
+      { kind: "h", text: "What a team submits" },
+      { kind: "p", text: "Every submission is a public repository containing:" },
+      { kind: "list", items: [
+        "report.pdf: a technical report of two to four pages, on the Catalyst template.",
+        "eval/: an evaluation that someone else can rerun.",
+        "README.md: the exact commands to rerun it.",
+        "DISCLOSURE.md: every model, dataset and API used, and how AI assistants were used.",
+        "An open-source licence of the team's choosing.",
+        "Optionally, a video of up to three minutes.",
+      ] },
+      { kind: "p", text: "Teams may use any model, dataset or tool they have the right to use, open or commercial. They may use AI assistants for code and for writing, as long as they say how. The work belongs to the team." },
+
+      { kind: "h", text: "How it is judged" },
+      { kind: "p", text: "Every submission is scored against a fixed rubric. It is published before registration closes and does not change after that." },
+      { kind: "table", head: ["Criterion", "Weight", "What it asks"], rows: [
+        ["Research question", "20", "A clear, specific question that is not already answered, placed against existing work"],
+        ["Rigour of method", "25", "A fair test, with baselines, controls and enough samples to support the claims"],
+        ["Evidence and results", "20", "Results reported with their uncertainty, failures included, conclusions that match the data"],
+        ["Reproducibility", "15", "A judge can rerun the evaluation from the repository and get the reported numbers"],
+        ["Relevance to the theme", "10", "The work shows how AI can extend what people do, or keep people in control"],
+        ["Clarity of the report", "10", "Short, precise and easy to follow, with its limits stated"],
+      ], caption: "The Catalyst 2027 rubric, out of 100." },
+      { kind: "p", text: "Two reviewers score each submission independently, and a third is brought in wherever their totals differ by more than 20 points. The top twenty are reproduced. Eight to twelve finalists present live on 6 March, and results are announced on 8 March with the reasons for each award. Judges declare any link to a team before scoring and do not score that team. Mentors do not review teams they advised." },
+
+      { kind: "h", text: "What becomes public" },
+      { kind: "p", text: "Catalyst is meant to leave something behind. Every repository and report stays public under the licence its authors choose. The rubric, the finalists, the winners and the reasons for each award are published. The strongest reports will be collected in the Catalyst 2027 compendium, with their authors credited, and benchmarks built in Track C will be released as public resources with their authors' agreement." },
+      { kind: "p", text: "Some things stay private: participants' contact details, individual reviewers' scores and notes, and any personal data collected in Track B studies." },
+
+      { kind: "h", text: "What has not been announced" },
+      { kind: "p", text: "We are speaking with organisations about compute, mentoring and prizes for the first edition. We will not name partners, judges or mentors, or state prize amounts, until each one is confirmed in writing. When they are, they will be listed on the Catalyst page and sent to everyone on the updates list. Every valid submission receives a certificate from SHV Groups either way." },
+
+      { kind: "h", text: "Dates" },
+      { kind: "table", head: ["Date", "What happens"], rows: [
+        ["11 January", "Registration opens"],
+        ["4 February, 23:59", "Registration closes"],
+        ["6 February", "Live kickoff and track briefings. The research period begins"],
+        ["13 February", "Optional mid-point check-in with mentors"],
+        ["21 February, 23:59", "Submissions close"],
+        ["22 February to 1 March", "First-round judging of every submission"],
+        ["6 March", "Live finalist presentations"],
+        ["8 March", "Results announced"],
+        ["31 March", "Compendium of the strongest reports published"],
+      ], caption: "All dates 2027, Indian Standard Time." },
+
+      { kind: "h", text: "Who it is for" },
+      { kind: "p", text: "Anyone, anywhere, aged 18 or over or with written consent from a parent or guardian. No research experience is required. Students, engineers, independent researchers and people who have never written a paper are all welcome. What we ask for is a clear question and a willingness to test it fairly. Mentors will help with both." },
+      { kind: "p", text: "Registration opens on 11 January 2027. Until then, the Catalyst page has the tracks, the rules and the rubric in full." },
+      { kind: "cta", title: "Catalyst 2027", body: "6 to 21 February 2027. Online and free. Leave your email and we will write to you the day registration opens.", href: "/catalyst", label: "Read the brief" },
+      { kind: "refs", items: [
+        { text: "Dell'Acqua, F. et al. (2026). Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality. Organization Science. First circulated as Harvard Business School Working Paper 24-013, 2023.", href: "https://doi.org/10.1287/orsc.2025.21838" },
+        { text: "Bainbridge, L. (1983). Ironies of automation. Automatica, 19(6), 775-779." },
+        { text: "Kasparov, G. (2010). The Chess Master and the Computer. The New York Review of Books.", href: "https://www.nybooks.com/articles/2010/02/11/the-chess-master-and-the-computer/" },
+      ] },
+    ],
+  },
+  {
     slug: "a-kingdom-of-science",
     title: "A kingdom of science",
     dek: "Two million years to make a spark. We are only getting started. Why we build, from our founder.",
