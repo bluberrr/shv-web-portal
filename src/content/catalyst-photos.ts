@@ -15,6 +15,11 @@ export const PHOTOS = {
   hack39: { key: "1637073849667-91120a924221", w: 1600, h: 1067, alt: "Two developers reading code together", by: "Flipsnack" },
   murm0: { key: "1516434233442-0c69c369b66d", w: 1600, h: 1067, alt: "A murmuration of starlings, thousands of birds moving as one over a reed bed at dusk", by: "James Wainscoat" },
   scope40: { key: "1717228359912-e2f6401df18f", w: 1600, h: 2400, alt: "A telescope on a tripod in a field under the Milky Way", by: "Akbar Nemati" },
+  // the partners page
+  cables: { key: "1558494949-ef010cbdcc31", w: 1600, h: 2400, alt: "Network cables patched into a server rack", by: "Taylor Vick" },
+  chalk: { key: "1758685848697-b5fb55f87407", w: 1600, h: 1067, alt: "A hand writing mathematical formulas on a blackboard in chalk", by: "Vitaly Gariev" },
+  shelves: { key: "1577035474912-ea9375d9318d", w: 1600, h: 1067, alt: "Books on shelves in low light", by: "Francesco Ungaro" },
+  hall: { key: "1678653021053-33dae7ea8fda", w: 1600, h: 1067, alt: "A large auditorium with rows of empty seats", by: "Andreas Burau" },
 } satisfies Record<string, Photo>;
 
 export type PhotoName = keyof typeof PHOTOS;

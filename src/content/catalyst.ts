@@ -12,6 +12,14 @@
 export const REGISTER_URL: string | null = null;
 export const CONTACT = "contact@shvgroups.com";
 
+/** Adds the research period to Google Calendar. */
+export const CALENDAR_URL =
+  "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+  "&text=" + encodeURIComponent("SHV Catalyst 2027") +
+  "&dates=20270206/20270222" +
+  "&details=" + encodeURIComponent("Online research hackathon by SHV Groups, 6 to 21 February 2027 (IST). Submissions close 21 February, 23:59 IST.\nhttps://www.shvgroups.com/catalyst") +
+  "&location=" + encodeURIComponent("Online");
+
 export const DATES = {
   registrationOpens: "2027-01-11T00:00:00+05:30",
   registrationCloses: "2027-02-04T23:59:00+05:30",

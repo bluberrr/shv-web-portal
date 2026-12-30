@@ -4,9 +4,12 @@
 // in CatalystClient.tsx; the styles in catalyst.css. The page is dark by
 // design and does not rely on the site's theme mapping.
 import "./catalyst.css";
-import { RevealRoot, HeroFigure, Countdown, PrimaryAction, Pass, UnsubscribedNote, PixelField } from "./CatalystClient";
+import { RevealRoot, HeroFigure, Countdown, PrimaryAction, Pass, UnsubscribedNote, PixelField, Dock } from "./CatalystClient";
+import { WayCard } from "./PartnersPage";
+import { WAYS } from "../../content/catalyst-partners";
 import {
   CONTACT,
+  CALENDAR_URL,
   QUESTIONS,
   STANDARDS,
   TRACKS,
@@ -103,6 +106,23 @@ function Hero() {
       <div className="sticky top-0 h-[100svh] overflow-hidden">
         <PixelField src="/catalyst/hands-source.webp" readout="cx-cells" />
         <div className="cx-hero3-shade pointer-events-none absolute inset-0" aria-hidden />
+
+        <a
+          href="/catalyst/partners"
+          className="cx-hero3-copy cx-rise group absolute inset-x-0 top-0 z-10 block border-b border-white/[0.08] bg-black/45 backdrop-blur-md"
+          style={d(500)}
+        >
+          <span className={`${WRAP} flex items-center justify-between gap-4 py-3 text-[13.5px]`}>
+            <span className="min-w-0 truncate text-white/65">
+              <span className="mr-2 inline-block h-1.5 w-1.5 translate-y-[-1px] rounded-full bg-[#9b8cff]" aria-hidden />
+              <span className="sm:hidden">For organisations</span>
+              <span className="hidden sm:inline">For organisations: support the first edition with compute, models, mentors or awards.</span>
+            </span>
+            <span className="shrink-0 font-medium text-white">
+              Partner with us <span className="cx-way-arrow inline-block transition-transform group-hover:translate-x-1" aria-hidden>→</span>
+            </span>
+          </span>
+        </a>
 
         <div className={`${WRAP} cx-hero3-copy relative flex h-full flex-col justify-end pb-[clamp(40px,9vh,110px)]`}>
           <div className="max-w-[660px]">
@@ -268,6 +288,9 @@ function Why() {
             <p data-reveal style={d(180)} className="mt-5 text-[17px] leading-[1.62] text-white/60">
               A well-designed two-week study can add to that evidence, and we would rather it were built in the open by many teams than inside one lab. Everything Catalyst produces stays public, under licences the authors choose.
             </p>
+            <a data-reveal style={d(240)} href="/resources/blog/catalyst-2027" className="mt-8 inline-flex items-center gap-2 text-[15.5px] text-white hover:underline">
+              Read the announcement <span aria-hidden>→</span>
+            </a>
           </div>
         </div>
       </div>
@@ -569,6 +592,13 @@ function Announced() {
           <p data-reveal style={d(120)} className="mx-auto mt-6 max-w-[50ch] text-[17px] leading-[1.62] text-white/55">
             No one is named here until they have confirmed in writing. Each will be announced on this page and to everyone on the updates list.
           </p>
+          <p data-reveal style={d(180)} className="mt-4 text-[15px] text-white/55">
+            Researchers who would like to mentor or review can{" "}
+            <a href="/catalyst/partners#enquire" className="text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">
+              write to us here
+            </a>
+            .
+          </p>
         </div>
         <div className="mx-auto mt-14 grid max-w-[1080px] gap-px overflow-hidden rounded-[24px] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-4">
           {TBA.map((t, i) => (
@@ -587,10 +617,43 @@ function Announced() {
   );
 }
 
+/* ------------------------------------------------------------ partner with us */
+// Three of the six ways, printed as dithered plates, with the way through to
+// the partners page.
+function Partner() {
+  const pick = ["compute", "mentors", "awards"].map((id) => WAYS.findIndex((w) => w.id === id));
+  return (
+    <section id="partner" className="relative scroll-mt-16 overflow-hidden border-t border-white/[0.06] bg-[#06060a] py-[clamp(96px,12vw,170px)]">
+      <div className={WRAP}>
+        <div className="grid gap-[clamp(40px,6vw,96px)] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-end">
+          <div>
+            <Label>Partner with us</Label>
+            <Title>Support the first edition.</Title>
+            <p data-reveal style={d(120)} className="mt-6 max-w-[42ch] text-[17px] leading-[1.62] text-white/55">
+              Compute, model access, mentors, awards, datasets and reach. Partners are recognised for what they make possible, and the judging stays independent.
+            </p>
+            <div data-reveal style={d(180)} className="mt-8 flex flex-wrap gap-3">
+              <a href="/catalyst/partners" className="cx-btn cx-btn-solid">Ways to partner</a>
+              <a href="/catalyst/partners#enquire" className="cx-btn cx-btn-ghost">Start a conversation</a>
+            </div>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {pick.map((i, k) => (
+              <div key={WAYS[i].id} data-reveal style={d(k * 100)}>
+                <WayCard w={WAYS[i]} n={i + 1} compact href={`/catalyst/partners#way-${WAYS[i].id}`} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ---------------------------------------------- eligibility, rules, public */
 function Rules() {
   return (
-    <section id="rules" className="scroll-mt-20 bg-black pb-[clamp(96px,12vw,170px)]">
+    <section id="rules" className="scroll-mt-20 bg-black py-[clamp(96px,12vw,170px)]">
       <div className={WRAP}>
         <div className="grid gap-[clamp(48px,6vw,96px)] lg:grid-cols-2">
           <div id="eligibility">
@@ -704,6 +767,14 @@ function Updates() {
             <div data-reveal style={d(120)} className="mt-10 text-white">
               <Countdown big />
             </div>
+            <div data-reveal style={d(180)} className="mt-9 flex flex-wrap gap-x-7 gap-y-3 text-[15px]">
+              <a href={CALENDAR_URL} target="_blank" rel="noopener" className="text-white hover:underline">
+                Add 6 to 21 February to your calendar <span aria-hidden>→</span>
+              </a>
+              <a href="/catalyst/partners" className="text-white/60 hover:text-white">
+                Partner with Catalyst <span aria-hidden>→</span>
+              </a>
+            </div>
           </div>
           <div data-reveal style={d(160)}>
             <Pass interactive />
@@ -725,8 +796,8 @@ function Contact() {
         </div>
         <div data-reveal style={d(80)}>
           <p className="text-white/45">Partnership enquiries</p>
-          <a href={`mailto:${CONTACT}?subject=Catalyst%20partnership`} className="mt-1.5 inline-block text-white hover:underline">
-            {CONTACT}, subject “Catalyst partnership”
+          <a href="/catalyst/partners" className="mt-1.5 inline-block text-white hover:underline">
+            Partner with Catalyst 2027 →
           </a>
         </div>
         <div data-reveal style={d(160)}>
@@ -764,11 +835,13 @@ export function CatalystPage() {
       <Judging />
       <Awards />
       <Announced />
+      <Partner />
       <Rules />
       <Faq />
       <Updates />
       <Contact />
       <UnsubscribedNote />
+      <Dock />
     </RevealRoot>
   );
 }

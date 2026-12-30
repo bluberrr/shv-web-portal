@@ -64,3 +64,16 @@ Until the key is set, the form tells visitors to email contact@shvgroups.com ins
 - **When registration has a link:** set `REGISTER_URL`. From 11 January, the hero button changes from "Stay updated" to "Register" on its own.
 - **When partners, judges, mentors or prizes are confirmed in writing:** edit `TBA` and `AWARDS`.
 - **If a date moves:** edit `DATES` and `TIMELINE`. The countdown follows `DATES`.
+
+
+## Partners page (/catalyst/partners)
+
+The enquiry form posts to `/api/catalyst/partner`. It emails the enquiry to the Catalyst team, with reply-to set to the person who wrote in, and sends them a short acknowledgement. Nobody is added to a mailing list.
+
+Optional environment variable on the shvgroups.com Vercel project:
+
+| Name | Value |
+|---|---|
+| `CATALYST_PARTNER_TO` | where enquiries go. Defaults to `contact@shvgroups.com` |
+
+It uses the same `RESEND_API_KEY` as the signup. Copy for the page lives in `src/content/catalyst-partners.ts`.

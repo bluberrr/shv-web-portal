@@ -82,14 +82,14 @@ function sender() {
   return process.env.CATALYST_MAIL_FROM || "SHV Catalyst <updates@email.shvgroups.com>";
 }
 
-export async function sendEmail(msg: { to: string; subject: string; html: string; text: string; headers?: Record<string, string> }) {
+export async function sendEmail(msg: { to: string; subject: string; html: string; text: string; headers?: Record<string, string>; replyTo?: string }) {
   return call("/emails", {
     from: sender(),
     to: msg.to,
     subject: msg.subject,
     html: msg.html,
     text: msg.text,
-    reply_to: "contact@shvgroups.com",
+    reply_to: msg.replyTo || "contact@shvgroups.com",
     headers: msg.headers,
   });
 }

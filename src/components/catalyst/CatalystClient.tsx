@@ -352,7 +352,7 @@ export function Pass({ interactive = false, className = "" }: { interactive?: bo
               </div>
             ) : (
               <form onSubmit={submit} className="mt-6" noValidate>
-                <label htmlFor="cx-email" className="text-[12px] text-white/50">
+                <label htmlFor="cx-email" className="block text-[12px] leading-[1.5] text-white/50">
                   Email, for the day registration opens
                 </label>
                 <div className="mt-2 flex flex-col gap-2.5 sm:flex-row">
@@ -364,10 +364,10 @@ export function Pass({ interactive = false, className = "" }: { interactive?: bo
                     autoComplete="email"
                     inputMode="email"
                     placeholder="you@example.com"
-                    className="h-[50px] min-w-0 flex-1 rounded-full border border-white/15 bg-black/40 px-5 text-[16px] text-white outline-none transition-colors placeholder:text-white/30 focus:border-white/50"
+                    className="block h-[52px] w-full min-w-0 shrink-0 rounded-full border border-white/15 bg-black/40 px-5 text-[16px] leading-[52px] text-white outline-none transition-colors placeholder:text-white/30 focus:border-white/50 sm:w-auto sm:flex-1"
                   />
                   <input name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-                  <button type="submit" disabled={state === "busy"} className="cx-btn cx-btn-solid h-[50px] px-6 disabled:opacity-60">
+                  <button type="submit" disabled={state === "busy"} className="cx-btn cx-btn-solid h-[52px] w-full shrink-0 px-6 disabled:opacity-60 sm:w-auto">
                     {state === "busy" ? "Adding you" : "Notify me"}
                   </button>
                 </div>
@@ -638,4 +638,61 @@ export function PixelField({
   }, [src, readout]);
 
   return <canvas ref={ref} className="absolute inset-0 h-full w-full" aria-hidden />;
+}
+
+/* --------------------------------------------------------------------- dock */
+// A small bar that rises from the bottom once the hero has scrolled away, and
+// steps aside while the sign-up itself is on screen.
+const DOCK_LINKS = [
+  { href: "#tracks", label: "Tracks" },
+  { href: "#timeline", label: "Timeline" },
+  { href: "#judging", label: "Judging" },
+  { href: "#faq", label: "FAQ" },
+];
+
+export function Dock() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const updates = document.getElementById("updates");
+    let pastHero = false;
+    let atSignup = false;
+    const set = () => el.classList.toggle("is-on", pastHero && !atSignup);
+    const onScroll = () => {
+      pastHero = window.scrollY > window.innerHeight * 1.1;
+      set();
+    };
+    const io = new IntersectionObserver(([e]) => {
+      atSignup = e.isIntersecting;
+      set();
+    });
+    if (updates) io.observe(updates);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      io.disconnect();
+    };
+  }, []);
+  return (
+    <nav ref={ref} aria-label="Catalyst 2027" className="cx-dock">
+      <div className="flex items-center gap-1 rounded-full border border-white/[0.12] bg-[#0b0b10]/85 p-1.5 pl-4 shadow-[0_20px_60px_rgba(0,0,0,.6)] backdrop-blur-xl">
+        <span className="mr-2 hidden whitespace-nowrap text-[13px] font-medium text-white sm:inline">Catalyst 2027</span>
+        <div className="mr-1 hidden items-center md:flex">
+          {DOCK_LINKS.map((l) => (
+            <a key={l.href} href={l.href} className="rounded-full px-3 py-2 text-[13px] text-white/55 transition-colors hover:text-white">
+              {l.label}
+            </a>
+          ))}
+        </div>
+        <a href="/catalyst/partners" className="whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] text-white/75 transition-colors hover:text-white">
+          Partner with us
+        </a>
+        <a href="#updates" className="whitespace-nowrap rounded-full bg-[#fff] px-4 py-2 text-[13px] font-medium text-[#000] transition-colors hover:bg-[#e7e5ff]">
+          Notify me
+        </a>
+      </div>
+    </nav>
+  );
 }

@@ -15,6 +15,7 @@ type Entry = MetadataRoute.Sitemap[number];
 /** Pages that are not generated from a content file. */
 const PAGES: { path: string; priority: number; freq: Entry["changeFrequency"] }[] = [
   { path: "/catalyst", priority: 0.8, freq: "weekly" },
+  { path: "/catalyst/partners", priority: 0.6, freq: "weekly" },
   { path: "/", priority: 1, freq: "weekly" },
   { path: "/models", priority: 0.9, freq: "monthly" },
   { path: "/systems", priority: 0.8, freq: "monthly" },
